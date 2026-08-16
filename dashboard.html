@@ -225,6 +225,10 @@ function toggleRow(id) {
   el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
 }
 
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
 function exportPdf() {
   const activeBtn = document.querySelector('.tab-btn.active');
   const label = activeBtn ? activeBtn.textContent : 'Export';
@@ -246,10 +250,10 @@ function exportPdf() {
     rows += `
       <tr class="data-row" onclick="toggleRow('structuring-${i}')">
         <td><span class="dot ${priorite}"></span><span class="pill ${priorite}">${label}</span></td>
-        <td class="acct">${a.compte}</td>
+        <td class="acct">${escapeHtml(a.compte)}</td>
         <td class="score">${a.score_modele.toFixed(3)}</td>
         <td>${a.alerte_regles ? '<span class="check">&#10003;</span>' : '<span class="dash">&mdash;</span>'}</td>
-        <td class="motif">${a.explication}</td>
+        <td class="motif">${escapeHtml(a.explication)}</td>
         <td class="chevron">&#9662;</td>
       </tr>
       <tr class="detail-row" id="structuring-${i}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
@@ -294,10 +298,10 @@ function exportPdf() {
     rows += `
       <tr class="data-row" onclick="toggleRow('cash_intensif-${i}')">
         <td><span class="dot ${priorite}"></span><span class="pill ${priorite}">${label}</span></td>
-        <td class="acct">${a.compte}</td>
+        <td class="acct">${escapeHtml(a.compte)}</td>
         <td class="score">${a.score_modele.toFixed(3)}</td>
         <td>${a.alerte_regles ? '<span class="check">&#10003;</span>' : '<span class="dash">&mdash;</span>'}</td>
-        <td class="motif">${a.explication}</td>
+        <td class="motif">${escapeHtml(a.explication)}</td>
         <td class="chevron">&#9662;</td>
       </tr>
       <tr class="detail-row" id="cash_intensif-${i}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
@@ -342,10 +346,10 @@ function exportPdf() {
     rows += `
       <tr class="data-row" onclick="toggleRow('reseau-${i}')">
         <td><span class="dot ${priorite}"></span><span class="pill ${priorite}">${label}</span></td>
-        <td class="acct">${a.compte}</td>
+        <td class="acct">${escapeHtml(a.compte)}</td>
         <td class="score">${a.score_modele.toFixed(3)}</td>
         <td>${a.alerte_regles ? '<span class="check">&#10003;</span>' : '<span class="dash">&mdash;</span>'}</td>
-        <td class="motif">${a.explication}</td>
+        <td class="motif">${escapeHtml(a.explication)}</td>
         <td class="chevron">&#9662;</td>
       </tr>
       <tr class="detail-row" id="reseau-${i}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
@@ -445,7 +449,7 @@ function renderScorerAlerts(alertes) {
       rows += `
         <tr class="data-row" onclick="toggleRow('${rowId}')">
           <td><span class="dot ${niveau}"></span><span class="pill ${niveau}">${label}</span></td>
-          <td class="acct">${a.compte}</td>
+          <td class="acct">${escapeHtml(a.compte)}</td>
           <td class="score">${a.scores[sc.key].toFixed(3)}</td>
           <td class="motif">${motif}</td>
           <td>${autres.length ? autres.join(', ') : '<span class="dash">&mdash;</span>'}</td>

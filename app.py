@@ -53,6 +53,16 @@ from detect_reseau import (
 from generate_dashboard import FEATURE_LABELS
 
 app = Flask(__name__)
+# Limite la taille d'un CSV importe (Mo) - sans ca, un fichier enorme (ou un envoi
+# malveillant repete) peut saturer la memoire du serveur avant meme d'atteindre le
+# parsing pandas. 50 Mo est largement suffisant pour les CSV de transactions vises ici.
+app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
+
+
+@app.errorhandler(413)
+def fichier_trop_volumineux(e):
+    return jsonify({"error": "Fichier trop volumineux (limite : 50 Mo)."}), 413
+
 
 # Colonnes necessaires pour SCORER (pas de label/typologie requis, contrairement a
 # l'entrainement - un fichier importe par un utilisateur n'a generalement pas de
