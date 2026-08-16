@@ -1,0 +1,422 @@
+[
+  {
+    "id": 0,
+    "compte": "7092670704",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 10.0,
+      "montant_cash_cumule_24h": 94.9,
+      "montant_cash_cumule_30j": 1654.96,
+      "ratio_cash_total_30j": 0.24,
+      "nb_operations_cash_30j": 10.0,
+      "montant_cash_moyen_30j": 165.5,
+      "ecart_type_cash_montant_7j": 84.54,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.24
+    }
+  },
+  {
+    "id": 1,
+    "compte": "7092670704",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 7.0,
+      "montant_cash_cumule_24h": 328.52,
+      "montant_cash_cumule_30j": 1390.2,
+      "ratio_cash_total_30j": 0.21,
+      "nb_operations_cash_30j": 7.0,
+      "montant_cash_moyen_30j": 198.6,
+      "ecart_type_cash_montant_7j": 80.26,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.26
+    }
+  },
+  {
+    "id": 2,
+    "compte": "1253336976",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 7.0,
+      "montant_cash_cumule_24h": 327.34,
+      "montant_cash_cumule_30j": 1066.32,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 7.0,
+      "montant_cash_moyen_30j": 152.33,
+      "ecart_type_cash_montant_7j": 75.54,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.29
+    }
+  },
+  {
+    "id": 3,
+    "compte": "3081026562",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 15652.71,
+      "montant_cash_cumule_30j": 16058.68,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 4.0,
+      "montant_cash_moyen_30j": 4014.67,
+      "ecart_type_cash_montant_7j": 0.0,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 2.0,
+      "deviation_vs_historique": 1.04
+    }
+  },
+  {
+    "id": 4,
+    "compte": "3991102760",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 9553.85,
+      "montant_cash_cumule_30j": 9661.63,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 2.0,
+      "montant_cash_moyen_30j": 4830.82,
+      "ecart_type_cash_montant_7j": 0.0,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 2.0,
+      "deviation_vs_historique": -0.3
+    }
+  },
+  {
+    "id": 5,
+    "compte": "7306182537",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 6.0,
+      "montant_cash_cumule_24h": 165.07,
+      "montant_cash_cumule_30j": 907.75,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 6.0,
+      "montant_cash_moyen_30j": 151.29,
+      "ecart_type_cash_montant_7j": 43.26,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.51
+    }
+  },
+  {
+    "id": 6,
+    "compte": "3334618820",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 10702.57,
+      "montant_cash_cumule_30j": 10947.05,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 2.0,
+      "montant_cash_moyen_30j": 5473.52,
+      "ecart_type_cash_montant_7j": 0.0,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 2.0,
+      "deviation_vs_historique": -0.34
+    }
+  },
+  {
+    "id": 7,
+    "compte": "6343804252",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 2.0,
+      "montant_cash_cumule_24h": 10436.38,
+      "montant_cash_cumule_30j": 10905.22,
+      "ratio_cash_total_30j": 0.07,
+      "nb_operations_cash_30j": 4.0,
+      "montant_cash_moyen_30j": 2726.3,
+      "ecart_type_cash_montant_7j": 3682.19,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 2.0,
+      "deviation_vs_historique": 0.41
+    }
+  },
+  {
+    "id": 8,
+    "compte": "673499913",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 6.0,
+      "montant_cash_cumule_24h": 159.81,
+      "montant_cash_cumule_30j": 933.03,
+      "ratio_cash_total_30j": 0.04,
+      "nb_operations_cash_30j": 6.0,
+      "montant_cash_moyen_30j": 155.5,
+      "ecart_type_cash_montant_7j": 67.8,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -1.32
+    }
+  },
+  {
+    "id": 9,
+    "compte": "3994438152",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 6.0,
+      "montant_cash_cumule_24h": 96.1,
+      "montant_cash_cumule_30j": 878.2,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 6.0,
+      "montant_cash_moyen_30j": 146.37,
+      "ecart_type_cash_montant_7j": 108.56,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.27
+    }
+  },
+  {
+    "id": 10,
+    "compte": "4972689673",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 14942.52,
+      "montant_cash_cumule_30j": 14942.52,
+      "ratio_cash_total_30j": 0.09,
+      "nb_operations_cash_30j": 1.0,
+      "montant_cash_moyen_30j": 14942.52,
+      "ecart_type_cash_montant_7j": 6682.5,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": 0.76
+    }
+  },
+  {
+    "id": 11,
+    "compte": "4897532922",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 7950.89,
+      "montant_cash_cumule_30j": 7950.89,
+      "ratio_cash_total_30j": 0.04,
+      "nb_operations_cash_30j": 1.0,
+      "montant_cash_moyen_30j": 7950.89,
+      "ecart_type_cash_montant_7j": 0.0,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.11
+    }
+  },
+  {
+    "id": 12,
+    "compte": "5401084157",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Deposit-Send",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 8658.97,
+      "montant_cash_cumule_30j": 8658.97,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 1.0,
+      "montant_cash_moyen_30j": 8658.97,
+      "ecart_type_cash_montant_7j": 0.0,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": 0.47
+    }
+  },
+  {
+    "id": 13,
+    "compte": "9285172899",
+    "score_modele": 1.0,
+    "label_reel": 0,
+    "typologie_reelle": "Normal_Small_Fan_Out",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_retraits_cash_7j": 7.0,
+      "montant_cash_cumule_24h": 416.52,
+      "montant_cash_cumule_30j": 1445.26,
+      "ratio_cash_total_30j": 0.01,
+      "nb_operations_cash_30j": 7.0,
+      "montant_cash_moyen_30j": 206.47,
+      "ecart_type_cash_montant_7j": 122.94,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.95
+    }
+  },
+  {
+    "id": 14,
+    "compte": "678733743",
+    "score_modele": 0.999,
+    "label_reel": 0,
+    "typologie_reelle": "Normal_Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "nb_retraits_cash_7j": 5.0,
+      "montant_cash_cumule_24h": 158.42,
+      "montant_cash_cumule_30j": 712.73,
+      "ratio_cash_total_30j": 0.13,
+      "nb_operations_cash_30j": 5.0,
+      "montant_cash_moyen_30j": 142.55,
+      "ecart_type_cash_montant_7j": 61.81,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.26
+    }
+  },
+  {
+    "id": 15,
+    "compte": "5003688705",
+    "score_modele": 0.999,
+    "label_reel": 0,
+    "typologie_reelle": "Normal_Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "nb_retraits_cash_7j": 5.0,
+      "montant_cash_cumule_24h": 325.37,
+      "montant_cash_cumule_30j": 913.31,
+      "ratio_cash_total_30j": 0.0,
+      "nb_operations_cash_30j": 5.0,
+      "montant_cash_moyen_30j": 182.66,
+      "ecart_type_cash_montant_7j": 109.69,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.58
+    }
+  },
+  {
+    "id": 16,
+    "compte": "1235653887",
+    "score_modele": 0.999,
+    "label_reel": 0,
+    "typologie_reelle": "Normal_Small_Fan_Out",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 3686.33,
+      "montant_cash_cumule_30j": 3686.33,
+      "ratio_cash_total_30j": 0.01,
+      "nb_operations_cash_30j": 1.0,
+      "montant_cash_moyen_30j": 3686.33,
+      "ecart_type_cash_montant_7j": 985.21,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.49
+    }
+  },
+  {
+    "id": 17,
+    "compte": "9866304494",
+    "score_modele": 0.999,
+    "label_reel": 0,
+    "typologie_reelle": "Normal_Cash_Withdrawal",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "nb_retraits_cash_7j": 1.0,
+      "montant_cash_cumule_24h": 89.03,
+      "montant_cash_cumule_30j": 89.03,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 1.0,
+      "montant_cash_moyen_30j": 89.03,
+      "ecart_type_cash_montant_7j": 0.0,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -1.21
+    }
+  },
+  {
+    "id": 18,
+    "compte": "3990750333",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "nb_retraits_cash_7j": 6.0,
+      "montant_cash_cumule_24h": 175.13,
+      "montant_cash_cumule_30j": 950.14,
+      "ratio_cash_total_30j": 1.0,
+      "nb_operations_cash_30j": 6.0,
+      "montant_cash_moyen_30j": 158.36,
+      "ecart_type_cash_montant_7j": 87.67,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.21
+    }
+  },
+  {
+    "id": 19,
+    "compte": "8289139941",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Cash_Withdrawal",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "nb_retraits_cash_7j": 6.0,
+      "montant_cash_cumule_24h": 281.44,
+      "montant_cash_cumule_30j": 859.08,
+      "ratio_cash_total_30j": 0.02,
+      "nb_operations_cash_30j": 6.0,
+      "montant_cash_moyen_30j": 143.18,
+      "ecart_type_cash_montant_7j": 99.34,
+      "nb_depassements_facture_30j": 0.0,
+      "nb_contreparties_cash_distinctes_30j": 1.0,
+      "deviation_vs_historique": -0.2
+    }
+  }
+]

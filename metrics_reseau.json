@@ -1,0 +1,156 @@
+{
+  "model_name": "XGBoost (hyperparametres par defaut - tuning tente, non concluant)",
+  "hyperparametres_optimises": {
+    "subsample": 0.7,
+    "n_estimators": 400,
+    "min_child_weight": 5,
+    "max_depth": 8,
+    "learning_rate": 0.01,
+    "colsample_bytree": 0.6
+  },
+  "validation": "split temporel (out-of-time) - graphe construit UNIQUEMENT sur les transactions avant la coupure (corrige d'une fuite initiale : le graphe connaissait le futur)",
+  "split_date_coupure": "2023-05-18",
+  "test_date_debut": "2023-05-18",
+  "test_date_fin": "2023-08-23",
+  "threshold_proba": 0.999,
+  "precision": 0.989,
+  "recall": 0.541,
+  "precision_seuil_defaut_0_5": 0.24,
+  "recall_seuil_defaut_0_5": 0.565,
+  "precision_rules": 0.0,
+  "recall_rules": 0.897,
+  "false_positive_rate_model": 0.0,
+  "false_positive_rate_rules": 0.953,
+  "false_positive_rate_rf": 0.001,
+  "regle_maroc_RM2": {
+    "description": "Structure de reseau suspecte (R9 cycle / R10 fan-in / R12 ratio extreme) ponderee par l'exposition Maroc reelle (localisation bancaire ou devise) - pas de champ sectoriel dans SAML-D, donc pas de proxy immobilier/change manuel invente. Cf rapport de stage pour les sources (BAM, ANRF).",
+    "n_declenchements_total": 68238,
+    "n_vrais_positifs": 98
+  },
+  "n_test": 2873854,
+  "n_alerts_model": 657,
+  "diagnostic_surconfiance": {
+    "fraction_scores_extremes": 0.999,
+    "brier_score": 0.0009,
+    "courbe_calibration": [
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.013,
+        "frequence_reelle": 0.004
+      }
+    ]
+  },
+  "repartition_typologies": {
+    "rappel_par_typologie": {
+      "Cycle": {
+        "n_cas": 115,
+        "n_detectes": 63,
+        "recall": 0.548,
+        "score_moyen": 0.578
+      },
+      "Fan_In": {
+        "n_cas": 105,
+        "n_detectes": 48,
+        "recall": 0.457,
+        "score_moyen": 0.476
+      },
+      "Fan_Out": {
+        "n_cas": 145,
+        "n_detectes": 75,
+        "recall": 0.517,
+        "score_moyen": 0.59
+      },
+      "Bipartite": {
+        "n_cas": 64,
+        "n_detectes": 42,
+        "recall": 0.656,
+        "score_moyen": 0.656
+      },
+      "Stacked Bipartite": {
+        "n_cas": 222,
+        "n_detectes": 130,
+        "recall": 0.586,
+        "score_moyen": 0.607
+      },
+      "Gather-Scatter": {
+        "n_cas": 125,
+        "n_detectes": 75,
+        "recall": 0.6,
+        "score_moyen": 0.6
+      },
+      "Scatter-Gather": {
+        "n_cas": 90,
+        "n_detectes": 41,
+        "recall": 0.456,
+        "score_moyen": 0.489
+      },
+      "Layered_Fan_In": {
+        "n_cas": 180,
+        "n_detectes": 94,
+        "recall": 0.522,
+        "score_moyen": 0.534
+      },
+      "Layered_Fan_Out": {
+        "n_cas": 155,
+        "n_detectes": 82,
+        "recall": 0.529,
+        "score_moyen": 0.54
+      }
+    },
+    "composition_alertes": {
+      "Cycle": 63,
+      "Fan_In": 48,
+      "Fan_Out": 75,
+      "Bipartite": 42,
+      "Stacked Bipartite": 130,
+      "Gather-Scatter": 75,
+      "Scatter-Gather": 41,
+      "Layered_Fan_In": 94,
+      "Layered_Fan_Out": 82,
+      "faux_positifs": 7
+    }
+  },
+  "feature_importances": {
+    "in_degree_beneficiaire": 0.7535,
+    "out_degree": 0.223,
+    "pagerank": 0.0078,
+    "n_trans_out": 0.006,
+    "scc_size": 0.0038,
+    "in_out_ratio": 0.002,
+    "reciprocite_locale": 0.0017,
+    "n_trans_in": 0.0016,
+    "in_degree": 0.0006,
+    "in_cycle": 0.0
+  }
+}

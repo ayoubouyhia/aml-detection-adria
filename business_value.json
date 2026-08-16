@@ -1,0 +1,17 @@
+{
+  "periode_test_jours": 97,
+  "transactions_testees": 2873494,
+  "vrais_cas_periode": 841,
+  "regles_seules": {
+    "alertes_total": 882002,
+    "alertes_par_jour": 9092.8,
+    "dont_vraies_par_jour": 1.01,
+    "dont_fausses_par_jour": 9091.8
+  },
+  "modele_ml": {
+    "alertes_total": 563,
+    "alertes_par_jour": 5.8,
+    "dont_vraies_par_jour": 4.34,
+    "dont_fausses_par_jour": 1.46
+  }
+}

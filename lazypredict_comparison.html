@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Comparaison LazyPredict</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; background: #F5F7FA; margin: 0; padding: 32px; }
+  h1 { font-family: Georgia, serif; color: #1B2A56; font-size: 24px; margin: 0 0 4px; }
+  .subtitle { color: #64748B; font-size: 13px; margin: 0 0 24px; }
+  .panel { background: white; border: 1px solid #E4E2DC; border-radius: 12px; padding: 24px; }
+  .chart-wrap { position: relative; height: 480px; }
+  .fallback { font-size: 13px; color: #64748B; }
+</style></head><body>
+  <h1>Comparaison des algorithmes (LazyPredict)</h1>
+  <p class="subtitle">Top 15 modeles, tries par F1 Score - detection structuring/smurfing</p>
+  <div class="panel"><div class="chart-wrap"><canvas id="chart"></canvas></div></div>
+<script>
+const data = [{"name": "RandomForestClassifier", "value": 0.9448}, {"name": "XGBClassifier", "value": 0.9433}, {"name": "ExtraTreesClassifier", "value": 0.9426}, {"name": "BaggingClassifier", "value": 0.9409}, {"name": "DecisionTreeClassifier", "value": 0.9297}, {"name": "KNeighborsClassifier", "value": 0.9278}, {"name": "ExtraTreeClassifier", "value": 0.9166}, {"name": "LabelPropagation", "value": 0.9158}, {"name": "LabelSpreading", "value": 0.9151}, {"name": "SVC", "value": 0.9106}, {"name": "BernoulliNB", "value": 0.8944}, {"name": "NearestCentroid", "value": 0.8842}, {"name": "GaussianNB", "value": 0.8838}, {"name": "AdaBoostClassifier", "value": 0.8834}, {"name": "LinearDiscriminantAnalysis", "value": 0.8657}];
+try {
+  new Chart(document.getElementById('chart'), {
+    type: 'bar',
+    data: { labels: data.map(d => d.name), datasets: [{ data: data.map(d => d.value), backgroundColor: '#3E6B96', borderRadius: 4 }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { title: { display: true, text: "F1 Score" } } }
+    }
+  });
+} catch (e) {
+  document.querySelector('.chart-wrap').innerHTML = '<p class="fallback">' +
+    data.map(d => `${d.name}: ${d.value}`).join('<br>') + '</p>';
+}
+</script></body></html>

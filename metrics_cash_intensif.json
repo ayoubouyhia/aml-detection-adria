@@ -1,0 +1,99 @@
+{
+  "model_name": "XGBoost",
+  "validation": "split temporel (out-of-time) : entraine sur le passe, teste sur le futur",
+  "seuils_source": "Code General des Impots marocain - Art. 11-II/106 (5000 DH/j, 50000 DH/mois), Art. 193 (20000 DH/facture, amende 6%)",
+  "split_date_coupure": "2023-05-18",
+  "test_date_debut": "2023-05-18",
+  "test_date_fin": "2023-08-23",
+  "threshold_proba": 0.974,
+  "precision": 0.738,
+  "recall": 0.353,
+  "precision_seuil_defaut_0_5": 0.018,
+  "recall_seuil_defaut_0_5": 0.438,
+  "precision_rules": 0.005,
+  "recall_rules": 0.553,
+  "false_positive_rate_model": 0.0,
+  "false_positive_rate_rules": 0.026,
+  "false_positive_rate_rf": 0.045,
+  "n_test": 2873373,
+  "n_alerts_model": 344,
+  "diagnostic_surconfiance": {
+    "fraction_scores_extremes": 0.612,
+    "brier_score": 0.0306,
+    "courbe_calibration": [
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.0,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.001,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.002,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.004,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.165,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.213,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.271,
+        "frequence_reelle": 0.0
+      },
+      {
+        "proba_predite": 0.393,
+        "frequence_reelle": 0.001
+      }
+    ]
+  },
+  "repartition_typologies": {
+    "rappel_par_typologie": {
+      "Cash_Withdrawal": {
+        "n_cas": 420,
+        "n_detectes": 149,
+        "recall": 0.355,
+        "score_moyen": 0.454
+      },
+      "Deposit-Send": {
+        "n_cas": 300,
+        "n_detectes": 105,
+        "recall": 0.35,
+        "score_moyen": 0.467
+      }
+    },
+    "composition_alertes": {
+      "Cash_Withdrawal": 149,
+      "Deposit-Send": 105,
+      "faux_positifs": 90
+    }
+  },
+  "feature_importances": {
+    "montant_cash_cumule_24h": 0.4942,
+    "nb_contreparties_cash_distinctes_30j": 0.1358,
+    "nb_operations_cash_30j": 0.0977,
+    "nb_retraits_cash_7j": 0.0658,
+    "deviation_vs_historique": 0.0539,
+    "ratio_cash_total_30j": 0.051,
+    "montant_cash_cumule_30j": 0.0397,
+    "ecart_type_cash_montant_7j": 0.0306,
+    "montant_cash_moyen_30j": 0.0302,
+    "nb_depassements_facture_30j": 0.0011
+  }
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>AML Console - Adria Business & Technology</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --navy: #1B2A56; --steel: #3E6B96; --amber: #E8A33D;
+    --bg: #F4F5F7; --surface: #FFFFFF; --border: #E3E6EA; --muted: #6B7280;
+    --text: #14171F; --green: #4C8C5B; --red: #C0152F;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: var(--sans); background: var(--bg); margin: 0; color: var(--text); font-size: 14px; }
+  .app { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+  header.top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+  header.top h1 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.2px; }
+  header.top .brand-sub { font-size: 11px; color: var(--muted); }
+
+  .tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px; }
+  .tab-btn { border: none; background: none; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--muted); border-radius: 7px; cursor: pointer; font-family: var(--sans); }
+  .tab-btn.active { background: var(--navy); color: #fff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+  .kpi .value { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+  .kpi .value.risk { color: var(--red); }
+  .kpi .label { font-size: 10.5px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .03em; }
+
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+  .panel-head { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .03em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .panel-head .count { color: var(--muted); font-weight: 500; text-transform: none; font-family: var(--mono); font-size: 11.5px; }
+  .info-ico { color: var(--muted); font-size: 12px; cursor: help; font-weight: 400; text-transform: none; }
+  .chart-wrap { position: relative; height: 200px; padding: 14px 16px; }
+
+  table.alert-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.alert-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 600; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  table.alert-table td { padding: 9px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.alert-table tbody tr.data-row:hover { background: #FAFBFC; cursor: pointer; }
+  table.alert-table tbody tr:last-child td { border-bottom: none; }
+  .acct { font-family: var(--mono); font-weight: 600; }
+  .score { font-family: var(--mono); }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; color: #fff; text-transform: uppercase; letter-spacing: .02em; }
+  .pill.eleve, .pill.elevee { background: var(--red); }
+  .pill.moyen, .pill.moyenne { background: var(--amber); color: #3d2c00; }
+  .pill.faible { background: var(--green); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot.eleve, .dot.elevee { background: var(--red); }
+  .dot.moyen, .dot.moyenne { background: var(--amber); }
+  .dot.faible { background: var(--green); }
+  .check { color: var(--green); font-weight: 700; }
+  .dash { color: var(--border); }
+  .motif { color: var(--text); }
+  .chevron { color: var(--muted); font-size: 11px; width: 14px; }
+  .detail-row td { background: #FAFBFC; padding: 10px 16px 14px 40px; border-bottom: 1px solid var(--border); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 11px; }
+  .chip b { font-family: var(--mono); color: var(--navy); }
+
+  .empty { padding: 26px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  .upload-zone { border: 1.5px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 14px; background: var(--surface); transition: border-color .15s; }
+  .upload-zone label { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 13.5px; }
+  .upload-zone .hint { color: var(--muted); font-size: 12px; }
+  #fileName { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--text); min-height: 16px; }
+  .upload-zone button { margin-top: 10px; font-size: 13px; font-weight: 600; padding: 8px 20px; border: none; border-radius: 7px; background: var(--navy); color: #fff; cursor: pointer; }
+  .upload-zone button:disabled { background: var(--muted); cursor: not-allowed; }
+  .upload-status { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .upload-status.error { color: var(--red); }
+
+  .export-btn { border: 1px solid var(--border); background: var(--surface); color: var(--navy); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 7px; cursor: pointer; font-family: var(--sans); }
+  .export-btn:hover { border-color: var(--steel); }
+
+  .print-header { display: none; }
+  @media print {
+    .print-header { display: block; font-size: 13px; font-weight: 700; margin-bottom: 14px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+    .tabs, .export-btn, .upload-zone, .upload-status { display: none !important; }
+    tr.detail-row { display: table-row !important; }
+    .chevron, table.alert-table th:last-child { display: none !important; }
+    .kpi, .panel, .pill, .dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .panel { break-inside: avoid; border: 1px solid #ccc; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="print-header" id="printHeader"></div>
+  <header class="top">
+    <div>
+      <h1>Detection AML</h1>
+      <div class="brand-sub">Adria Business & Technology</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="btn-structuring" onclick="showTab('structuring')">Structuring & Smurfing</button>
+    <button class="tab-btn" id="btn-cash_intensif" onclick="showTab('cash_intensif')">Cash-intensif</button>
+    <button class="tab-btn" id="btn-reseau" onclick="showTab('reseau')">Reseau / Graphe</button>
+      <button class="tab-btn" id="btn-import" onclick="showTab('import')">Scorer un fichier</button>
+    </div>
+    <button class="export-btn" onclick="exportPdf()">Exporter en PDF</button>
+  </header>
+
+  
+  <div class="tab-content active" id="tab-structuring">
+    <div class="kpi-row">
+      <div class="kpi"><div class="value">75%</div><div class="label">Precision</div></div>
+      <div class="kpi"><div class="value">50%</div><div class="label">Rappel</div></div>
+      <div class="kpi"><div class="value">0.0%</div><div class="label">Faux positifs</div></div>
+      <div class="kpi"><div class="value">59%</div><div class="label">Rappel Structuring</div></div><div class="kpi"><div class="value">33%</div><div class="label">Rappel Smurfing</div></div>
+      <div class="kpi"><div class="value">563</div><div class="label">Alertes</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        Alertes prioritaires
+        <span>
+          <span class="info-ico" title="Split temporel : entraine avant le 2023-05-18, teste du 2023-05-18 au 2023-08-23. Ratio cash/virement nul sur la plupart des alertes : sur ce jeu de donnees, le structuring transite par virement, carte ou cheque, jamais par du cash.">&#9432;</span>
+          <span class="count">20/563</span>
+        </span>
+      </div>
+      <table class="alert-table">
+        <thead><tr><th>Priorite</th><th>Compte</th><th>Score</th><th>Regle</th><th>Motif</th><th></th></tr></thead>
+        <tbody id="alertsList-structuring"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">Variables les plus discriminantes</div>
+      <div class="chart-wrap"><canvas id="featChart-structuring"></canvas></div>
+    </div>
+  </div>
+
+
+  <div class="tab-content" id="tab-cash_intensif">
+    <div class="kpi-row">
+      <div class="kpi"><div class="value">74%</div><div class="label">Precision</div></div>
+      <div class="kpi"><div class="value">35%</div><div class="label">Rappel</div></div>
+      <div class="kpi"><div class="value">0.0%</div><div class="label">Faux positifs</div></div>
+      <div class="kpi"><div class="value">36%</div><div class="label">Rappel Cash_Withdrawal</div></div><div class="kpi"><div class="value">35%</div><div class="label">Rappel Deposit-Send</div></div>
+      <div class="kpi"><div class="value">344</div><div class="label">Alertes</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        Alertes prioritaires
+        <span>
+          <span class="info-ico" title="Split temporel : entraine avant le 2023-05-18, teste du 2023-05-18 au 2023-08-23. Seuils calibres sur le Code General des Impots marocain (Art. 11-II/106/193). SAML-D n'etant pas libelle en dirhams, seuils appliques a titre indicatif.">&#9432;</span>
+          <span class="count">20/344</span>
+        </span>
+      </div>
+      <table class="alert-table">
+        <thead><tr><th>Priorite</th><th>Compte</th><th>Score</th><th>Regle</th><th>Motif</th><th></th></tr></thead>
+        <tbody id="alertsList-cash_intensif"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">Variables les plus discriminantes</div>
+      <div class="chart-wrap"><canvas id="featChart-cash_intensif"></canvas></div>
+    </div>
+  </div>
+
+
+  <div class="tab-content" id="tab-reseau">
+    <div class="kpi-row">
+      <div class="kpi"><div class="value">99%</div><div class="label">Precision</div></div>
+      <div class="kpi"><div class="value">54%</div><div class="label">Rappel</div></div>
+      <div class="kpi"><div class="value">0.0%</div><div class="label">Faux positifs</div></div>
+      <div class="kpi"><div class="value">55%</div><div class="label">Rappel Cycle</div></div><div class="kpi"><div class="value">46%</div><div class="label">Rappel Fan_In</div></div><div class="kpi"><div class="value">52%</div><div class="label">Rappel Fan_Out</div></div><div class="kpi"><div class="value">66%</div><div class="label">Rappel Bipartite</div></div><div class="kpi"><div class="value">59%</div><div class="label">Rappel Stacked Bipartite</div></div><div class="kpi"><div class="value">60%</div><div class="label">Rappel Gather-Scatter</div></div><div class="kpi"><div class="value">46%</div><div class="label">Rappel Scatter-Gather</div></div><div class="kpi"><div class="value">52%</div><div class="label">Rappel Layered_Fan_In</div></div><div class="kpi"><div class="value">53%</div><div class="label">Rappel Layered_Fan_Out</div></div>
+      <div class="kpi"><div class="value">657</div><div class="label">Alertes</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        Alertes prioritaires
+        <span>
+          <span class="info-ico" title="Split temporel : entraine avant le 2023-05-18, teste du 2023-05-18 au 2023-08-23. Graphe construit uniquement sur les transactions avant la coupure temporelle (fuite initiale detectee et corrigee).">&#9432;</span>
+          <span class="count">20/657</span>
+        </span>
+      </div>
+      <table class="alert-table">
+        <thead><tr><th>Priorite</th><th>Compte</th><th>Score</th><th>Regle</th><th>Motif</th><th></th></tr></thead>
+        <tbody id="alertsList-reseau"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">Variables les plus discriminantes</div>
+      <div class="chart-wrap"><canvas id="featChart-reseau"></canvas></div>
+    </div>
+  </div>
+
+
+  <div class="tab-content" id="tab-import">
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="csvFile" accept=".csv" onchange="updateSizeWarning()" style="display:none">
+      <label for="csvFile">Choisir un fichier CSV</label>
+      <span class="hint"> ou glisser-deposer ici</span>
+      <div id="fileName"></div>
+      <div><button id="scoreBtn" onclick="scoreFile()">Analyser</button></div>
+      <div class="upload-status" id="sizeWarning"></div>
+    </div>
+    <div class="upload-status" id="uploadStatus"></div>
+    <div id="importKpis"></div>
+    <div id="importResults"></div>
+  </div>
+</div>
+
+<script>
+const FEATURE_LABELS = {"nb_trans_sous_seuil_7j": "Nb trans. sous seuil (7j)", "montant_cumule_7j": "Montant cumule (7j)", "montant_cumule_30j": "Montant cumule (30j)", "ratio_montant_vs_seuil": "Ratio montant / seuil", "nb_contreparties_distinctes_7j": "Contreparties distinctes (7j)", "ecart_type_montants_7j": "Ecart-type montants (7j)", "delai_moyen_entre_trans_7j": "Delai moyen entre trans. (h)", "ratio_cash_vs_virement_30j": "Ratio cash / virement (30j)", "deviation_vs_historique": "Deviation vs historique (z)", "nb_emetteurs_distincts_vers_beneficiaire_7j": "Emetteurs distincts -> 1 benef. (7j)", "nb_retraits_cash_7j": "Nb retraits cash (7j)", "montant_cash_cumule_24h": "Montant cash cumule (24h)", "montant_cash_cumule_30j": "Montant cash cumule (30j)", "ratio_cash_total_30j": "Ratio cash / total (30j)", "nb_operations_cash_30j": "Nb operations cash (30j)", "montant_cash_moyen_30j": "Montant cash moyen (30j)", "ecart_type_cash_montant_7j": "Ecart-type montants cash (7j)", "nb_depassements_facture_30j": "Depassements seuil facture (30j)", "nb_contreparties_cash_distinctes_30j": "Contreparties cash distinctes (30j)", "in_degree": "Degre entrant", "out_degree": "Degre sortant", "in_out_ratio": "Ratio entrant / total", "pagerank": "PageRank", "scc_size": "Taille composante (cycle)", "in_cycle": "Dans un cycle", "reciprocite_locale": "Reciprocite locale", "n_trans_in": "Nb trans. recues", "n_trans_out": "Nb trans. envoyees", "in_degree_beneficiaire": "Degre entrant beneficiaire"};
+
+function showTab(key) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + key).classList.add('active');
+  document.getElementById('btn-' + key).classList.add('active');
+}
+
+function toggleRow(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
+}
+
+function exportPdf() {
+  const activeBtn = document.querySelector('.tab-btn.active');
+  const label = activeBtn ? activeBtn.textContent : 'Export';
+  const now = new Date().toLocaleString('fr-FR');
+  document.getElementById('printHeader').textContent =
+    `Detection AML - Adria Business & Technology - ${label} - genere le ${now}`;
+  window.print();
+}
+
+(function() {
+  const featureData = [{"label": "Contreparties distinctes (7j)", "value": 0.3433}, {"label": "Montant cumule (7j)", "value": 0.2026}, {"label": "Ratio cash / virement (30j)", "value": 0.1961}, {"label": "Ratio montant / seuil", "value": 0.0658}, {"label": "Emetteurs distincts -> 1 benef. (7j)", "value": 0.0634}, {"label": "Ecart-type montants (7j)", "value": 0.0505}, {"label": "Delai moyen entre trans. (h)", "value": 0.023}, {"label": "Nb trans. sous seuil (7j)", "value": 0.0214}, {"label": "Montant cumule (30j)", "value": 0.021}, {"label": "Deviation vs historique (z)", "value": 0.0128}];
+  const alertsData = [{"id": 0, "compte": "3352168373", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 8468.75, "montant_cumule_30j": 309078.68, "ratio_montant_vs_seuil": 0.28, "nb_contreparties_distinctes_7j": 2.0, "ecart_type_montants_7j": 1991.66, "delai_moyen_entre_trans_7j": 84.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.18, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Présomption de smurfing par concentration de flux provenant de 6 émetteurs distincts vers un unique bénéficiaire en 7 jours."}, {"id": 1, "compte": "5178956649", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 4696.28, "montant_cumule_30j": 1662995.74, "ratio_montant_vs_seuil": 0.47, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 0.0, "delai_moyen_entre_trans_7j": 312.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.51, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : flux entrants provenant de 6 émetteurs distincts vers un bénéficiaire unique sur 7 jours."}, {"id": 2, "compte": "8651396591", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 38948.41, "montant_cumule_30j": 132113.26, "ratio_montant_vs_seuil": 0.68, "nb_contreparties_distinctes_7j": 3.0, "ecart_type_montants_7j": 6914.34, "delai_moyen_entre_trans_7j": 48.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": 0.1, "nb_emetteurs_distincts_vers_beneficiaire_7j": 5.0}, "explication": "Suspicion de smurfing : concentration de virements provenant de 5 émetteurs distincts vers un unique bénéficiaire sur 7 jours."}, {"id": 3, "compte": "1502125726", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 1.0, "montant_cumule_7j": 27946.01, "montant_cumule_30j": 47008.46, "ratio_montant_vs_seuil": 0.56, "nb_contreparties_distinctes_7j": 3.0, "ecart_type_montants_7j": 3641.93, "delai_moyen_entre_trans_7j": 60.0, "ratio_cash_vs_virement_30j": 0.01, "deviation_vs_historique": 0.07, "nb_emetteurs_distincts_vers_beneficiaire_7j": 8.0}, "explication": "Schéma de collecte suspect : convergence de 8 émetteurs distincts vers un unique bénéficiaire en 7 jours."}, {"id": 4, "compte": "9045443810", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 53402.16, "montant_cumule_30j": 295997.81, "ratio_montant_vs_seuil": 0.43, "nb_contreparties_distinctes_7j": 7.0, "ecart_type_montants_7j": 6635.69, "delai_moyen_entre_trans_7j": 30.86, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.32, "nb_emetteurs_distincts_vers_beneficiaire_7j": 3.0}, "explication": "Suspicion de smurfing via la concentration de virements provenant de 3 émetteurs distincts vers un unique bénéficiaire."}, {"id": 5, "compte": "1974677286", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 164523.16, "montant_cumule_30j": 164523.16, "ratio_montant_vs_seuil": 0.4, "nb_contreparties_distinctes_7j": 2.0, "ecart_type_montants_7j": 110630.07, "delai_moyen_entre_trans_7j": 1704.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.35, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : concentration de flux provenant de 6 émetteurs distincts vers un unique bénéficiaire en 7 jours."}, {"id": 6, "compte": "9472033871", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "elevee", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 205659.4, "montant_cumule_30j": 211824.8, "ratio_montant_vs_seuil": 0.57, "nb_contreparties_distinctes_7j": 2.0, "ecart_type_montants_7j": 137426.67, "delai_moyen_entre_trans_7j": 312.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.31, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Collecte suspecte (smurfing) : six émetteurs distincts ont versé 205 659 MAD vers un unique bénéficiaire en 7 jours."}, {"id": 7, "compte": "2239279099", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 3642.21, "montant_cumule_30j": 3868.29, "ratio_montant_vs_seuil": 0.36, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 0.0, "delai_moyen_entre_trans_7j": 240.0, "ratio_cash_vs_virement_30j": 0.06, "deviation_vs_historique": -0.33, "nb_emetteurs_distincts_vers_beneficiaire_7j": 5.0}, "explication": "Suspicion de smurfing : concentration de virements provenant de 5 émetteurs distincts vers un seul bénéficiaire sur 7 jours."}, {"id": 8, "compte": "9337769693", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 18827.42, "montant_cumule_30j": 94779.66, "ratio_montant_vs_seuil": 0.4, "nb_contreparties_distinctes_7j": 9.0, "ecart_type_montants_7j": 1377.34, "delai_moyen_entre_trans_7j": 18.67, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.02, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : concentration de virements depuis 6 émetteurs distincts vers un seul bénéficiaire sur 7 jours."}, {"id": 9, "compte": "6341063487", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 10657.92, "montant_cumule_30j": 114798.23, "ratio_montant_vs_seuil": 0.6, "nb_contreparties_distinctes_7j": 2.0, "ecart_type_montants_7j": 926.64, "delai_moyen_entre_trans_7j": 84.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": 0.05, "nb_emetteurs_distincts_vers_beneficiaire_7j": 8.0}, "explication": "Suspicion de schtroumpfage : 8 émetteurs distincts ont crédité un unique bénéficiaire sur une période de 7 jours."}, {"id": 10, "compte": "632989302", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 1.0, "montant_cumule_7j": 97521.12, "montant_cumule_30j": 166370.45, "ratio_montant_vs_seuil": 0.79, "nb_contreparties_distinctes_7j": 6.0, "ecart_type_montants_7j": 21733.86, "delai_moyen_entre_trans_7j": 27.43, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": 0.48, "nb_emetteurs_distincts_vers_beneficiaire_7j": 7.0}, "explication": "Suspicion de smurfing : sept émetteurs ont crédité un unique bénéficiaire juste sous le seuil de détection en sept jours."}, {"id": 11, "compte": "3203488352", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 46339.36, "montant_cumule_30j": 129858.69, "ratio_montant_vs_seuil": 0.78, "nb_contreparties_distinctes_7j": 8.0, "ecart_type_montants_7j": 4526.03, "delai_moyen_entre_trans_7j": 30.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": 0.07, "nb_emetteurs_distincts_vers_beneficiaire_7j": 2.0}, "explication": "Soupçon de smurfing : accumulation de 46 339 MAD via 8 contreparties en 7 jours, frôlant le seuil de détection."}, {"id": 12, "compte": "9188654195", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 7280.31, "montant_cumule_30j": 39278.64, "ratio_montant_vs_seuil": 0.38, "nb_contreparties_distinctes_7j": 3.0, "ecart_type_montants_7j": 1258.84, "delai_moyen_entre_trans_7j": 56.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.13, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : concentration de virements provenant de 6 émetteurs distincts vers un même bénéficiaire en 7 jours."}, {"id": 13, "compte": "8394329540", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Smurfing", "alerte_regles": false, "priorite": "moyenne", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 48791.65, "montant_cumule_30j": 125329.67, "ratio_montant_vs_seuil": 0.21, "nb_contreparties_distinctes_7j": 5.0, "ecart_type_montants_7j": 3616.22, "delai_moyen_entre_trans_7j": 14.0, "ratio_cash_vs_virement_30j": 0.3, "deviation_vs_historique": -0.12, "nb_emetteurs_distincts_vers_beneficiaire_7j": 2.0}, "explication": "Flux rapprochés (14h) reçus de plusieurs émetteurs pour 48 791 MAD sur 7 jours, suspectant un smurfing entrant."}, {"id": 14, "compte": "5202606492", "score_modele": 0.999, "label_reel": 0, "typologie_reelle": "Normal_Cash_Deposits", "alerte_regles": false, "priorite": "faible", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 10954.02, "montant_cumule_30j": 10954.02, "ratio_montant_vs_seuil": 0.12, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 1159.48, "delai_moyen_entre_trans_7j": 216.0, "ratio_cash_vs_virement_30j": 1.0, "deviation_vs_historique": -0.65, "nb_emetteurs_distincts_vers_beneficiaire_7j": 1.0}, "explication": "Alerte non fondée : aucun fractionnement détecté, montants très inférieurs au seuil et activité inférieure à l'historique, dossier à classer."}, {"id": 15, "compte": "6974202577", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "faible", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 7667.06, "montant_cumule_30j": 7667.06, "ratio_montant_vs_seuil": 0.77, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 0.0, "delai_moyen_entre_trans_7j": 2136.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -0.2, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : six émetteurs distincts ont crédité ce bénéficiaire unique en sept jours."}, {"id": 16, "compte": "3630468038", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Smurfing", "alerte_regles": false, "priorite": "faible", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 12531.92, "montant_cumule_30j": 14292.43, "ratio_montant_vs_seuil": 0.26, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 846.91, "delai_moyen_entre_trans_7j": 42.0, "ratio_cash_vs_virement_30j": 1.0, "deviation_vs_historique": -0.18, "nb_emetteurs_distincts_vers_beneficiaire_7j": 1.0}, "explication": "Faux positif : cumul cash très inférieur aux seuils, sans aucun signe de fractionnement ni déviation historique."}, {"id": 17, "compte": "5262095561", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Smurfing", "alerte_regles": true, "priorite": "faible", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 12415.02, "montant_cumule_30j": 22591.15, "ratio_montant_vs_seuil": 0.47, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 1511.09, "delai_moyen_entre_trans_7j": 42.0, "ratio_cash_vs_virement_30j": 1.0, "deviation_vs_historique": -0.23, "nb_emetteurs_distincts_vers_beneficiaire_7j": 2.0}, "explication": "Alerte smurfing : centralisation de flux provenant de deux émetteurs distincts vers un bénéficiaire unique sur sept jours."}, {"id": 18, "compte": "4852044419", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": true, "priorite": "faible", "features": {"nb_trans_sous_seuil_7j": 1.0, "montant_cumule_7j": 8440.36, "montant_cumule_30j": 8912.01, "ratio_montant_vs_seuil": 0.84, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 0.0, "delai_moyen_entre_trans_7j": 168.0, "ratio_cash_vs_virement_30j": 0.05, "deviation_vs_historique": -0.26, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : convergence de virements sous le seuil émis par 6 émetteurs distincts vers un unique bénéficiaire."}, {"id": 19, "compte": "7166564846", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Structuring", "alerte_regles": false, "priorite": "faible", "features": {"nb_trans_sous_seuil_7j": 0.0, "montant_cumule_7j": 2652.74, "montant_cumule_30j": 2652.74, "ratio_montant_vs_seuil": 0.27, "nb_contreparties_distinctes_7j": 1.0, "ecart_type_montants_7j": 0.0, "delai_moyen_entre_trans_7j": 1512.0, "ratio_cash_vs_virement_30j": 0.0, "deviation_vs_historique": -1.34, "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0}, "explication": "Suspicion de smurfing : concentration de fonds provenant de 6 émetteurs distincts vers un unique bénéficiaire en 7 jours."}];
+
+  let rows = '';
+  alertsData.forEach((a, i) => {
+    const priorite = a.priorite || 'moyenne';
+    const label = priorite === 'elevee' ? 'Eleve' : (priorite === 'moyenne' ? 'Moyen' : 'Faible');
+    const chips = Object.entries(a.features).map(([k, v]) => `<div class="chip">${FEATURE_LABELS[k] || k} <b>${v}</b></div>`).join('');
+    rows += `
+      <tr class="data-row" onclick="toggleRow('structuring-${i}')">
+        <td><span class="dot ${priorite}"></span><span class="pill ${priorite}">${label}</span></td>
+        <td class="acct">${a.compte}</td>
+        <td class="score">${a.score_modele.toFixed(3)}</td>
+        <td>${a.alerte_regles ? '<span class="check">&#10003;</span>' : '<span class="dash">&mdash;</span>'}</td>
+        <td class="motif">${a.explication}</td>
+        <td class="chevron">&#9662;</td>
+      </tr>
+      <tr class="detail-row" id="structuring-${i}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
+    `;
+  });
+  document.getElementById('alertsList-structuring').innerHTML = rows;
+
+  try {
+    new Chart(document.getElementById('featChart-structuring'), {
+      type: 'bar',
+      data: {
+        labels: featureData.map(f => f.label),
+        datasets: [{ data: featureData.map(f => f.value), backgroundColor: '#3E6B96', borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: '#EDEFF2' }, ticks: { font: { size: 10 } } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+        }
+      }
+    });
+  } catch (e) {
+    document.querySelector('#tab-structuring .chart-wrap').innerHTML =
+      '<p style="color:#6B7280;font-size:12px;padding:16px;">Graphique indisponible.</p>';
+  }
+})();
+
+
+(function() {
+  const featureData = [{"label": "Montant cash cumule (24h)", "value": 0.4942}, {"label": "Contreparties cash distinctes (30j)", "value": 0.1358}, {"label": "Nb operations cash (30j)", "value": 0.0977}, {"label": "Nb retraits cash (7j)", "value": 0.0658}, {"label": "Deviation vs historique (z)", "value": 0.0539}, {"label": "Ratio cash / total (30j)", "value": 0.051}, {"label": "Montant cash cumule (30j)", "value": 0.0397}, {"label": "Ecart-type montants cash (7j)", "value": 0.0306}, {"label": "Montant cash moyen (30j)", "value": 0.0302}, {"label": "Depassements seuil facture (30j)", "value": 0.0011}];
+  const alertsData = [{"id": 0, "compte": "7092670704", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 10.0, "montant_cash_cumule_24h": 94.9, "montant_cash_cumule_30j": 1654.96, "ratio_cash_total_30j": 0.24, "nb_operations_cash_30j": 10.0, "montant_cash_moyen_30j": 165.5, "ecart_type_cash_montant_7j": 84.54, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.24}, "explication": "Suspicion de retraits d'espèces quotidiennement fractionnés sur 7 jours : vérifier la justification économique des opérations auprès du client."}, {"id": 1, "compte": "7092670704", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 7.0, "montant_cash_cumule_24h": 328.52, "montant_cash_cumule_30j": 1390.2, "ratio_cash_total_30j": 0.21, "nb_operations_cash_30j": 7.0, "montant_cash_moyen_30j": 198.6, "ecart_type_cash_montant_7j": 80.26, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.26}, "explication": "Suspicion de retraits d'espèces quotidiennement fractionnés sur 7 jours : vérifier la justification économique des opérations auprès du client."}, {"id": 2, "compte": "1253336976", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 7.0, "montant_cash_cumule_24h": 327.34, "montant_cash_cumule_30j": 1066.32, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 7.0, "montant_cash_moyen_30j": 152.33, "ecart_type_cash_montant_7j": 75.54, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.29}, "explication": "Activité 100% cash caractérisée par des retraits quotidiens répétitifs, suspecte d'un fractionnement systématique d'espèces."}, {"id": 3, "compte": "3081026562", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 15652.71, "montant_cash_cumule_30j": 16058.68, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 4.0, "montant_cash_moyen_30j": 4014.67, "ecart_type_cash_montant_7j": 0.0, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 2.0, "deviation_vs_historique": 1.04}, "explication": "[Secours] Montant cash cumule (30j) : 16058.68, Montant cash cumule (24h) : 15652.71 - score 1.00."}, {"id": 4, "compte": "3991102760", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 9553.85, "montant_cash_cumule_30j": 9661.63, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 2.0, "montant_cash_moyen_30j": 4830.82, "ecart_type_cash_montant_7j": 0.0, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 2.0, "deviation_vs_historique": -0.3}, "explication": "Suspicion de fractionnement : activité 100% cash calibrée juste sous le seuil légal de 10 000 MAD en 24h."}, {"id": 5, "compte": "7306182537", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 6.0, "montant_cash_cumule_24h": 165.07, "montant_cash_cumule_30j": 907.75, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 6.0, "montant_cash_moyen_30j": 151.29, "ecart_type_cash_montant_7j": 43.26, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.51}, "explication": "Suspicion de fractionnement par retraits d'espèces rapprochés sur sept jours sur un compte fonctionnant exclusivement en cash."}, {"id": 6, "compte": "3334618820", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "elevee", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 10702.57, "montant_cash_cumule_30j": 10947.05, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 2.0, "montant_cash_moyen_30j": 5473.52, "ecart_type_cash_montant_7j": 0.0, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 2.0, "deviation_vs_historique": -0.34}, "explication": "[Secours] Montant cash cumule (30j) : 10947.05, Montant cash cumule (24h) : 10702.57 - score 1.00."}, {"id": 7, "compte": "6343804252", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 2.0, "montant_cash_cumule_24h": 10436.38, "montant_cash_cumule_30j": 10905.22, "ratio_cash_total_30j": 0.07, "nb_operations_cash_30j": 4.0, "montant_cash_moyen_30j": 2726.3, "ecart_type_cash_montant_7j": 3682.19, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 2.0, "deviation_vs_historique": 0.41}, "explication": "Concentration atypique de retraits cash sur 24h dépassant le seuil réglementaire de 10 000 MAD (CGI)."}, {"id": 8, "compte": "673499913", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 6.0, "montant_cash_cumule_24h": 159.81, "montant_cash_cumule_30j": 933.03, "ratio_cash_total_30j": 0.04, "nb_operations_cash_30j": 6.0, "montant_cash_moyen_30j": 155.5, "ecart_type_cash_montant_7j": 67.8, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -1.32}, "explication": "Retraits cash fractionnés et rapprochés sur 7 jours, suggérant une tentative délibérée de contournement des seuils de déclaration."}, {"id": 9, "compte": "3994438152", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 6.0, "montant_cash_cumule_24h": 96.1, "montant_cash_cumule_30j": 878.2, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 6.0, "montant_cash_moyen_30j": 146.37, "ecart_type_cash_montant_7j": 108.56, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.27}, "explication": "Retraits d'espèces fractionnés et rapprochés sur compte 100 % cash, suggérant un contournement délibéré des seuils déclaratifs."}, {"id": 10, "compte": "4972689673", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 14942.52, "montant_cash_cumule_30j": 14942.52, "ratio_cash_total_30j": 0.09, "nb_operations_cash_30j": 1.0, "montant_cash_moyen_30j": 14942.52, "ecart_type_cash_montant_7j": 6682.5, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": 0.76}, "explication": "[Secours] Montant cash cumule (24h) : 14942.52, Montant cash cumule (30j) : 14942.52 - score 1.00."}, {"id": 11, "compte": "4897532922", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 7950.89, "montant_cash_cumule_30j": 7950.89, "ratio_cash_total_30j": 0.04, "nb_operations_cash_30j": 1.0, "montant_cash_moyen_30j": 7950.89, "ecart_type_cash_montant_7j": 0.0, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.11}, "explication": "Retrait cash isolé de 7 950 MAD sous seuil CGI, sans fractionnement ni atypisme historique : faux positif à classer."}, {"id": 12, "compte": "5401084157", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Deposit-Send", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 8658.97, "montant_cash_cumule_30j": 8658.97, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 1.0, "montant_cash_moyen_30j": 8658.97, "ecart_type_cash_montant_7j": 0.0, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": 0.47}, "explication": "Flux 100% cash via une opération unique frôlant le seuil fiscal de 10 000 MAD : justification économique requise."}, {"id": 13, "compte": "9285172899", "score_modele": 1.0, "label_reel": 0, "typologie_reelle": "Normal_Small_Fan_Out", "alerte_regles": true, "priorite": "moyenne", "features": {"nb_retraits_cash_7j": 7.0, "montant_cash_cumule_24h": 416.52, "montant_cash_cumule_30j": 1445.26, "ratio_cash_total_30j": 0.01, "nb_operations_cash_30j": 7.0, "montant_cash_moyen_30j": 206.47, "ecart_type_cash_montant_7j": 122.94, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.95}, "explication": "Suspicion de retraits cash fractionnés via une fréquence quotidienne anormale (7 retraits en 7 jours) malgré de faibles montants."}, {"id": 14, "compte": "678733743", "score_modele": 0.999, "label_reel": 0, "typologie_reelle": "Normal_Cash_Withdrawal", "alerte_regles": true, "priorite": "faible", "features": {"nb_retraits_cash_7j": 5.0, "montant_cash_cumule_24h": 158.42, "montant_cash_cumule_30j": 712.73, "ratio_cash_total_30j": 0.13, "nb_operations_cash_30j": 5.0, "montant_cash_moyen_30j": 142.55, "ecart_type_cash_montant_7j": 61.81, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.26}, "explication": "Suspicion de retraits d'espèces fractionnés en raison de 5 opérations rapprochées concentrées sur sept jours."}, {"id": 15, "compte": "5003688705", "score_modele": 0.999, "label_reel": 0, "typologie_reelle": "Normal_Cash_Withdrawal", "alerte_regles": true, "priorite": "faible", "features": {"nb_retraits_cash_7j": 5.0, "montant_cash_cumule_24h": 325.37, "montant_cash_cumule_30j": 913.31, "ratio_cash_total_30j": 0.0, "nb_operations_cash_30j": 5.0, "montant_cash_moyen_30j": 182.66, "ecart_type_cash_montant_7j": 109.69, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.58}, "explication": "Suspicion de fractionnement caractérisée par une concentration anormale de cinq retraits d'espèces en sept jours."}, {"id": 16, "compte": "1235653887", "score_modele": 0.999, "label_reel": 0, "typologie_reelle": "Normal_Small_Fan_Out", "alerte_regles": false, "priorite": "faible", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 3686.33, "montant_cash_cumule_30j": 3686.33, "ratio_cash_total_30j": 0.01, "nb_operations_cash_30j": 1.0, "montant_cash_moyen_30j": 3686.33, "ecart_type_cash_montant_7j": 985.21, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.49}, "explication": "Faux positif : opération cash isolée sous les seuils légaux CGI, sans fractionnement ni atypisme, à classer sans suite."}, {"id": 17, "compte": "9866304494", "score_modele": 0.999, "label_reel": 0, "typologie_reelle": "Normal_Cash_Withdrawal", "alerte_regles": false, "priorite": "faible", "features": {"nb_retraits_cash_7j": 1.0, "montant_cash_cumule_24h": 89.03, "montant_cash_cumule_30j": 89.03, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 1.0, "montant_cash_moyen_30j": 89.03, "ecart_type_cash_montant_7j": 0.0, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -1.21}, "explication": "Alerte déclenchée par un ratio cash de 100 % sur une seule transaction dérisoire (89 DH) : classement sans suite."}, {"id": 18, "compte": "3990750333", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "faible", "features": {"nb_retraits_cash_7j": 6.0, "montant_cash_cumule_24h": 175.13, "montant_cash_cumule_30j": 950.14, "ratio_cash_total_30j": 1.0, "nb_operations_cash_30j": 6.0, "montant_cash_moyen_30j": 158.36, "ecart_type_cash_montant_7j": 87.67, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.21}, "explication": "Suspicion de fractionnement via six retraits cash en sept jours représentant l'intégralité des flux du compte."}, {"id": 19, "compte": "8289139941", "score_modele": 0.999, "label_reel": 1, "typologie_reelle": "Cash_Withdrawal", "alerte_regles": true, "priorite": "faible", "features": {"nb_retraits_cash_7j": 6.0, "montant_cash_cumule_24h": 281.44, "montant_cash_cumule_30j": 859.08, "ratio_cash_total_30j": 0.02, "nb_operations_cash_30j": 6.0, "montant_cash_moyen_30j": 143.18, "ecart_type_cash_montant_7j": 99.34, "nb_depassements_facture_30j": 0.0, "nb_contreparties_cash_distinctes_30j": 1.0, "deviation_vs_historique": -0.2}, "explication": "Suspicion de fractionnement générée par une fréquence anormale de retraits cash rapprochés (6 opérations en 7 jours)."}];
+
+  let rows = '';
+  alertsData.forEach((a, i) => {
+    const priorite = a.priorite || 'moyenne';
+    const label = priorite === 'elevee' ? 'Eleve' : (priorite === 'moyenne' ? 'Moyen' : 'Faible');
+    const chips = Object.entries(a.features).map(([k, v]) => `<div class="chip">${FEATURE_LABELS[k] || k} <b>${v}</b></div>`).join('');
+    rows += `
+      <tr class="data-row" onclick="toggleRow('cash_intensif-${i}')">
+        <td><span class="dot ${priorite}"></span><span class="pill ${priorite}">${label}</span></td>
+        <td class="acct">${a.compte}</td>
+        <td class="score">${a.score_modele.toFixed(3)}</td>
+        <td>${a.alerte_regles ? '<span class="check">&#10003;</span>' : '<span class="dash">&mdash;</span>'}</td>
+        <td class="motif">${a.explication}</td>
+        <td class="chevron">&#9662;</td>
+      </tr>
+      <tr class="detail-row" id="cash_intensif-${i}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
+    `;
+  });
+  document.getElementById('alertsList-cash_intensif').innerHTML = rows;
+
+  try {
+    new Chart(document.getElementById('featChart-cash_intensif'), {
+      type: 'bar',
+      data: {
+        labels: featureData.map(f => f.label),
+        datasets: [{ data: featureData.map(f => f.value), backgroundColor: '#3E6B96', borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: '#EDEFF2' }, ticks: { font: { size: 10 } } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+        }
+      }
+    });
+  } catch (e) {
+    document.querySelector('#tab-cash_intensif .chart-wrap').innerHTML =
+      '<p style="color:#6B7280;font-size:12px;padding:16px;">Graphique indisponible.</p>';
+  }
+})();
+
+
+(function() {
+  const featureData = [{"label": "Degre entrant beneficiaire", "value": 0.7535}, {"label": "Degre sortant", "value": 0.223}, {"label": "PageRank", "value": 0.0078}, {"label": "Nb trans. envoyees", "value": 0.006}, {"label": "Taille composante (cycle)", "value": 0.0038}, {"label": "Ratio entrant / total", "value": 0.002}, {"label": "Reciprocite locale", "value": 0.0017}, {"label": "Nb trans. recues", "value": 0.0016}, {"label": "Degre entrant", "value": 0.0006}, {"label": "Dans un cycle", "value": 0.0}];
+  const alertsData = [{"id": 0, "compte": "8748036762", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Bipartite", "alerte_regles": false, "priorite": "elevee", "features": {"in_degree": 1.0, "out_degree": 3.0, "in_out_ratio": 0.2, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 8.0, "n_trans_out": 6.0, "in_degree_beneficiaire": 3.0}, "explication": "[Secours] Nb trans. recues : 8.0, Nb trans. envoyees : 6.0 - score 1.00."}, {"id": 1, "compte": "4439492392", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Layered_Fan_Out", "alerte_regles": true, "priorite": "elevee", "features": {"in_degree": 21.0, "out_degree": 2.0, "in_out_ratio": 0.875, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 246.0, "n_trans_out": 16.0, "in_degree_beneficiaire": 12.0}, "explication": "Suspicion de compte collecteur (fan-in) centralisant les flux de multiples émetteurs vers deux bénéficiaires uniques."}, {"id": 2, "compte": "6342192635", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Layered_Fan_In", "alerte_regles": true, "priorite": "elevee", "features": {"in_degree": 0.0, "out_degree": 20.0, "in_out_ratio": 0.0, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 0.0, "n_trans_out": 239.0, "in_degree_beneficiaire": 3.0}, "explication": "Dispersion suspecte en fan-out : compte source émettant 239 virements vers 20 bénéficiaires sans aucun flux entrant détecté."}, {"id": 3, "compte": "1889589489", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Scatter-Gather", "alerte_regles": true, "priorite": "elevee", "features": {"in_degree": 1.0, "out_degree": 10.0, "in_out_ratio": 0.0833, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 7.0, "n_trans_out": 114.0, "in_degree_beneficiaire": 10.0}, "explication": "Suspicion de dispersion (« fan-out ») : éclatement fractionné de fonds reçus d'une source unique vers de multiples bénéficiaires."}, {"id": 4, "compte": "8268684597", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cycle", "alerte_regles": true, "priorite": "elevee", "features": {"in_degree": 2.0, "out_degree": 18.0, "in_out_ratio": 0.0952, "pagerank": 0.0, "scc_size": 3.0, "in_cycle": 1.0, "reciprocite_locale": 0.1111, "n_trans_in": 5.0, "n_trans_out": 200.0, "in_degree_beneficiaire": 3.0}, "explication": "Suspicion de compte de dispersion massive (fan-out) intégré dans un cycle fermé de blanchiment à trois nœuds."}, {"id": 5, "compte": "2972056889", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Bipartite", "alerte_regles": true, "priorite": "elevee", "features": {"in_degree": 1.0, "out_degree": 15.0, "in_out_ratio": 0.0588, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 6.0, "n_trans_out": 183.0, "in_degree_beneficiaire": 10.0}, "explication": "Suspicion de compte de dispersion (fan-out) redistribuant massivement les flux d'une source unique vers de multiples bénéficiaires."}, {"id": 6, "compte": "7056266274", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Scatter-Gather", "alerte_regles": true, "priorite": "elevee", "features": {"in_degree": 8.0, "out_degree": 3.0, "in_out_ratio": 0.6667, "pagerank": 0.0, "scc_size": 2.0, "in_cycle": 1.0, "reciprocite_locale": 0.3333, "n_trans_in": 87.0, "n_trans_out": 12.0, "in_degree_beneficiaire": 21.0}, "explication": "Compte relais suspect combinant collecte multi-émetteurs et flux circulaires (layering) vers un compte concentrateur majeur."}, {"id": 7, "compte": "551031553", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Fan_Out", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 18.0, "out_degree": 3.0, "in_out_ratio": 0.8182, "pagerank": 0.0, "scc_size": 3.0, "in_cycle": 1.0, "reciprocite_locale": 0.6667, "n_trans_in": 192.0, "n_trans_out": 11.0, "in_degree_beneficiaire": 3.0}, "explication": "Suspicion de compte collecteur : centralisation de flux entrants multiples et réacheminement circulaire au sein d'une boucle fermée."}, {"id": 8, "compte": "551031553", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Fan_Out", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 18.0, "out_degree": 3.0, "in_out_ratio": 0.8182, "pagerank": 0.0, "scc_size": 3.0, "in_cycle": 1.0, "reciprocite_locale": 0.6667, "n_trans_in": 192.0, "n_trans_out": 11.0, "in_degree_beneficiaire": 11.0}, "explication": "Suspicion de compte collecteur : centralisation de flux entrants multiples et réacheminement circulaire au sein d'une boucle fermée."}, {"id": 9, "compte": "8147674863", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Fan_Out", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 0.0, "out_degree": 19.0, "in_out_ratio": 0.0, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 0.0, "n_trans_out": 232.0, "in_degree_beneficiaire": 14.0}, "explication": "[Secours] Nb trans. envoyees : 232.0, Degre sortant : 19.0 - score 1.00."}, {"id": 10, "compte": "9279066843", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cycle", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 1.0, "out_degree": 21.0, "in_out_ratio": 0.0435, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 4.0, "n_trans_out": 168.0, "in_degree_beneficiaire": 2.0}, "explication": "Suspicion de compte de dispersion (fan-out) : éclatement de fonds reçus d'une source unique vers de multiples bénéficiaires."}, {"id": 11, "compte": "6678475829", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Gather-Scatter", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 2.0, "out_degree": 23.0, "in_out_ratio": 0.0769, "pagerank": 0.0, "scc_size": 2.0, "in_cycle": 1.0, "reciprocite_locale": 0.0435, "n_trans_in": 14.0, "n_trans_out": 283.0, "in_degree_beneficiaire": 12.0}, "explication": "Suspicion de schéma de dispersion (fan-out) avec éclatement massif et fragmenté des flux vers de multiples bénéficiaires."}, {"id": 12, "compte": "9130848199", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Stacked Bipartite", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 2.0, "out_degree": 26.0, "in_out_ratio": 0.069, "pagerank": 0.0, "scc_size": 2.0, "in_cycle": 1.0, "reciprocite_locale": 0.0385, "n_trans_in": 7.0, "n_trans_out": 196.0, "in_degree_beneficiaire": 3.0}, "explication": "[Secours] Nb trans. envoyees : 196.0, Degre sortant : 26.0 - score 1.00."}, {"id": 13, "compte": "2307635571", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Stacked Bipartite", "alerte_regles": true, "priorite": "moyenne", "features": {"in_degree": 1.0, "out_degree": 12.0, "in_out_ratio": 0.0714, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 8.0, "n_trans_out": 90.0, "in_degree_beneficiaire": 2.0}, "explication": "[Secours] Nb trans. envoyees : 90.0, Degre sortant : 12.0 - score 1.00."}, {"id": 14, "compte": "2723802415", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Layered_Fan_Out", "alerte_regles": false, "priorite": "faible", "features": {"in_degree": 1.0, "out_degree": 2.0, "in_out_ratio": 0.25, "pagerank": 0.0, "scc_size": 1.0, "in_cycle": 0.0, "reciprocite_locale": 0.0, "n_trans_in": 3.0, "n_trans_out": 5.0, "in_degree_beneficiaire": 2.0}, "explication": "Suspicion de compte relais réalisant une dispersion unidirectionnelle (fan-out) d'un émetteur unique vers plusieurs bénéficiaires."}, {"id": 15, "compte": "9103907180", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Stacked Bipartite", "alerte_regles": true, "priorite": "faible", "features": {"in_degree": 1.0, "out_degree": 31.0, "in_out_ratio": 0.0303, "pagerank": 0.0, "scc_size": 2.0, "in_cycle": 1.0, "reciprocite_locale": 0.0323, "n_trans_in": 1.0, "n_trans_out": 219.0, "in_degree_beneficiaire": 2.0}, "explication": "[Secours] Nb trans. envoyees : 219.0, Degre sortant : 31.0 - score 1.00."}, {"id": 16, "compte": "7773971081", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Fan_In", "alerte_regles": true, "priorite": "faible", "features": {"in_degree": 2.0, "out_degree": 4.0, "in_out_ratio": 0.2857, "pagerank": 0.0, "scc_size": 3.0, "in_cycle": 1.0, "reciprocite_locale": 0.5, "n_trans_in": 6.0, "n_trans_out": 15.0, "in_degree_beneficiaire": 5.0}, "explication": "Suspicion de transit circulaire au sein d'un cycle fermé tripartite avec dispersion active vers de multiples bénéficiaires."}, {"id": 17, "compte": "1370553330", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Stacked Bipartite", "alerte_regles": true, "priorite": "faible", "features": {"in_degree": 2.0, "out_degree": 4.0, "in_out_ratio": 0.2857, "pagerank": 0.0, "scc_size": 3.0, "in_cycle": 1.0, "reciprocite_locale": 0.5, "n_trans_in": 7.0, "n_trans_out": 15.0, "in_degree_beneficiaire": 11.0}, "explication": "[Secours] Nb trans. envoyees : 15.0, Degre entrant beneficiaire : 11.0 - score 1.00."}, {"id": 18, "compte": "1370553330", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Stacked Bipartite", "alerte_regles": true, "priorite": "faible", "features": {"in_degree": 2.0, "out_degree": 4.0, "in_out_ratio": 0.2857, "pagerank": 0.0, "scc_size": 3.0, "in_cycle": 1.0, "reciprocite_locale": 0.5, "n_trans_in": 7.0, "n_trans_out": 15.0, "in_degree_beneficiaire": 10.0}, "explication": "[Secours] Nb trans. envoyees : 15.0, Degre entrant beneficiaire : 10.0 - score 1.00."}, {"id": 19, "compte": "447333678", "score_modele": 1.0, "label_reel": 1, "typologie_reelle": "Cycle", "alerte_regles": true, "priorite": "faible", "features": {"in_degree": 2.0, "out_degree": 16.0, "in_out_ratio": 0.1053, "pagerank": 0.0, "scc_size": 2.0, "in_cycle": 1.0, "reciprocite_locale": 0.0625, "n_trans_in": 12.0, "n_trans_out": 183.0, "in_degree_beneficiaire": 2.0}, "explication": "[Secours] Nb trans. envoyees : 183.0, Degre sortant : 16.0 - score 1.00."}];
+
+  let rows = '';
+  alertsData.forEach((a, i) => {
+    const priorite = a.priorite || 'moyenne';
+    const label = priorite === 'elevee' ? 'Eleve' : (priorite === 'moyenne' ? 'Moyen' : 'Faible');
+    const chips = Object.entries(a.features).map(([k, v]) => `<div class="chip">${FEATURE_LABELS[k] || k} <b>${v}</b></div>`).join('');
+    rows += `
+      <tr class="data-row" onclick="toggleRow('reseau-${i}')">
+        <td><span class="dot ${priorite}"></span><span class="pill ${priorite}">${label}</span></td>
+        <td class="acct">${a.compte}</td>
+        <td class="score">${a.score_modele.toFixed(3)}</td>
+        <td>${a.alerte_regles ? '<span class="check">&#10003;</span>' : '<span class="dash">&mdash;</span>'}</td>
+        <td class="motif">${a.explication}</td>
+        <td class="chevron">&#9662;</td>
+      </tr>
+      <tr class="detail-row" id="reseau-${i}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
+    `;
+  });
+  document.getElementById('alertsList-reseau').innerHTML = rows;
+
+  try {
+    new Chart(document.getElementById('featChart-reseau'), {
+      type: 'bar',
+      data: {
+        labels: featureData.map(f => f.label),
+        datasets: [{ data: featureData.map(f => f.value), backgroundColor: '#3E6B96', borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: '#EDEFF2' }, ticks: { font: { size: 10 } } },
+          y: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+        }
+      }
+    });
+  } catch (e) {
+    document.querySelector('#tab-reseau .chart-wrap').innerHTML =
+      '<p style="color:#6B7280;font-size:12px;padding:16px;">Graphique indisponible.</p>';
+  }
+})();
+
+
+const dropZone = document.getElementById('dropZone');
+['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => {
+  e.preventDefault(); dropZone.style.borderColor = 'var(--steel)';
+}));
+['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => {
+  e.preventDefault(); dropZone.style.borderColor = 'var(--border)';
+}));
+dropZone.addEventListener('drop', e => {
+  const files = e.dataTransfer.files;
+  if (files.length) { document.getElementById('csvFile').files = files; updateSizeWarning(); }
+});
+
+function updateSizeWarning() {
+  const fileInput = document.getElementById('csvFile');
+  const warning = document.getElementById('sizeWarning');
+  const fname = document.getElementById('fileName');
+  if (!fileInput.files.length) { warning.textContent = ''; warning.className = 'upload-status'; fname.textContent = ''; return; }
+  const f = fileInput.files[0];
+  const sizeMB = f.size / (1024 * 1024);
+  fname.textContent = `${f.name} (${sizeMB.toFixed(1)} Mo)`;
+  if (sizeMB > 20) {
+    warning.textContent = 'Fichier volumineux : traitement possible sur 15 a 40 min.';
+    warning.className = 'upload-status error';
+  } else if (sizeMB > 2) {
+    warning.textContent = 'Traitement de quelques minutes.';
+    warning.className = 'upload-status';
+  } else {
+    warning.textContent = '';
+    warning.className = 'upload-status';
+  }
+}
+
+function kpiTile(value, label, risk) {
+  return `<div class="kpi"><div class="value${risk ? ' risk' : ''}">${value}</div><div class="label">${label}</div></div>`;
+}
+
+const SCENARIOS = [
+  { key: 'structuring', label: 'Structuring & Smurfing' },
+  { key: 'cash_intensif', label: 'Cash-intensif' },
+  { key: 'reseau', label: 'Reseau / Graphe' },
+];
+
+function renderScorerAlerts(alertes) {
+  const results = document.getElementById('importResults');
+  if (alertes.length === 0) {
+    results.innerHTML = '<div class="panel"><div class="empty">Aucune alerte sur ce fichier.</div></div>';
+    return;
+  }
+  let html = '';
+  SCENARIOS.forEach(sc => {
+    const groupAlerts = alertes
+      .filter(a => a.scenarios_declenches.includes(sc.label))
+      .sort((a, b) => (b.niveau_risque === 'eleve') - (a.niveau_risque === 'eleve') || (b.scores[sc.key] - a.scores[sc.key]));
+    if (groupAlerts.length === 0) return;
+
+    let rows = '';
+    groupAlerts.forEach((a, i) => {
+      const niveau = a.niveau_risque;
+      const label = niveau === 'eleve' ? 'Eleve' : 'Moyen';
+      const autres = a.scenarios_declenches.filter(s => s !== sc.label);
+      const motif = (a.motifs && a.motifs[sc.label]) || '';
+      const feats = (a.features && a.features[sc.label]) || {};
+      const chips = Object.entries(feats).map(([k, v]) => `<div class="chip">${k} <b>${v}</b></div>`).join('');
+      const rowId = `sc-${sc.key}-${i}`;
+      rows += `
+        <tr class="data-row" onclick="toggleRow('${rowId}')">
+          <td><span class="dot ${niveau}"></span><span class="pill ${niveau}">${label}</span></td>
+          <td class="acct">${a.compte}</td>
+          <td class="score">${a.scores[sc.key].toFixed(3)}</td>
+          <td class="motif">${motif}</td>
+          <td>${autres.length ? autres.join(', ') : '<span class="dash">&mdash;</span>'}</td>
+          <td class="chevron">&#9662;</td>
+        </tr>
+        <tr class="detail-row" id="${rowId}" style="display:none"><td colspan="6"><div class="chips">${chips}</div></td></tr>
+      `;
+    });
+
+    html += `
+      <div class="panel">
+        <div class="panel-head">${sc.label} <span class="count">${groupAlerts.length}</span></div>
+        <table class="alert-table">
+          <thead><tr><th>Niveau</th><th>Compte</th><th>Score</th><th>Motif</th><th>Autre(s) scenario(s)</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+  });
+  results.innerHTML = html;
+}
+
+async function scoreFile() {
+  const fileInput = document.getElementById('csvFile');
+  const status = document.getElementById('uploadStatus');
+  const kpis = document.getElementById('importKpis');
+  const results = document.getElementById('importResults');
+  const btn = document.getElementById('scoreBtn');
+  results.innerHTML = '';
+  kpis.innerHTML = '';
+  status.className = 'upload-status';
+
+  if (!fileInput.files.length) {
+    status.textContent = 'Choisis un fichier CSV d\'abord.';
+    status.className = 'upload-status error';
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('file', fileInput.files[0]);
+
+  btn.disabled = true;
+  status.textContent = 'Analyse en cours...';
+
+  try {
+    const resp = await fetch('/api/score', { method: 'POST', body: formData });
+    const data = await resp.json();
+    if (!resp.ok) {
+      status.textContent = 'Erreur : ' + data.error;
+      status.className = 'upload-status error';
+      btn.disabled = false;
+      return;
+    }
+    status.textContent = '';
+
+    let kpiHtml = '<div class="kpi-row">'
+      + kpiTile(data.n_comptes_total, 'Comptes')
+      + kpiTile(data.n_alertes_total, 'Alertes')
+      + kpiTile(data.n_comptes_haut_risque, 'Haut risque', true);
+    data.repartition_scenarios.forEach(s => {
+      kpiHtml += kpiTile(`${s.n} (${s.pct}%)`, s.scenario);
+    });
+    kpiHtml += '</div>';
+    kpis.innerHTML = kpiHtml;
+
+    renderScorerAlerts(data.alertes);
+  } catch (e) {
+    status.textContent = 'Erreur reseau : ' + e + ' (le serveur app.py tourne-t-il ?)';
+    status.className = 'upload-status error';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>

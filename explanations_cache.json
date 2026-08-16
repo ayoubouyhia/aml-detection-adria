@@ -1,0 +1,194 @@
+{
+  "2690453355": {
+    "score_modele": 1.0,
+    "explication": "Alerte IA smurfing : accumulation régulière de 15k MAD/7j vers deux contreparties, sans franchissement de seuil ni déviation historique."
+  },
+  "structuring:3352168373": {
+    "score_modele": 1.0,
+    "explication": "Présomption de smurfing par concentration de flux provenant de 6 émetteurs distincts vers un unique bénéficiaire en 7 jours."
+  },
+  "structuring:5178956649": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : flux entrants provenant de 6 émetteurs distincts vers un bénéficiaire unique sur 7 jours."
+  },
+  "structuring:8651396591": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : concentration de virements provenant de 5 émetteurs distincts vers un unique bénéficiaire sur 7 jours."
+  },
+  "structuring:1502125726": {
+    "score_modele": 1.0,
+    "explication": "Schéma de collecte suspect : convergence de 8 émetteurs distincts vers un unique bénéficiaire en 7 jours."
+  },
+  "structuring:9045443810": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing via la concentration de virements provenant de 3 émetteurs distincts vers un unique bénéficiaire."
+  },
+  "structuring:1974677286": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : concentration de flux provenant de 6 émetteurs distincts vers un unique bénéficiaire en 7 jours."
+  },
+  "structuring:9472033871": {
+    "score_modele": 1.0,
+    "explication": "Collecte suspecte (smurfing) : six émetteurs distincts ont versé 205 659 MAD vers un unique bénéficiaire en 7 jours."
+  },
+  "structuring:2239279099": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : concentration de virements provenant de 5 émetteurs distincts vers un seul bénéficiaire sur 7 jours."
+  },
+  "structuring:9337769693": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : concentration de virements depuis 6 émetteurs distincts vers un seul bénéficiaire sur 7 jours."
+  },
+  "structuring:6341063487": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de schtroumpfage : 8 émetteurs distincts ont crédité un unique bénéficiaire sur une période de 7 jours."
+  },
+  "structuring:632989302": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : sept émetteurs ont crédité un unique bénéficiaire juste sous le seuil de détection en sept jours."
+  },
+  "structuring:3203488352": {
+    "score_modele": 1.0,
+    "explication": "Soupçon de smurfing : accumulation de 46 339 MAD via 8 contreparties en 7 jours, frôlant le seuil de détection."
+  },
+  "structuring:9188654195": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de smurfing : concentration de virements provenant de 6 émetteurs distincts vers un même bénéficiaire en 7 jours."
+  },
+  "structuring:8394329540": {
+    "score_modele": 1.0,
+    "explication": "Flux rapprochés (14h) reçus de plusieurs émetteurs pour 48 791 MAD sur 7 jours, suspectant un smurfing entrant."
+  },
+  "structuring:5202606492": {
+    "score_modele": 0.999,
+    "explication": "Alerte non fondée : aucun fractionnement détecté, montants très inférieurs au seuil et activité inférieure à l'historique, dossier à classer."
+  },
+  "structuring:6974202577": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de smurfing : six émetteurs distincts ont crédité ce bénéficiaire unique en sept jours."
+  },
+  "structuring:3630468038": {
+    "score_modele": 0.999,
+    "explication": "Faux positif : cumul cash très inférieur aux seuils, sans aucun signe de fractionnement ni déviation historique."
+  },
+  "structuring:5262095561": {
+    "score_modele": 0.999,
+    "explication": "Alerte smurfing : centralisation de flux provenant de deux émetteurs distincts vers un bénéficiaire unique sur sept jours."
+  },
+  "structuring:4852044419": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de smurfing : convergence de virements sous le seuil émis par 6 émetteurs distincts vers un unique bénéficiaire."
+  },
+  "structuring:7166564846": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de smurfing : concentration de fonds provenant de 6 émetteurs distincts vers un unique bénéficiaire en 7 jours."
+  },
+  "cash_intensif:7092670704": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de retraits d'espèces quotidiennement fractionnés sur 7 jours : vérifier la justification économique des opérations auprès du client."
+  },
+  "cash_intensif:1253336976": {
+    "score_modele": 1.0,
+    "explication": "Activité 100% cash caractérisée par des retraits quotidiens répétitifs, suspecte d'un fractionnement systématique d'espèces."
+  },
+  "cash_intensif:9866304494": {
+    "score_modele": 0.999,
+    "explication": "Alerte déclenchée par un ratio cash de 100 % sur une seule transaction dérisoire (89 DH) : classement sans suite."
+  },
+  "cash_intensif:3991102760": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de fractionnement : activité 100% cash calibrée juste sous le seuil légal de 10 000 MAD en 24h."
+  },
+  "cash_intensif:7306182537": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de fractionnement par retraits d'espèces rapprochés sur sept jours sur un compte fonctionnant exclusivement en cash."
+  },
+  "cash_intensif:6343804252": {
+    "score_modele": 1.0,
+    "explication": "Concentration atypique de retraits cash sur 24h dépassant le seuil réglementaire de 10 000 MAD (CGI)."
+  },
+  "cash_intensif:673499913": {
+    "score_modele": 1.0,
+    "explication": "Retraits cash fractionnés et rapprochés sur 7 jours, suggérant une tentative délibérée de contournement des seuils de déclaration."
+  },
+  "cash_intensif:678733743": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de retraits d'espèces fractionnés en raison de 5 opérations rapprochées concentrées sur sept jours."
+  },
+  "cash_intensif:5003688705": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de fractionnement caractérisée par une concentration anormale de cinq retraits d'espèces en sept jours."
+  },
+  "cash_intensif:1235653887": {
+    "score_modele": 0.999,
+    "explication": "Faux positif : opération cash isolée sous les seuils légaux CGI, sans fractionnement ni atypisme, à classer sans suite."
+  },
+  "cash_intensif:3990750333": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de fractionnement via six retraits cash en sept jours représentant l'intégralité des flux du compte."
+  },
+  "reseau:4439492392": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de compte collecteur (fan-in) centralisant les flux de multiples émetteurs vers deux bénéficiaires uniques."
+  },
+  "reseau:1889589489": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de dispersion (« fan-out ») : éclatement fractionné de fonds reçus d'une source unique vers de multiples bénéficiaires."
+  },
+  "reseau:8268684597": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de compte de dispersion massive (fan-out) intégré dans un cycle fermé de blanchiment à trois nœuds."
+  },
+  "reseau:7056266274": {
+    "score_modele": 1.0,
+    "explication": "Compte relais suspect combinant collecte multi-émetteurs et flux circulaires (layering) vers un compte concentrateur majeur."
+  },
+  "cash_intensif:3994438152": {
+    "score_modele": 1.0,
+    "explication": "Retraits d'espèces fractionnés et rapprochés sur compte 100 % cash, suggérant un contournement délibéré des seuils déclaratifs."
+  },
+  "cash_intensif:4897532922": {
+    "score_modele": 1.0,
+    "explication": "Retrait cash isolé de 7 950 MAD sous seuil CGI, sans fractionnement ni atypisme historique : faux positif à classer."
+  },
+  "cash_intensif:5401084157": {
+    "score_modele": 1.0,
+    "explication": "Flux 100% cash via une opération unique frôlant le seuil fiscal de 10 000 MAD : justification économique requise."
+  },
+  "cash_intensif:9285172899": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de retraits cash fractionnés via une fréquence quotidienne anormale (7 retraits en 7 jours) malgré de faibles montants."
+  },
+  "cash_intensif:8289139941": {
+    "score_modele": 0.999,
+    "explication": "Suspicion de fractionnement générée par une fréquence anormale de retraits cash rapprochés (6 opérations en 7 jours)."
+  },
+  "reseau:6342192635": {
+    "score_modele": 1.0,
+    "explication": "Dispersion suspecte en fan-out : compte source émettant 239 virements vers 20 bénéficiaires sans aucun flux entrant détecté."
+  },
+  "reseau:2972056889": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de compte de dispersion (fan-out) redistribuant massivement les flux d'une source unique vers de multiples bénéficiaires."
+  },
+  "reseau:551031553": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de compte collecteur : centralisation de flux entrants multiples et réacheminement circulaire au sein d'une boucle fermée."
+  },
+  "reseau:9279066843": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de compte de dispersion (fan-out) : éclatement de fonds reçus d'une source unique vers de multiples bénéficiaires."
+  },
+  "reseau:6678475829": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de schéma de dispersion (fan-out) avec éclatement massif et fragmenté des flux vers de multiples bénéficiaires."
+  },
+  "reseau:2723802415": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de compte relais réalisant une dispersion unidirectionnelle (fan-out) d'un émetteur unique vers plusieurs bénéficiaires."
+  },
+  "reseau:7773971081": {
+    "score_modele": 1.0,
+    "explication": "Suspicion de transit circulaire au sein d'un cycle fermé tripartite avec dispersion active vers de multiples bénéficiaires."
+  }
+}

@@ -1,0 +1,19 @@
+# Jeux de donnees sources (volumineux, a re-telecharger separement - cf. docstrings des scripts)
+SAML-D.csv
+PS_20174392719_1491204439457_log.csv
+
+# Dependances Node (regenerer via npm install)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Fichiers de verrouillage Office (temporaires, recrees a l'ouverture)
+~$*
+
+# Logs locaux
+*.log

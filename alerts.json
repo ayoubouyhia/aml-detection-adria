@@ -1,0 +1,422 @@
+[
+  {
+    "id": 0,
+    "compte": "3352168373",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 8468.75,
+      "montant_cumule_30j": 309078.68,
+      "ratio_montant_vs_seuil": 0.28,
+      "nb_contreparties_distinctes_7j": 2.0,
+      "ecart_type_montants_7j": 1991.66,
+      "delai_moyen_entre_trans_7j": 84.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.18,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 1,
+    "compte": "5178956649",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 4696.28,
+      "montant_cumule_30j": 1662995.74,
+      "ratio_montant_vs_seuil": 0.47,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 0.0,
+      "delai_moyen_entre_trans_7j": 312.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.51,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 2,
+    "compte": "8651396591",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 38948.41,
+      "montant_cumule_30j": 132113.26,
+      "ratio_montant_vs_seuil": 0.68,
+      "nb_contreparties_distinctes_7j": 3.0,
+      "ecart_type_montants_7j": 6914.34,
+      "delai_moyen_entre_trans_7j": 48.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": 0.1,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 5.0
+    }
+  },
+  {
+    "id": 3,
+    "compte": "1502125726",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 1.0,
+      "montant_cumule_7j": 27946.01,
+      "montant_cumule_30j": 47008.46,
+      "ratio_montant_vs_seuil": 0.56,
+      "nb_contreparties_distinctes_7j": 3.0,
+      "ecart_type_montants_7j": 3641.93,
+      "delai_moyen_entre_trans_7j": 60.0,
+      "ratio_cash_vs_virement_30j": 0.01,
+      "deviation_vs_historique": 0.07,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 8.0
+    }
+  },
+  {
+    "id": 4,
+    "compte": "9045443810",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 53402.16,
+      "montant_cumule_30j": 295997.81,
+      "ratio_montant_vs_seuil": 0.43,
+      "nb_contreparties_distinctes_7j": 7.0,
+      "ecart_type_montants_7j": 6635.69,
+      "delai_moyen_entre_trans_7j": 30.86,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.32,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 3.0
+    }
+  },
+  {
+    "id": 5,
+    "compte": "1974677286",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 164523.16,
+      "montant_cumule_30j": 164523.16,
+      "ratio_montant_vs_seuil": 0.4,
+      "nb_contreparties_distinctes_7j": 2.0,
+      "ecart_type_montants_7j": 110630.07,
+      "delai_moyen_entre_trans_7j": 1704.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.35,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 6,
+    "compte": "9472033871",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 205659.4,
+      "montant_cumule_30j": 211824.8,
+      "ratio_montant_vs_seuil": 0.57,
+      "nb_contreparties_distinctes_7j": 2.0,
+      "ecart_type_montants_7j": 137426.67,
+      "delai_moyen_entre_trans_7j": 312.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.31,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 7,
+    "compte": "2239279099",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 3642.21,
+      "montant_cumule_30j": 3868.29,
+      "ratio_montant_vs_seuil": 0.36,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 0.0,
+      "delai_moyen_entre_trans_7j": 240.0,
+      "ratio_cash_vs_virement_30j": 0.06,
+      "deviation_vs_historique": -0.33,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 5.0
+    }
+  },
+  {
+    "id": 8,
+    "compte": "9337769693",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 18827.42,
+      "montant_cumule_30j": 94779.66,
+      "ratio_montant_vs_seuil": 0.4,
+      "nb_contreparties_distinctes_7j": 9.0,
+      "ecart_type_montants_7j": 1377.34,
+      "delai_moyen_entre_trans_7j": 18.67,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.02,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 9,
+    "compte": "6341063487",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 10657.92,
+      "montant_cumule_30j": 114798.23,
+      "ratio_montant_vs_seuil": 0.6,
+      "nb_contreparties_distinctes_7j": 2.0,
+      "ecart_type_montants_7j": 926.64,
+      "delai_moyen_entre_trans_7j": 84.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": 0.05,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 8.0
+    }
+  },
+  {
+    "id": 10,
+    "compte": "632989302",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 1.0,
+      "montant_cumule_7j": 97521.12,
+      "montant_cumule_30j": 166370.45,
+      "ratio_montant_vs_seuil": 0.79,
+      "nb_contreparties_distinctes_7j": 6.0,
+      "ecart_type_montants_7j": 21733.86,
+      "delai_moyen_entre_trans_7j": 27.43,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": 0.48,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 7.0
+    }
+  },
+  {
+    "id": 11,
+    "compte": "3203488352",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 46339.36,
+      "montant_cumule_30j": 129858.69,
+      "ratio_montant_vs_seuil": 0.78,
+      "nb_contreparties_distinctes_7j": 8.0,
+      "ecart_type_montants_7j": 4526.03,
+      "delai_moyen_entre_trans_7j": 30.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": 0.07,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 2.0
+    }
+  },
+  {
+    "id": 12,
+    "compte": "9188654195",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 7280.31,
+      "montant_cumule_30j": 39278.64,
+      "ratio_montant_vs_seuil": 0.38,
+      "nb_contreparties_distinctes_7j": 3.0,
+      "ecart_type_montants_7j": 1258.84,
+      "delai_moyen_entre_trans_7j": 56.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.13,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 13,
+    "compte": "8394329540",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Smurfing",
+    "alerte_regles": false,
+    "priorite": "moyenne",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 48791.65,
+      "montant_cumule_30j": 125329.67,
+      "ratio_montant_vs_seuil": 0.21,
+      "nb_contreparties_distinctes_7j": 5.0,
+      "ecart_type_montants_7j": 3616.22,
+      "delai_moyen_entre_trans_7j": 14.0,
+      "ratio_cash_vs_virement_30j": 0.3,
+      "deviation_vs_historique": -0.12,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 2.0
+    }
+  },
+  {
+    "id": 14,
+    "compte": "5202606492",
+    "score_modele": 0.999,
+    "label_reel": 0,
+    "typologie_reelle": "Normal_Cash_Deposits",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 10954.02,
+      "montant_cumule_30j": 10954.02,
+      "ratio_montant_vs_seuil": 0.12,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 1159.48,
+      "delai_moyen_entre_trans_7j": 216.0,
+      "ratio_cash_vs_virement_30j": 1.0,
+      "deviation_vs_historique": -0.65,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 1.0
+    }
+  },
+  {
+    "id": 15,
+    "compte": "6974202577",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 7667.06,
+      "montant_cumule_30j": 7667.06,
+      "ratio_montant_vs_seuil": 0.77,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 0.0,
+      "delai_moyen_entre_trans_7j": 2136.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -0.2,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 16,
+    "compte": "3630468038",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Smurfing",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 12531.92,
+      "montant_cumule_30j": 14292.43,
+      "ratio_montant_vs_seuil": 0.26,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 846.91,
+      "delai_moyen_entre_trans_7j": 42.0,
+      "ratio_cash_vs_virement_30j": 1.0,
+      "deviation_vs_historique": -0.18,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 1.0
+    }
+  },
+  {
+    "id": 17,
+    "compte": "5262095561",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Smurfing",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 12415.02,
+      "montant_cumule_30j": 22591.15,
+      "ratio_montant_vs_seuil": 0.47,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 1511.09,
+      "delai_moyen_entre_trans_7j": 42.0,
+      "ratio_cash_vs_virement_30j": 1.0,
+      "deviation_vs_historique": -0.23,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 2.0
+    }
+  },
+  {
+    "id": 18,
+    "compte": "4852044419",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "nb_trans_sous_seuil_7j": 1.0,
+      "montant_cumule_7j": 8440.36,
+      "montant_cumule_30j": 8912.01,
+      "ratio_montant_vs_seuil": 0.84,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 0.0,
+      "delai_moyen_entre_trans_7j": 168.0,
+      "ratio_cash_vs_virement_30j": 0.05,
+      "deviation_vs_historique": -0.26,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  },
+  {
+    "id": 19,
+    "compte": "7166564846",
+    "score_modele": 0.999,
+    "label_reel": 1,
+    "typologie_reelle": "Structuring",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "nb_trans_sous_seuil_7j": 0.0,
+      "montant_cumule_7j": 2652.74,
+      "montant_cumule_30j": 2652.74,
+      "ratio_montant_vs_seuil": 0.27,
+      "nb_contreparties_distinctes_7j": 1.0,
+      "ecart_type_montants_7j": 0.0,
+      "delai_moyen_entre_trans_7j": 1512.0,
+      "ratio_cash_vs_virement_30j": 0.0,
+      "deviation_vs_historique": -1.34,
+      "nb_emetteurs_distincts_vers_beneficiaire_7j": 6.0
+    }
+  }
+]

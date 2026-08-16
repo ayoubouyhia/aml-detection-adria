@@ -1,0 +1,422 @@
+[
+  {
+    "id": 0,
+    "compte": "8748036762",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Bipartite",
+    "alerte_regles": false,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 3.0,
+      "in_out_ratio": 0.2,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 8.0,
+      "n_trans_out": 6.0,
+      "in_degree_beneficiaire": 3.0
+    }
+  },
+  {
+    "id": 1,
+    "compte": "4439492392",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Layered_Fan_Out",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 21.0,
+      "out_degree": 2.0,
+      "in_out_ratio": 0.875,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 246.0,
+      "n_trans_out": 16.0,
+      "in_degree_beneficiaire": 12.0
+    }
+  },
+  {
+    "id": 2,
+    "compte": "6342192635",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Layered_Fan_In",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 0.0,
+      "out_degree": 20.0,
+      "in_out_ratio": 0.0,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 0.0,
+      "n_trans_out": 239.0,
+      "in_degree_beneficiaire": 3.0
+    }
+  },
+  {
+    "id": 3,
+    "compte": "1889589489",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Scatter-Gather",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 10.0,
+      "in_out_ratio": 0.0833,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 7.0,
+      "n_trans_out": 114.0,
+      "in_degree_beneficiaire": 10.0
+    }
+  },
+  {
+    "id": 4,
+    "compte": "8268684597",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cycle",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 18.0,
+      "in_out_ratio": 0.0952,
+      "pagerank": 0.0,
+      "scc_size": 3.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.1111,
+      "n_trans_in": 5.0,
+      "n_trans_out": 200.0,
+      "in_degree_beneficiaire": 3.0
+    }
+  },
+  {
+    "id": 5,
+    "compte": "2972056889",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Bipartite",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 15.0,
+      "in_out_ratio": 0.0588,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 6.0,
+      "n_trans_out": 183.0,
+      "in_degree_beneficiaire": 10.0
+    }
+  },
+  {
+    "id": 6,
+    "compte": "7056266274",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Scatter-Gather",
+    "alerte_regles": true,
+    "priorite": "elevee",
+    "features": {
+      "in_degree": 8.0,
+      "out_degree": 3.0,
+      "in_out_ratio": 0.6667,
+      "pagerank": 0.0,
+      "scc_size": 2.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.3333,
+      "n_trans_in": 87.0,
+      "n_trans_out": 12.0,
+      "in_degree_beneficiaire": 21.0
+    }
+  },
+  {
+    "id": 7,
+    "compte": "551031553",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Fan_Out",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 18.0,
+      "out_degree": 3.0,
+      "in_out_ratio": 0.8182,
+      "pagerank": 0.0,
+      "scc_size": 3.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.6667,
+      "n_trans_in": 192.0,
+      "n_trans_out": 11.0,
+      "in_degree_beneficiaire": 3.0
+    }
+  },
+  {
+    "id": 8,
+    "compte": "551031553",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Fan_Out",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 18.0,
+      "out_degree": 3.0,
+      "in_out_ratio": 0.8182,
+      "pagerank": 0.0,
+      "scc_size": 3.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.6667,
+      "n_trans_in": 192.0,
+      "n_trans_out": 11.0,
+      "in_degree_beneficiaire": 11.0
+    }
+  },
+  {
+    "id": 9,
+    "compte": "8147674863",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Fan_Out",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 0.0,
+      "out_degree": 19.0,
+      "in_out_ratio": 0.0,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 0.0,
+      "n_trans_out": 232.0,
+      "in_degree_beneficiaire": 14.0
+    }
+  },
+  {
+    "id": 10,
+    "compte": "9279066843",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cycle",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 21.0,
+      "in_out_ratio": 0.0435,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 4.0,
+      "n_trans_out": 168.0,
+      "in_degree_beneficiaire": 2.0
+    }
+  },
+  {
+    "id": 11,
+    "compte": "6678475829",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Gather-Scatter",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 23.0,
+      "in_out_ratio": 0.0769,
+      "pagerank": 0.0,
+      "scc_size": 2.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.0435,
+      "n_trans_in": 14.0,
+      "n_trans_out": 283.0,
+      "in_degree_beneficiaire": 12.0
+    }
+  },
+  {
+    "id": 12,
+    "compte": "9130848199",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Stacked Bipartite",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 26.0,
+      "in_out_ratio": 0.069,
+      "pagerank": 0.0,
+      "scc_size": 2.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.0385,
+      "n_trans_in": 7.0,
+      "n_trans_out": 196.0,
+      "in_degree_beneficiaire": 3.0
+    }
+  },
+  {
+    "id": 13,
+    "compte": "2307635571",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Stacked Bipartite",
+    "alerte_regles": true,
+    "priorite": "moyenne",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 12.0,
+      "in_out_ratio": 0.0714,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 8.0,
+      "n_trans_out": 90.0,
+      "in_degree_beneficiaire": 2.0
+    }
+  },
+  {
+    "id": 14,
+    "compte": "2723802415",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Layered_Fan_Out",
+    "alerte_regles": false,
+    "priorite": "faible",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 2.0,
+      "in_out_ratio": 0.25,
+      "pagerank": 0.0,
+      "scc_size": 1.0,
+      "in_cycle": 0.0,
+      "reciprocite_locale": 0.0,
+      "n_trans_in": 3.0,
+      "n_trans_out": 5.0,
+      "in_degree_beneficiaire": 2.0
+    }
+  },
+  {
+    "id": 15,
+    "compte": "9103907180",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Stacked Bipartite",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "in_degree": 1.0,
+      "out_degree": 31.0,
+      "in_out_ratio": 0.0303,
+      "pagerank": 0.0,
+      "scc_size": 2.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.0323,
+      "n_trans_in": 1.0,
+      "n_trans_out": 219.0,
+      "in_degree_beneficiaire": 2.0
+    }
+  },
+  {
+    "id": 16,
+    "compte": "7773971081",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Fan_In",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 4.0,
+      "in_out_ratio": 0.2857,
+      "pagerank": 0.0,
+      "scc_size": 3.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.5,
+      "n_trans_in": 6.0,
+      "n_trans_out": 15.0,
+      "in_degree_beneficiaire": 5.0
+    }
+  },
+  {
+    "id": 17,
+    "compte": "1370553330",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Stacked Bipartite",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 4.0,
+      "in_out_ratio": 0.2857,
+      "pagerank": 0.0,
+      "scc_size": 3.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.5,
+      "n_trans_in": 7.0,
+      "n_trans_out": 15.0,
+      "in_degree_beneficiaire": 11.0
+    }
+  },
+  {
+    "id": 18,
+    "compte": "1370553330",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Stacked Bipartite",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 4.0,
+      "in_out_ratio": 0.2857,
+      "pagerank": 0.0,
+      "scc_size": 3.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.5,
+      "n_trans_in": 7.0,
+      "n_trans_out": 15.0,
+      "in_degree_beneficiaire": 10.0
+    }
+  },
+  {
+    "id": 19,
+    "compte": "447333678",
+    "score_modele": 1.0,
+    "label_reel": 1,
+    "typologie_reelle": "Cycle",
+    "alerte_regles": true,
+    "priorite": "faible",
+    "features": {
+      "in_degree": 2.0,
+      "out_degree": 16.0,
+      "in_out_ratio": 0.1053,
+      "pagerank": 0.0,
+      "scc_size": 2.0,
+      "in_cycle": 1.0,
+      "reciprocite_locale": 0.0625,
+      "n_trans_in": 12.0,
+      "n_trans_out": 183.0,
+      "in_degree_beneficiaire": 2.0
+    }
+  }
+]
