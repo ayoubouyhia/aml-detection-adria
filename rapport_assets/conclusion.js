@@ -51,6 +51,7 @@ const references = [
   specialTitle("References"),
   body("[1] Lopez-Rojas, E., Elmir, A., Axelsson, S., \"PaySim: A financial mobile money simulator for fraud detection\", 28th European Modeling and Simulation Symposium, 2016."),
   body("[1b] Weber, M. et al., \"Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics\", Elliptic Data Set, 2019 - jeu de donnees evalue et ecarte pour le prototype reseau (cf. Chapitre 4)."),
+  body("[1c] Blanuša, J., Cravero Baraja, M., Anghel, A., von Niederhäusern, L., Altman, E., Pozidis, H., Atasu, K., \"Graph Feature Preprocessor: Real-time Subgraph-based Feature Extraction for Financial Crime Detection\", ACM International Conference on AI in Finance (ICAIF), 2024 - arXiv:2402.08593."),
   body("[2] Financial Action Task Force (FATF/GAFI), \"Report on Money Laundering Typologies 2000-2001\", disponible sur fincen.gov, consulte durant le stage."),
   body("[3] Haut-Commissariat au Plan (HCP), \"Enquete Nationale sur les Unites de Production operant dans l'Informel 2023/2024\", hcp.ma, consulte durant le stage."),
   body("[4] Code General des Impots du Royaume du Maroc, articles 11-II, 106 et 193 (paiements en especes), consulte via fiscamaroc.com durant le stage."),
