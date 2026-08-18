@@ -66,6 +66,10 @@ FEATURE_LABELS = {
     "ratio_cash_vs_virement_30j": "Ratio cash / virement (30j)",
     "deviation_vs_historique": "Deviation vs historique (z)",
     "nb_emetteurs_distincts_vers_beneficiaire_7j": "Emetteurs distincts -> 1 benef. (7j)",
+    "montant_cumule_recu_7j": "Montant cumule recu (7j)",
+    "nb_transactions_recues_7j": "Nb transactions recues (7j)",
+    "ecart_type_montants_recus_7j": "Ecart-type montants recus (7j)",
+    "delai_moyen_entre_receptions_7j": "Delai moyen entre receptions (h)",
     # cash-intensif
     "nb_retraits_cash_7j": "Nb retraits cash (7j)",
     "montant_cash_cumule_24h": "Montant cash cumule (24h)",

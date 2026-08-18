@@ -193,6 +193,9 @@ FEATURE_COLUMNS = [
     "ratio_montant_vs_seuil", "nb_contreparties_distinctes_7j", "ecart_type_montants_7j",
     "delai_moyen_entre_trans_7j", "ratio_cash_vs_virement_30j", "deviation_vs_historique",
     "nb_emetteurs_distincts_vers_beneficiaire_7j",
+    # Ajoutees pour renforcer le rappel smurfing (cf compute_receiver_features) :
+    "montant_cumule_recu_7j", "nb_transactions_recues_7j",
+    "ecart_type_montants_recus_7j", "delai_moyen_entre_receptions_7j",
 ]
 
 
@@ -335,6 +338,20 @@ def compute_receiver_features(group, cols):
     g["nb_emetteurs_distincts_seuil_7j"] = (
         g["_sender_code_near_threshold"].rolling("7D").apply(lambda x: len(set(x) - {-1}), raw=True)
     )
+
+    # Features supplementaires cote beneficiaire, ajoutees pour renforcer le rappel smurfing
+    # (32,9%, nettement plus faible que structuring 58,8% dans le meme prototype) - le signal
+    # emetteur (nb_emetteurs_distincts...) pesait deja peu dans le modele ; on enrichit
+    # specifiquement le cote reception plutot que d'ajouter encore des variables emetteur.
+    g["montant_cumule_recu_7j"] = g[cols["amount"]].rolling("7D").sum()
+    g["nb_transactions_recues_7j"] = g[cols["amount"]].rolling("7D").count()
+    # Ecart-type des montants recus : une signature de smurfing typique est un groupe de
+    # versements de montant TRES SIMILAIRE (chacun sous le seuil) - un ecart-type bas ici,
+    # a la difference d'une activite de reception normale et heterogene.
+    g["ecart_type_montants_recus_7j"] = g[cols["amount"]].rolling("7D").std().fillna(0)
+    diff_hours_recu = g.index.to_series().diff().dt.total_seconds() / 3600
+    g["delai_moyen_entre_receptions_7j"] = diff_hours_recu.rolling("7D").mean()
+
     return g.reset_index()
 
 

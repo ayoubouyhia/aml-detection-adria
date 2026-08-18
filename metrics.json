@@ -1,37 +1,37 @@
 {
   "model_name": "XGBoost (hyperparametres par defaut - tuning tente, non concluant)",
   "hyperparametres_optimises": {
-    "subsample": 1.0,
-    "n_estimators": 500,
-    "min_child_weight": 3,
-    "max_depth": 6,
-    "learning_rate": 0.03,
-    "colsample_bytree": 0.8
+    "subsample": 0.6,
+    "n_estimators": 300,
+    "min_child_weight": 7,
+    "max_depth": 8,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.6
   },
   "validation": "split temporel (out-of-time) : entraine sur le passe, teste sur le futur",
   "split_date_coupure": "2023-05-18",
   "test_date_debut": "2023-05-18",
   "test_date_fin": "2023-08-23",
-  "threshold_proba": 0.993,
-  "precision": 0.748,
-  "recall": 0.501,
-  "precision_seuil_defaut_0_5": 0.122,
-  "recall_seuil_defaut_0_5": 0.655,
+  "threshold_proba": 0.989,
+  "precision": 0.958,
+  "recall": 0.728,
+  "precision_seuil_defaut_0_5": 0.485,
+  "recall_seuil_defaut_0_5": 0.794,
   "precision_rules": 0.0,
   "recall_rules": 0.117,
   "false_positive_rate_model": 0.0,
   "false_positive_rate_rules": 0.307,
-  "false_positive_rate_rf": 0.042,
+  "false_positive_rate_rf": 0.032,
   "regle_maroc_RM1": {
     "description": "Signature hawala (R3) restreinte aux transactions liees au Maroc (localisation bancaire ou devise = Moroccan dirham) - ancrage BAM/ANRF, cf rapport de stage.",
     "n_declenchements_total": 0,
     "n_vrais_positifs": 0
   },
   "n_test": 2873494,
-  "n_alerts_model": 563,
+  "n_alerts_model": 639,
   "diagnostic_surconfiance": {
-    "fraction_scores_extremes": 0.994,
-    "brier_score": 0.0014,
+    "fraction_scores_extremes": 0.999,
+    "brier_score": 0.0003,
     "courbe_calibration": [
       {
         "proba_predite": 0.0,
@@ -70,7 +70,7 @@
         "frequence_reelle": 0.0
       },
       {
-        "proba_predite": 0.018,
+        "proba_predite": 0.005,
         "frequence_reelle": 0.003
       }
     ]
@@ -79,33 +79,37 @@
     "rappel_par_typologie": {
       "Structuring": {
         "n_cas": 558,
-        "n_detectes": 328,
-        "recall": 0.588,
-        "score_moyen": 0.707
+        "n_detectes": 441,
+        "recall": 0.79,
+        "score_moyen": 0.838
       },
       "Smurfing": {
         "n_cas": 283,
-        "n_detectes": 93,
-        "recall": 0.329,
-        "score_moyen": 0.547
+        "n_detectes": 171,
+        "recall": 0.604,
+        "score_moyen": 0.697
       }
     },
     "composition_alertes": {
-      "Structuring": 328,
-      "Smurfing": 93,
-      "faux_positifs": 142
+      "Structuring": 441,
+      "Smurfing": 171,
+      "faux_positifs": 27
     }
   },
   "feature_importances": {
-    "nb_contreparties_distinctes_7j": 0.3433,
-    "montant_cumule_7j": 0.2026,
-    "ratio_cash_vs_virement_30j": 0.1961,
-    "ratio_montant_vs_seuil": 0.0658,
-    "nb_emetteurs_distincts_vers_beneficiaire_7j": 0.0634,
-    "ecart_type_montants_7j": 0.0505,
-    "delai_moyen_entre_trans_7j": 0.023,
-    "nb_trans_sous_seuil_7j": 0.0214,
-    "montant_cumule_30j": 0.021,
-    "deviation_vs_historique": 0.0128
+    "nb_transactions_recues_7j": 0.5462,
+    "nb_emetteurs_distincts_vers_beneficiaire_7j": 0.1116,
+    "delai_moyen_entre_receptions_7j": 0.1023,
+    "ratio_cash_vs_virement_30j": 0.0857,
+    "ratio_montant_vs_seuil": 0.0303,
+    "montant_cumule_7j": 0.0216,
+    "nb_contreparties_distinctes_7j": 0.0191,
+    "montant_cumule_30j": 0.0176,
+    "nb_trans_sous_seuil_7j": 0.0149,
+    "delai_moyen_entre_trans_7j": 0.0131,
+    "montant_cumule_recu_7j": 0.0123,
+    "ecart_type_montants_recus_7j": 0.0091,
+    "ecart_type_montants_7j": 0.0086,
+    "deviation_vs_historique": 0.0075
   }
 }
