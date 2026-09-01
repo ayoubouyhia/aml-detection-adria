@@ -153,12 +153,14 @@ function chapterTitlePage(chapNum, titre, objectif) {
   ];
 }
 
-function figure(chapNum, filename, caption, widthPx = 480) {
+function figure(chapNum, filename, caption, widthPx = 480, ratio = 1.62) {
   const num = nextFigNum(chapNum);
   const imgPath = CHARTS + filename;
   const imgBuffer = fs.readFileSync(imgPath);
-  // dimensions reelles approx 2000x1250 -> ratio 1.6
-  const heightPx = Math.round(widthPx / 1.62);
+  // ratio par defaut 1.62 : dimensions reelles des graphiques matplotlib (~2000x1250).
+  // Les captures d'ecran du dashboard ont des proportions differentes - passer le ratio
+  // reel (largeur/hauteur de l'image source) au lieu de forcer 1.62 evite de les etirer.
+  const heightPx = Math.round(widthPx / ratio);
   figureLog.push({ num, caption });
   return [
     new Paragraph({
