@@ -124,9 +124,9 @@ const doc = new Document({
       footers: { default: footerCentered() },
       children: [
         ...introGenerale, pb(),
-        ...chapitre1,
-        ...chapitre2,
-        ...chapitre3,
+        ...chapitre1, pb(),
+        ...chapitre2, pb(),
+        ...chapitre3, pb(),
         ...chapitre4,
         ...conclusionGenerale,
         ...references,
