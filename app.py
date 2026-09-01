@@ -421,5 +421,11 @@ def api_score_all():
 
 
 if __name__ == "__main__":
-    print("Dashboard + API de scoring : http://127.0.0.1:5000")
-    app.run(debug=True, port=5000)
+    # debug=True expose la console de debogage Werkzeug, qui permet l'execution de code
+    # arbitraire depuis une page d'erreur - un risque reel des qu'un serveur est accessible
+    # au-dela de 127.0.0.1. Desactive ici ; en local, la variable FLASK_DEBUG=1 le
+    # reactive explicitement pour qui en a besoin sans en faire le comportement par defaut.
+    debug_mode = os.environ.get("FLASK_DEBUG") == "1"
+    port = int(os.environ.get("PORT", 5000))
+    print(f"Dashboard + API de scoring : http://127.0.0.1:{port}")
+    app.run(debug=debug_mode, host="0.0.0.0", port=port)
