@@ -53,12 +53,12 @@ const tableDesMatieres = [
 ];
 
 const introGenerale = [
-  specialTitle("Introduction Generale"),
+  specialTitle("Introduction Générale"),
   new Paragraph({
     alignment: AlignmentType.JUSTIFIED,
     spacing: { line: 360, after: 200 },
     children: [new TextRun({
-      text: "L'activite d'une banque repose en grande partie sur la confiance et sur le respect d'un cadre reglementaire de plus en plus exigeant, dont la lutte contre le blanchiment de capitaux constitue une composante centrale. C'est dans ce contexte qu'Adria Business & Technology, entreprise marocaine positionnee sur le conseil et l'integration de solutions pour le secteur bancaire, souhaite developper une offre de detection du blanchiment de capitaux adaptee aux typologies marocaines.",
+      text: "L'activité d'une banque repose en grande partie sur la confiance et sur le respect d'un cadre réglementaire de plus en plus exigeant, dont la lutte contre le blanchiment de capitaux constitue une composante centrale. C'est dans ce contexte qu'Adria Business & Technology, entreprise marocaine positionnée sur le conseil et l'intégration de solutions pour le secteur bancaire, souhaite développer une offre de détection du blanchiment de capitaux adaptée aux typologies marocaines.",
       font: TNR, size: 24,
     })],
   }),
@@ -66,7 +66,7 @@ const introGenerale = [
     alignment: AlignmentType.JUSTIFIED,
     spacing: { line: 360, after: 200 },
     children: [new TextRun({
-      text: "Ce projet presente une particularite structurante : Adria ne dispose d'aucune donnee bancaire reelle, ni d'acces au core banking de ses clients potentiels. C'est dans ce cadre que s'inscrit le present stage de fin d'annee, dont l'objectif est de demontrer la faisabilite technique d'une detection par apprentissage automatique, en construisant et validant la methodologie sur des jeux de donnees synthetiques labellises, avant d'envisager une validation sur donnees reelles lors d'un futur partenariat bancaire.",
+      text: "Ce projet présente une particularité structurante : Adria ne dispose d'aucune donnée bancaire réelle, ni d'accès au core banking de ses clients potentiels. C'est dans ce cadre que s'inscrit le présent stage de fin d'année, dont l'objectif est de démontrer la faisabilité technique d'une détection par apprentissage automatique, en construisant et validant la méthodologie sur des jeux de données synthétiques labellisées, avant d'envisager une validation sur données réelles lors d'un futur partenariat bancaire.",
       font: TNR, size: 24,
     })],
   }),
@@ -74,7 +74,7 @@ const introGenerale = [
     alignment: AlignmentType.JUSTIFIED,
     spacing: { line: 360, after: 200 },
     children: [new TextRun({
-      text: "Le present rapport s'articule autour de quatre chapitres. Le premier presente l'organisme d'accueil et le contexte du projet. Le second detaille le cadrage technique et la methodologie commune retenue. Le troisieme decrit l'architecture technique mise en place. Le quatrieme presente en detail la realisation et les resultats des trois prototypes construits durant le stage - structuring/smurfing, cash-intensif et analyse de reseau - ainsi que leur traduction en valeur metier. Le rapport se conclut par un bilan honnete des limites de ce travail et par le chemin identifie vers une integration bancaire reelle.",
+      text: "Le présent rapport s'articule autour de quatre chapitres. Le premier présente l'organisme d'accueil et le contexte du projet. Le second détaille le cadrage technique et la méthodologie commune retenue. Le troisième décrit l'architecture technique mise en place. Le quatrième présente en détail la réalisation et les résultats des trois prototypes construits durant le stage - structuring/smurfing, cash-intensif et analyse de réseau - ainsi que leur traduction en valeur métier. Le rapport se conclut par un bilan honnête des limites de ce travail et par le chemin identifié vers une intégration bancaire réelle.",
       font: TNR, size: 24,
     })],
   }),

@@ -86,9 +86,9 @@ const pageDeGarde = [
 // ===========================================================================
 const dedicace = [
   specialTitle("Dédicace"),
-  italicCentered("Je dedie ce travail a mes parents, pour leur soutien indéfectible tout au long de mon parcours,"),
+  italicCentered("Je dédié ce travail a mes parents, pour leur soutien indéfectible tout au long de mon parcours,"),
   italicCentered("a mes proches, pour leurs encouragements constants,"),
-  italicCentered("au corps professoral de l'EMSI, pour la formation et l'accompagnement recus durant ces années,"),
+  italicCentered("au corps professoral de l'EMSI, pour la formation et l'accompagnement reçus durant ces années,"),
   italicCentered("et a toute personne qui prendra le temps de lire ce rapport."),
 ];
 
@@ -102,10 +102,10 @@ const remerciements = [
 
 const resume = [
   specialTitle("Résumé"),
-  body("Ce rapport présente le travail realise durant un stage de deux mois chez Adria Business & Technology, portant sur la faisabilité d'une détection du blanchiment de capitaux par apprentissage automatique, dans la perspective d'un futur produit destine aux banques marocaines."),
-  body("Adria ne disposant d'aucune donnée bancaire réelle ni d'accès au core banking de ses clients potentiels, l'approche retenue consiste a construire et valider la méthodologie de détection sur des jeux de données synthetiques labellises (SAML-D), avant d'envisager une validation sur données réelles lors d'un futur partenariat bancaire."),
-  body("Trois prototypes independants ont été construits et valides : un premier ciblant le structuring et le smurfing (fractionnement de virements), un second ciblant les typologies cash-intensif avec des seuils calibres sur le Code Général des Impots marocain, et un troisième fondé sur l'analyse du graphe des transactions (cycles, schemas en éventail, grappes denses). Chaque prototype combine un moteur de règles métier et un modèle XGBoost, valide par un split temporel hors échantillon et un diagnostic de calibration, avec un souci constant de transparence sur les limites méthodologiques rencontrees - dont une fuite de données détectée et corrigee sur le prototype réseau."),
-  body("Les résultats montrent une réduction très significative du volume d'alertes par rapport à un moteur de règles seul, tout en conservant un rappel exploitable, ainsi qu'une traduction concrete de la valeur métier pour un analyste de conformité. Un dashboard unifie et une API de scoring ont été developpes pour illustrer l'exploitabilité opérationnelle des modèles. Le rapport conclut sur les limites assumees du prototype (données synthetiques, absence de validation sur données réelles) et sur le chemin concret vers une intégration bancaire."),
+  body("Ce rapport présente le travail réalisé durant un stage de deux mois chez Adria Business & Technology, portant sur la faisabilité d'une détection du blanchiment de capitaux par apprentissage automatique, dans la perspective d'un futur produit destine aux banques marocaines."),
+  body("Adria ne disposant d'aucune donnée bancaire réelle ni d'accès au core banking de ses clients potentiels, l'approche retenue consiste a construire et valider la méthodologie de détection sur des jeux de données synthétiques labellises (SAML-D), avant d'envisager une validation sur données réelles lors d'un futur partenariat bancaire."),
+  body("Trois prototypes indépendants ont été construits et valides : un premier ciblant le structuring et le smurfing (fractionnement de virements), un second ciblant les typologies cash-intensif avec des seuils calibres sur le Code Général des Impôts marocain, et un troisième fondé sur l'analyse du graphe des transactions (cycles, schémas en éventail, grappes denses). Chaque prototype combine un moteur de règles métier et un modèle XGBoost, valide par un split temporel hors échantillon et un diagnostic de calibration, avec un souci constant de transparence sur les limites méthodologiques rencontrées - dont une fuite de données détectée et corrigée sur le prototype réseau."),
+  body("Les résultats montrent une réduction très significative du volume d'alertes par rapport à un moteur de règles seul, tout en conservant un rappel exploitable, ainsi qu'une traduction concrète de la valeur métier pour un analyste de conformité. Un dashboard unifie et une API de scoring ont été développés pour illustrer l'exploitabilité opérationnelle des modèles. Le rapport conclut sur les limites assumées du prototype (données synthétiques, absence de validation sur données réelles) et sur le chemin concret vers une intégration bancaire."),
   new Paragraph({ spacing: { before: 300 }, children: [
     new TextRun({ text: "Mots clés : ", font: TNR, size: 24, bold: true }),
     new TextRun({ text: "blanchiment de capitaux, machine learning, XGBoost, détection de fraude, analyse de réseau, conformité bancaire, Maroc.", font: TNR, size: 24 }),
@@ -114,13 +114,13 @@ const resume = [
 
 const abstract = [
   specialTitle("Abstract"),
-  body("This report presents thé work carried out during a two-month internship at Adria Business & Technology, focused on thé feasibility of detecting money laundering using machine learning, with a view to a future product aimed at Moroccan banks."),
-  body("Since Adria has no access to réal banking data or to its prospective clients' core banking systems, thé approach adopted consists of building and validating thé détection methodology on labeled synthetic datasets (SAML-D), before considering validation on réal data through a future banking partnership."),
-  body("Three independent prototypes were built and validated: a first one targeting structuring and smurfing (payment fragmentation), a second targeting cash-intensive typologies with thresholds calibrated on thé Moroccan Général Tax Code, and a third based on transaction graph analysis (cycles, fan patterns, dense clusters). Each prototype combines a business-rule engine with an XGBoost model, validated through an out-of-time split and a calibration diagnostic, with constant attention to transparency about methodological limitations encountered - including a data leak that was detected and corrected on thé network prototype."),
-  body("Results show a very significant réduction in alert volume compared to a rules-only engine, while keeping recall at an actionable level, along with a concrete translation of business value for a compliance analyst. A unified dashboard and a scoring API were developed to illustrate thé operational usability of thé models. Thé report concludes with thé prototype's acknowledged limitations (synthetic data, no validation on réal data) and thé concrete path toward banking intégration."),
+  body("This report presents the work carried out during a two-month internship at Adria Business & Technology, focused on the feasibility of detecting money laundering using machine learning, with a view to a future product aimed at Moroccan banks."),
+  body("Since Adria has no access to real banking data or to its prospective clients' core banking systems, the approach adopted consists of building and validating the detection methodology on labeled synthetic datasets (SAML-D), before considering validation on real data through a future banking partnership."),
+  body("Three independent prototypes were built and validated: a first one targeting structuring and smurfing (payment fragmentation), a second targeting cash-intensive typologies with thresholds calibrated on the Moroccan General Tax Code, and a third based on transaction graph analysis (cycles, fan patterns, dense clusters). Each prototype combines a business-rule engine with an XGBoost model, validated through an out-of-time split and a calibration diagnostic, with constant attention to transparency about methodological limitations encountered - including a data leak that was detected and corrected on the network prototype."),
+  body("Results show a very significant reduction in alert volume compared to a rules-only engine, while keeping recall at an actionable level, along with a concrète translation of business value for a compliance analyst. A unified dashboard and a scoring API were developed to illustrate the operational usability of the models. The report concludes with the prototype's acknowledged limitations (synthetic data, no validation on real data) and the concrète path toward banking integration."),
   new Paragraph({ spacing: { before: 300 }, children: [
     new TextRun({ text: "Keywords : ", font: TNR, size: 24, bold: true }),
-    new TextRun({ text: "money laundering, machine learning, XGBoost, fraud détection, network analysis, banking compliance, Morocco.", font: TNR, size: 24 }),
+    new TextRun({ text: "money laundering, machine learning, XGBoost, fraud detection, network analysis, banking compliance, Morocco.", font: TNR, size: 24 }),
   ] }),
 ];
 
@@ -128,15 +128,15 @@ const glossaireData = [
   ["AML", "Anti-Money Laundering (lutte contre le blanchiment de capitaux)"],
   ["ANRF", "Autorité Nationale du Renseignement Financier"],
   ["BAM", "Bank Al-Maghrib"],
-  ["CGI", "Code Général des Impots (Maroc)"],
+  ["CGI", "Code Général des Impôts (Maroc)"],
   ["DH", "Dirham marocain"],
-  ["FATF / GAFI", "Financial Action Task Force / Groupe d'Action Financiere"],
+  ["FATF / GAFI", "Financial Action Task Force / Groupe d'Action Financière"],
   ["FPR", "False Positive Raté (taux de faux positifs)"],
   ["HCP", "Haut-Commissariat au Plan"],
   ["KYC", "Know Your Customer"],
   ["LBC/FT", "Lutte contre le Blanchiment de Capitaux et le Financement du Terrorisme"],
   ["ML", "Machine Learning"],
-  ["PEP", "Personne Politiquement Exposee"],
+  ["PEP", "Personne Politiquement Exposée"],
   ["POV", "Proof of Value"],
   ["SAR", "Suspicious Activity Report (déclaration de soupçon)"],
   ["XGBoost", "Extrême Gradient Boosting (algorithme d'apprentissage automatique)"],

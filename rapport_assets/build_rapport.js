@@ -158,8 +158,8 @@ function figure(chapNum, filename, caption, widthPx = 480, ratio = 1.62) {
   const imgPath = CHARTS + filename;
   const imgBuffer = fs.readFileSync(imgPath);
   // ratio par defaut 1.62 : dimensions reelles des graphiques matplotlib (~2000x1250).
-  // Les captures d'ecran du dashboard ont des proportions differentes - passer le ratio
-  // reel (largeur/hauteur de l'image source) au lieu de forcer 1.62 evite de les etirer.
+  // Les captures d'écran du dashboard ont des proportions différentes - passer le ratio
+  // réel (largeur/hauteur de l'image source) au lieu de forcer 1.62 evite de les etirer.
   const heightPx = Math.round(widthPx / ratio);
   figureLog.push({ num, caption });
   return [
