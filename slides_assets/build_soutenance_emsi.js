@@ -188,11 +188,11 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     footer(s, 7);
   }
   {
-    const s = contentSlide("CONTEXTE", "Planning du stage (8 semaines)");
-    // Diagramme de Gantt reel, deja construit et valide pour le rapport de stage
-    // (charts/schema_planification.png, ratio 1828x673).
-    const imgW = 10.6, imgH = imgW * 673 / 1828;
-    s.addImage({ path: "../charts/schema_planification.png", x: (13.33 - imgW) / 2, y: 2.55, w: imgW, h: imgH });
+    const s = contentSlide("CONTEXTE", "Planning detaille du stage (8 semaines)");
+    // Diagramme de Gantt detaille (sous-taches par phase), genere avec la meme methode
+    // que le reste des schemas (charts/schema_planification_detaillee.png, ratio 2204x1373).
+    const imgH = 4.65, imgW = imgH * 2204 / 1373;
+    s.addImage({ path: "../charts/schema_planification_detaillee.png", x: (13.33 - imgW) / 2, y: 2.2, w: imgW, h: imgH });
     footer(s, 8);
   }
 
@@ -292,17 +292,24 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     footer(s, 16);
   }
   {
-    const s = contentSlide("RESULTATS", "Deux erreurs methodologiques detectees et corrigees");
-    const cases = [
-      ["Seuil de decision degrade (cash-intensif)", "Un plancher de rappel repris du prototype 1 forcait un point de fonctionnement inexploitable (0,1% precision, 510 441 alertes). Retire et documente plutot que masque."],
-      ["Fuite de donnees temporelle (reseau)", "Le graphe etait construit sur tout le fichier avant le split - resultat suspect (100% precision). Corrige : graphe construit uniquement sur les transactions anterieures a la coupure."],
+    const s = contentSlide("VALIDATION", "Tests et validation du scorer");
+    const rows = [
+      ["Structuring/Smurfing", "Fichier synthetique (1000 transactions, 70% normales / 30% avec vrais patterns statistiques)", "Alertes coherentes avec le score moyen attendu par typologie"],
+      ["Multi-scenarios", "Fichier combine declenchant simultanement les 3 modeles (test_full_scenarios.csv)", "12 alertes / 165 comptes, dont 3 en risque eleve"],
+      ["Coherence du pipeline", "Script dedie (diagnostic_structuring_vs_smurfing.py) rejouant le scoring et comparant aux metriques agregees", "Ecart explique - pas une regression du modele"],
+      ["Robustesse", "Upload d'un fichier CSV de grande taille via l'API de scoring", "Traitement complet, avertissement de temps affiche a l'utilisateur"],
     ];
-    const w = 5.85, gap = 0.3, startX = 0.6, y = 2.5;
-    cases.forEach((c, i) => {
-      const x = startX + i * (w + gap);
-      s.addShape("roundRect", { x, y, w, h: 3.0, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
-      s.addText(c[0], { x: x + 0.3, y: y + 0.3, w: w - 0.6, h: 0.9, fontSize: 15, bold: true, color: NAVY, fontFace: "Calibri", valign: "top" });
-      s.addText(c[1], { x: x + 0.3, y: y + 1.2, w: w - 0.6, h: 1.6, fontSize: 12.5, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.25 });
+    s.addTable(
+      [
+        [{ text: "Domaine", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 13 } },
+         { text: "Scenario teste", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 13 } },
+         { text: "Resultat", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 13 } }],
+        ...rows.map(r => r.map(v => ({ text: v, options: { color: INK, fontFace: "Calibri", fontSize: 11.5, fill: { color: CARD }, valign: "middle" } }))),
+      ],
+      { x: 0.5, y: 2.3, w: 12.3, h: 3.6, colW: [2.4, 5.7, 4.2], border: { type: "solid", color: "E3E6EA", pt: 1 }, autoPage: false }
+    );
+    s.addText("Au-dela de la validation des 3 modeles sur SAML-D (out-of-time), le scorer a la demande fait l'objet de tests dedies plutot que d'une verification manuelle ponctuelle.", {
+      x: 0.5, y: 6.15, w: 12.3, h: 0.6, fontSize: 12.5, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 17);
   }
