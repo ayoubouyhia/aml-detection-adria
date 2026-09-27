@@ -8,11 +8,16 @@ const business = JSON.parse(fs.readFileSync("../business_value.json", "utf-8"));
 
 const NAVY = "041C40";
 const GREEN = "0E933F";
+const ORANGE = "F75E1F";
 const WHITE = "FFFFFF";
 const INK = "0B0B0B";
 const MUTED = "52514E";
 const CARD = "F2F7F4";
 const LOGO = "../shared_assets/emsi_logo.png";
+const LOGO_ADRIA = "../shared_assets/adria_logo.png";
+const ETUDIANT = "OUYHIA Ayoub";
+const ENCADRANT_ADRIA = "M. Taha BEN-ABBOU (Adria Business & Technology)";
+const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
 
 (async () => {
   const pres = new pptxgen();
@@ -23,22 +28,37 @@ const LOGO = "../shared_assets/emsi_logo.png";
   function logo(s) {
     s.addImage({ path: LOGO, x: 0.35, y: 0.3, w: 2.1, h: 0.46 });
   }
+  function adriaLogo(s) {
+    s.addImage({ path: LOGO_ADRIA, x: 11.55, y: 0.32, w: 1.4, h: 0.53 });
+  }
   function deco(s) {
     s.addShape("ellipse", { x: -0.7, y: -0.7, w: 1.6, h: 1.6, fill: { color: GREEN }, line: { type: "none" } });
     s.addShape("ellipse", { x: 12.2, y: 6.4, w: 2.0, h: 2.0, fill: { color: GREEN }, line: { type: "none" } });
   }
-  function footer(s, n) {
-    s.addText(String(n), { x: 12.6, y: 7.1, w: 0.6, h: 0.3, fontSize: 10, color: MUTED, fontFace: "Calibri", align: "right" });
+  // footer : numero de page seul sur les dividers, "Nom . Soutenance - EMSI | N" sur le contenu
+  function footer(s, n, withName = true) {
+    if (withName) {
+      s.addText(`${ETUDIANT}  ·  Soutenance — EMSI`, {
+        x: 0.5, y: 7.08, w: 9.5, h: 0.3, fontSize: 9.5, color: MUTED, fontFace: "Calibri",
+      });
+    }
+    s.addText(String(n), { x: 12.6, y: 7.08, w: 0.6, h: 0.3, fontSize: 9.5, color: MUTED, fontFace: "Calibri", align: "right" });
   }
-  function sectionDivider(title) {
+  function sectionDivider(num, title, subtitle, pageNum) {
     const s = pres.addSlide();
     s.background = { color: WHITE };
     logo(s);
     s.addShape("rect", { x: 10.85, y: 0, w: 2.48, h: 0.65, fill: { color: GREEN }, line: { type: "none" } });
     s.addShape("rect", { x: 10.85, y: 6.85, w: 2.48, h: 0.65, fill: { color: GREEN }, line: { type: "none" } });
+    s.addText(num, { x: 1.0, y: 1.7, w: 3.0, h: 1.1, fontSize: 60, bold: true, color: CARD, fontFace: "Cambria" });
+    s.addText(`CHAPITRE ${num}`, { x: 1.05, y: 2.55, w: 6, h: 0.35, fontSize: 13, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 3 });
     s.addText(title, {
-      x: 1.0, y: 3.1, w: 9.5, h: 1.2, fontSize: 34, bold: true, color: NAVY, fontFace: "Cambria", charSpacing: 3,
+      x: 1.0, y: 2.95, w: 10.0, h: 1.2, fontSize: 34, bold: true, color: NAVY, fontFace: "Cambria", charSpacing: 1,
     });
+    if (subtitle) {
+      s.addText(subtitle, { x: 1.0, y: 4.05, w: 9.5, h: 0.4, fontSize: 14, italic: true, color: MUTED, fontFace: "Calibri" });
+    }
+    if (pageNum) footer(s, pageNum, false);
     return s;
   }
   function contentSlide(kicker, title) {
@@ -58,22 +78,34 @@ const LOGO = "../shared_assets/emsi_logo.png";
     s.background = { color: WHITE };
     deco(s);
     logo(s);
-    s.addText("Soutenance du projet de fin d'annee", {
-      x: 0.6, y: 2.2, w: 12, h: 0.6, fontSize: 30, bold: true, color: NAVY, fontFace: "Cambria",
+    adriaLogo(s);
+    s.addText("SOUTENANCE — PROJET DE FIN D'ANNEE", {
+      x: 0.6, y: 1.55, w: 12, h: 0.35, fontSize: 13, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 3,
     });
-    s.addShape("roundRect", { x: 0.6, y: 3.0, w: 12.1, h: 1.5, rectRadius: 0.04, fill: { color: WHITE }, line: { color: GREEN, width: 1.5 } });
-    s.addText("Detection du blanchiment de capitaux par apprentissage automatique : prototypes structuring/smurfing, cash-intensif et analyse de reseau", {
-      x: 0.95, y: 3.2, w: 11.4, h: 1.1, fontSize: 18, color: NAVY, fontFace: "Cambria", valign: "middle",
+    s.addText("Detection du blanchiment de capitaux par apprentissage automatique", {
+      x: 0.6, y: 1.95, w: 12, h: 0.7, fontSize: 28, bold: true, color: NAVY, fontFace: "Cambria",
+    });
+    s.addShape("roundRect", { x: 0.6, y: 2.75, w: 12.1, h: 0.9, rectRadius: 0.04, fill: { color: WHITE }, line: { color: GREEN, width: 1.5 } });
+    s.addText("Prototypes structuring/smurfing, cash-intensif et analyse de reseau", {
+      x: 0.95, y: 2.75, w: 11.4, h: 0.9, fontSize: 16, italic: true, color: NAVY, fontFace: "Cambria", valign: "middle",
     });
     s.addText([
       { text: "Presente par : ", options: { color: MUTED } },
-      { text: "OUYHIA Ayoub", options: { bold: true, color: INK } },
-    ], { x: 0.6, y: 5.3, w: 6, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+      { text: ETUDIANT, options: { bold: true, color: INK } },
+    ], { x: 0.6, y: 4.05, w: 8, h: 0.4, fontSize: 14, fontFace: "Calibri" });
     s.addText([
       { text: "Encadre par : ", options: { color: MUTED } },
-      { text: "M. Taha BEN-ABBOU (Adria Business & Technology)", options: { bold: true, color: INK } },
-    ], { x: 0.6, y: 5.75, w: 8, h: 0.4, fontSize: 14, fontFace: "Calibri" });
-    s.addText("2025-2026", { x: 0.6, y: 6.7, w: 3, h: 0.4, fontSize: 14, bold: true, color: NAVY, fontFace: "Calibri" });
+      { text: ENCADRANT_ADRIA, options: { bold: true, color: INK } },
+    ], { x: 0.6, y: 4.5, w: 10, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+    s.addText([
+      { text: "                     ", options: { color: MUTED } },
+      { text: ENCADRANT_EMSI, options: { bold: true, color: INK } },
+    ], { x: 0.6, y: 4.9, w: 10, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+    s.addText([
+      { text: "Formation : ", options: { color: MUTED } },
+      { text: "Ingenierie Informatique et Reseaux", options: { bold: true, color: INK } },
+    ], { x: 0.6, y: 5.5, w: 8, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+    s.addText("EMSI  ·  2025-2026", { x: 0.6, y: 6.7, w: 5, h: 0.4, fontSize: 14, bold: true, color: NAVY, fontFace: "Calibri" });
   }
 
   // -----------------------------------------------------------------
@@ -84,20 +116,30 @@ const LOGO = "../shared_assets/emsi_logo.png";
     s.background = { color: WHITE };
     logo(s);
     s.addShape("ellipse", { x: -0.9, y: -0.9, w: 2.2, h: 2.2, fill: { color: GREEN }, line: { type: "none" } });
-    s.addText("Plan", { x: 1.0, y: 1.6, w: 6, h: 0.9, fontSize: 40, bold: true, color: NAVY, fontFace: "Cambria" });
-    const items = ["Introduction", "Contexte general du projet", "Etude conceptuelle de la solution", "Realisation et mise en oeuvre", "Conclusion et perspectives"];
-    let y = 2.9;
-    items.forEach(it => {
-      s.addShape("triangle", { x: 1.0, y: y + 0.06, w: 0.22, h: 0.22, fill: { color: GREEN }, line: { type: "none" }, rotate: 90 });
-      s.addText(it, { x: 1.4, y, w: 8, h: 0.4, fontSize: 17, color: NAVY, fontFace: "Cambria" });
-      y += 0.72;
+    s.addText("Sommaire", { x: 1.0, y: 1.15, w: 6, h: 0.7, fontSize: 34, bold: true, color: NAVY, fontFace: "Cambria" });
+    s.addText("Plan de la presentation", { x: 1.0, y: 1.75, w: 8, h: 0.4, fontSize: 14, italic: true, color: MUTED, fontFace: "Calibri" });
+    const items = [
+      ["01", "Introduction", "Cadre du stage · Objectif"],
+      ["02", "Contexte general du projet", "Problematique · Feuille de route · Planning"],
+      ["03", "Etude conceptuelle de la solution", "Architecture · Cas d'utilisation · 3 prototypes"],
+      ["04", "Realisation et mise en oeuvre", "Outils · Resultats · Demonstration"],
+      ["05", "Conclusion et perspectives", "Bilan · Limites · Prochaines etapes"],
+    ];
+    let y = 2.55;
+    items.forEach(([num, title, sub]) => {
+      s.addShape("roundRect", { x: 1.0, y, w: 0.62, h: 0.62, rectRadius: 0.08, fill: { color: GREEN }, line: { type: "none" } });
+      s.addText(num, { x: 1.0, y, w: 0.62, h: 0.62, fontSize: 17, bold: true, color: WHITE, fontFace: "Cambria", align: "center", valign: "middle" });
+      s.addText(title, { x: 1.85, y: y - 0.02, w: 9.5, h: 0.4, fontSize: 17, bold: true, color: NAVY, fontFace: "Cambria" });
+      s.addText(sub, { x: 1.85, y: y + 0.36, w: 9.5, h: 0.3, fontSize: 11.5, color: MUTED, fontFace: "Calibri" });
+      y += 0.86;
     });
+    footer(s, 2);
   }
 
   // -----------------------------------------------------------------
   // 3. INTRODUCTION
   // -----------------------------------------------------------------
-  sectionDivider("INTRODUCTION");
+  sectionDivider("01", "Introduction", "Cadre du stage · Objectif", 3);
   {
     const s = contentSlide("INTRODUCTION", "Contexte et objectif du stage");
     s.addText([
@@ -111,7 +153,7 @@ const LOGO = "../shared_assets/emsi_logo.png";
   // -----------------------------------------------------------------
   // 4. CONTEXTE GENERAL DU PROJET
   // -----------------------------------------------------------------
-  sectionDivider("CONTEXTE GENERAL\nDU PROJET");
+  sectionDivider("02", "Contexte general du projet", "Problematique · Feuille de route · Planning", 5);
   {
     const s = contentSlide("CONTEXTE", "Problematique");
     s.addText([
@@ -147,27 +189,17 @@ const LOGO = "../shared_assets/emsi_logo.png";
   }
   {
     const s = contentSlide("CONTEXTE", "Planning du stage (8 semaines)");
-    const phases = [
-      ["S1-2", "Etat des lieux et cadrage"],
-      ["S3-4", "Structuring/Smurfing"],
-      ["S5-6", "Cash-intensif et Reseau"],
-      ["S7-8", "Consolidation et redaction"],
-    ];
-    const w = 2.85, gap = 0.2, startX = 0.6, y = 3.0;
-    phases.forEach((p, i) => {
-      const x = startX + i * (w + gap);
-      s.addShape("roundRect", { x, y, w, h: 1.3, rectRadius: 0.06, fill: { color: GREEN }, line: { type: "none" } });
-      s.addText(p[0], { x, y: y + 0.15, w, h: 0.4, fontSize: 15, bold: true, color: WHITE, fontFace: "Cambria", align: "center" });
-      s.addText(p[1], { x: x + 0.15, y: y + 0.6, w: w - 0.3, h: 0.6, fontSize: 11.5, color: WHITE, fontFace: "Calibri", align: "center", valign: "top" });
-      if (i < 3) s.addShape("rightArrow", { x: x + w + 0.02, y: y + 0.5, w: 0.16, h: 0.3, fill: { color: NAVY }, line: { type: "none" } });
-    });
+    // Diagramme de Gantt reel, deja construit et valide pour le rapport de stage
+    // (charts/schema_planification.png, ratio 1828x673).
+    const imgW = 10.6, imgH = imgW * 673 / 1828;
+    s.addImage({ path: "../charts/schema_planification.png", x: (13.33 - imgW) / 2, y: 2.55, w: imgW, h: imgH });
     footer(s, 8);
   }
 
   // -----------------------------------------------------------------
   // 5. ETUDE CONCEPTUELLE
   // -----------------------------------------------------------------
-  sectionDivider("ETUDE CONCEPTUELLE\nDE LA SOLUTION");
+  sectionDivider("03", "Etude conceptuelle de la solution", "Architecture · Cas d'utilisation · 3 prototypes", 9);
   {
     const s = contentSlide("CONCEPTION", "Architecture generale du pipeline");
     const steps = ["Chargement +\ndetection colonnes", "Feature\nengineering", "Regles metier\n(R1-R12, RM1/RM2)", "Entrainement\nXGBoost", "Seuil de decision\noptimise", "Export dashboard\n+ API"];
@@ -181,6 +213,20 @@ const LOGO = "../shared_assets/emsi_logo.png";
       x: 0.5, y: 5.1, w: 12, h: 0.5, fontSize: 13, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 10);
+  }
+  {
+    const s = contentSlide("CONCEPTION", "Architecture logicielle en couches");
+    // Meme diagramme que le rapport de stage (charts/schema_architecture_couches.png, ratio 1396x999).
+    const imgH = 4.35, imgW = imgH * 1396 / 999;
+    s.addImage({ path: "../charts/schema_architecture_couches.png", x: (13.33 - imgW) / 2, y: 2.3, w: imgW, h: imgH });
+    footer(s, 11);
+  }
+  {
+    const s = contentSlide("CONCEPTION", "Diagramme de cas d'utilisation");
+    // Meme diagramme que le rapport de stage (charts/schema_cas_utilisation.png, ratio 1290x895).
+    const imgH = 4.35, imgW = imgH * 1290 / 895;
+    s.addImage({ path: "../charts/schema_cas_utilisation.png", x: (13.33 - imgW) / 2, y: 2.3, w: imgW, h: imgH });
+    footer(s, 12);
   }
   {
     const s = contentSlide("CONCEPTION", "Trois prototypes complementaires, pas un modele unique");
@@ -200,13 +246,13 @@ const LOGO = "../shared_assets/emsi_logo.png";
     s.addText("Orchestration de 3 detecteurs specialises - fusionner degraderait la precision par typologie (constate empiriquement).", {
       x: 0.6, y: 5.15, w: 11.8, h: 0.5, fontSize: 13, italic: true, color: MUTED, fontFace: "Calibri",
     });
-    footer(s, 11);
+    footer(s, 13);
   }
 
   // -----------------------------------------------------------------
   // 6. REALISATION ET MISE EN OEUVRE
   // -----------------------------------------------------------------
-  sectionDivider("REALISATION ET\nMISE EN OEUVRE");
+  sectionDivider("04", "Realisation et mise en oeuvre", "Outils \u00b7 Resultats \u00b7 Demonstration", 14);
   {
     const s = contentSlide("REALISATION", "Outils de developpement");
     const tools = [
@@ -221,7 +267,7 @@ const LOGO = "../shared_assets/emsi_logo.png";
       s.addText(t[1], { x: 4.9, y, w: 7.5, h: 0.6, fontSize: 13.5, color: INK, fontFace: "Calibri", valign: "top" });
       y += 0.85;
     });
-    footer(s, 13);
+    footer(s, 15);
   }
   {
     const s = contentSlide("RESULTATS", "Les trois prototypes, valides par split temporel");
@@ -243,7 +289,7 @@ const LOGO = "../shared_assets/emsi_logo.png";
     s.addText(`Volume d'alertes : le moteur de regles seul genererait ~${business.regles_seules.alertes_par_jour.toLocaleString("fr-FR")} alertes/jour, contre ${business.modele_ml.alertes_par_jour} avec le modele - une reduction d'environ ${Math.round(business.regles_seules.alertes_par_jour / business.modele_ml.alertes_par_jour).toLocaleString("fr-FR")}x.`, {
       x: 0.6, y: 4.9, w: 11.9, h: 0.8, fontSize: 14, color: MUTED, fontFace: "Calibri", italic: true, lineSpacingMultiple: 1.3,
     });
-    footer(s, 14);
+    footer(s, 16);
   }
   {
     const s = contentSlide("RESULTATS", "Deux erreurs methodologiques detectees et corrigees");
@@ -258,7 +304,7 @@ const LOGO = "../shared_assets/emsi_logo.png";
       s.addText(c[0], { x: x + 0.3, y: y + 0.3, w: w - 0.6, h: 0.9, fontSize: 15, bold: true, color: NAVY, fontFace: "Calibri", valign: "top" });
       s.addText(c[1], { x: x + 0.3, y: y + 1.2, w: w - 0.6, h: 1.6, fontSize: 12.5, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.25 });
     });
-    footer(s, 15);
+    footer(s, 17);
   }
   {
     const s = contentSlide("REALISATION", "Demonstration : dashboard et scorer");
@@ -270,20 +316,20 @@ const LOGO = "../shared_assets/emsi_logo.png";
       { text: "Precision : ", options: { bold: true, color: GREEN } },
       { text: "seuls les comptes depassant reellement le seuil de decision d'au moins un modele remontent comme alerte.", options: {} },
     ], { x: 0.6, y: 2.4, w: 11.8, h: 4.0, fontSize: 15.5, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.4, valign: "top" });
-    footer(s, 16);
+    footer(s, 18);
   }
 
   // -----------------------------------------------------------------
   // 7. CONCLUSION ET PERSPECTIVE
   // -----------------------------------------------------------------
-  sectionDivider("CONCLUSION ET\nPERSPECTIVE");
+  sectionDivider("05", "Conclusion et perspectives", "Bilan · Limites · Prochaines etapes", 19);
   {
     const s = contentSlide("CONCLUSION", "Bilan");
     s.addText([
       { text: "La question de faisabilite technique n'est plus ouverte pour les trois typologies cibles : chacune atteint, apres validation par split temporel hors echantillon, un point de fonctionnement exploitable avec une reduction tres significative du volume d'alertes.\n\n", options: {} },
       { text: "Deux erreurs methodologiques reelles ont ete detectees et corrigees en cours de route, documentees explicitement plutot que masquees - une preuve de rigueur au moins aussi importante que les scores obtenus.", options: {} },
     ], { x: 0.6, y: 2.3, w: 11.8, h: 3.0, fontSize: 16, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.4, valign: "top" });
-    footer(s, 18);
+    footer(s, 20);
   }
   {
     const s = contentSlide("PERSPECTIVES", "Limites assumees et prochaines etapes");
@@ -294,7 +340,7 @@ const LOGO = "../shared_assets/emsi_logo.png";
       .forEach((t, i) => {
         s.addText(t, { x: 0.9, y: 2.5 + i * 0.85, w: 11, h: 0.75, fontSize: 14.5, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN }, valign: "top" });
       });
-    footer(s, 19);
+    footer(s, 21);
   }
 
   // -----------------------------------------------------------------
@@ -310,6 +356,9 @@ const LOGO = "../shared_assets/emsi_logo.png";
     });
     s.addText("Questions ?", {
       x: 0.6, y: 4.1, w: 12.1, h: 0.6, fontSize: 18, color: "CADCFC", fontFace: "Calibri", align: "center",
+    });
+    s.addText(`${ETUDIANT}  ·  EMSI  ·  Adria Business & Technology`, {
+      x: 0.6, y: 6.7, w: 12.1, h: 0.4, fontSize: 12, color: "CADCFC", fontFace: "Calibri", align: "center",
     });
   }
 
