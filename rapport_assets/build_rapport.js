@@ -19,11 +19,13 @@ const business = JSON.parse(fs.readFileSync("../business_value.json", "utf-8"));
 
 const ETUDIANT = "OUYHIA AYOUB";
 const ENCADRANT_ADRIA = "M. Taha BEN-ABBOU";
+const ENCADRANT_EMSI = "Mme Zineb BOUSBAA";
 
 // ---------------------------------------------------------------------------
 // Compteurs figures/tableaux (pour Liste des figures / Liste des tableaux)
 // ---------------------------------------------------------------------------
 const figureLog = [];
+const headingLog = [];  // {level, num, text} - alimente la table des matieres statique
 const tableLog = [];
 let figCounter = {};
 let tabCounter = {};
@@ -77,6 +79,7 @@ function italicCentered(text) {
 }
 
 function h1(chapNum, text) {
+  headingLog.push({ level: 1, num: String(chapNum), text });
   return new Paragraph({
     heading: HeadingLevel.HEADING_1,
     children: [new TextRun({ text: `Chapitre ${chapNum} : ${text}`, font: TNR, size: 36, bold: true })],
@@ -87,20 +90,22 @@ function h1(chapNum, text) {
 function h2Bare(text) {
   return new Paragraph({
     heading: HeadingLevel.HEADING_2,
-    children: [new TextRun({ text, font: TNR, size: 28, bold: true })],
+    children: [new TextRun({ text, font: TNR, size: 32, bold: true })],
     spacing: { before: 300, after: 200 },
   });
 }
 
 function h2(num, text) {
+  headingLog.push({ level: 2, num: String(num), text });
   return new Paragraph({
     heading: HeadingLevel.HEADING_2,
-    children: [new TextRun({ text: `${num}  ${text}`, font: TNR, size: 28, bold: true })],
+    children: [new TextRun({ text: `${num}  ${text}`, font: TNR, size: 32, bold: true })],
     spacing: { before: 300, after: 200 },
   });
 }
 
 function h3(num, text) {
+  headingLog.push({ level: 3, num: String(num), text });
   return new Paragraph({
     heading: HeadingLevel.HEADING_3,
     children: [new TextRun({ text: `${num} ${text}`, font: TNR, size: 26, bold: true })],
@@ -121,39 +126,30 @@ function pageBreak() {
 }
 
 function chapterTitlePage(chapNum, titre, objectif) {
+  headingLog.push({ level: 1, num: String(chapNum), text: titre });
   return [
-    new Paragraph({ children: [], spacing: { before: 2000 } }),
+    new Paragraph({ children: [], spacing: { before: 2600 } }),
     new Paragraph({
-      children: [new TextRun({ text: `Chapitre ${chapNum} : `, font: TNR, size: 32 }),
-                 new TextRun({ text: titre, font: TNR, size: 32, bold: true })],
-      spacing: { after: 600 },
+      alignment: AlignmentType.CENTER,
+      children: [new TextRun({ text: `CHAPITRE ${chapNum}`, font: TNR, size: 24, bold: true, color: "F75E1F", characterSpacing: 40 })],
+      spacing: { after: 200 },
     }),
     new Paragraph({
-      children: [new TextRun({ text: "Introduction", font: TNR, size: 26 })],
-      spacing: { after: 300 },
+      heading: HeadingLevel.HEADING_1,
+      alignment: AlignmentType.CENTER,
+      children: [new TextRun({ text: titre, font: TNR, size: 52, bold: true, color: "041C40" })],
+      spacing: { after: 500 },
     }),
-    new Table({
-      width: { size: 9000, type: WidthType.DXA },
-      borders: {
-        top: { style: BorderStyle.DASHED, size: 4, color: "888888" },
-        bottom: { style: BorderStyle.DASHED, size: 4, color: "888888" },
-        left: { style: BorderStyle.DASHED, size: 4, color: "888888" },
-        right: { style: BorderStyle.DASHED, size: 4, color: "888888" },
-      },
-      rows: [new TableRow({ children: [new TableCell({
-        width: { size: 9000, type: WidthType.DXA },
-        margins: { top: 200, bottom: 200, left: 200, right: 200 },
-        children: [new Paragraph({
-          children: [new TextRun({ text: objectif, font: TNR, size: 24, italics: true })],
-          spacing: { line: 360 }, alignment: AlignmentType.JUSTIFIED,
-        })],
-      })] })],
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      children: [new TextRun({ text: objectif, font: TNR, size: 24, italics: true, color: "555555" })],
+      spacing: { line: 360 },
     }),
     pageBreak(),
   ];
 }
 
-function figure(chapNum, filename, caption, widthPx = 480, ratio = 1.62) {
+function figure(chapNum, filename, caption, widthPx = 560, ratio = 1.62) {
   const num = nextFigNum(chapNum);
   const imgPath = CHARTS + filename;
   const imgBuffer = fs.readFileSync(imgPath);
@@ -232,6 +228,6 @@ function simpleTable(chapNum, caption, headerRow, rows, colWidths) {
 
 module.exports = {
   body, bodyRuns, specialTitle, italicCentered, h1, h2, h2Bare, h3, bullets, pageBreak,
-  chapterTitlePage, figure, simpleTable, figureLog, tableLog,
-  metrics, metricsCash, metricsReseau, business, ETUDIANT, ENCADRANT_ADRIA, TNR,
+  chapterTitlePage, figure, simpleTable, figureLog, tableLog, headingLog,
+  metrics, metricsCash, metricsReseau, business, ETUDIANT, ENCADRANT_ADRIA, ENCADRANT_EMSI, TNR,
 };

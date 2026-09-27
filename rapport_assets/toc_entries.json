@@ -1,0 +1,689 @@
+[
+ {
+  "title": "Dédicace",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Remerciements",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Résumé",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Abstract",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Glossaire",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Liste des figures",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Liste des tableaux",
+  "level": 1,
+  "kind": "front"
+ },
+ {
+  "title": "Introduction Générale",
+  "level": 1,
+  "kind": "intro"
+ },
+ {
+  "title": "Chapitre 1 : Présentation de l'organisme d'accueil et du projet",
+  "level": 1,
+  "kind": "chapter",
+  "chap": "1"
+ },
+ {
+  "title": "Introduction",
+  "level": 2,
+  "kind": "chapIntro",
+  "chap": "1"
+ },
+ {
+  "title": "1.1  Présentation d'Adria Business & Technology",
+  "level": 2,
+  "kind": "num",
+  "num": "1.1",
+  "text": "Présentation d'Adria Business & Technology",
+  "chap": "1"
+ },
+ {
+  "title": "1.2  Contexte du projet",
+  "level": 2,
+  "kind": "num",
+  "num": "1.2",
+  "text": "Contexte du projet",
+  "chap": "1"
+ },
+ {
+  "title": "1.2.1  La lutte contre le blanchiment de capitaux au Maroc",
+  "level": 3,
+  "kind": "num",
+  "num": "1.2.1",
+  "text": "La lutte contre le blanchiment de capitaux au Maroc",
+  "chap": "1"
+ },
+ {
+  "title": "1.2.2  Exploration des typologies de blanchiment documentées au Maroc",
+  "level": 3,
+  "kind": "num",
+  "num": "1.2.2",
+  "text": "Exploration des typologies de blanchiment documentées au Maroc",
+  "chap": "1"
+ },
+ {
+  "title": "1.2.3  Le constat qui oriente l'approche du stage",
+  "level": 3,
+  "kind": "num",
+  "num": "1.2.3",
+  "text": "Le constat qui oriente l'approche du stage",
+  "chap": "1"
+ },
+ {
+  "title": "1.2.4  Étude de faisabilité : benchmark et choix des scénarios",
+  "level": 3,
+  "kind": "num",
+  "num": "1.2.4",
+  "text": "Étude de faisabilité : benchmark et choix des scénarios",
+  "chap": "1"
+ },
+ {
+  "title": "1.3  Conduite du projet",
+  "level": 2,
+  "kind": "num",
+  "num": "1.3",
+  "text": "Conduite du projet",
+  "chap": "1"
+ },
+ {
+  "title": "1.3.1  Données utilisées",
+  "level": 3,
+  "kind": "num",
+  "num": "1.3.1",
+  "text": "Données utilisées",
+  "chap": "1"
+ },
+ {
+  "title": "1.3.2  Méthode de conduite du projet",
+  "level": 3,
+  "kind": "num",
+  "num": "1.3.2",
+  "text": "Méthode de conduite du projet",
+  "chap": "1"
+ },
+ {
+  "title": "1.3.3  Planification",
+  "level": 3,
+  "kind": "num",
+  "num": "1.3.3",
+  "text": "Planification",
+  "chap": "1"
+ },
+ {
+  "title": "1.4  Panorama des solutions existantes",
+  "level": 2,
+  "kind": "num",
+  "num": "1.4",
+  "text": "Panorama des solutions existantes",
+  "chap": "1"
+ },
+ {
+  "title": "Conclusion",
+  "level": 2,
+  "kind": "chapConcl",
+  "chap": "1"
+ },
+ {
+  "title": "Chapitre 2 : Cadrage et méthodologie",
+  "level": 1,
+  "kind": "chapter",
+  "chap": "2"
+ },
+ {
+  "title": "Introduction",
+  "level": 2,
+  "kind": "chapIntro",
+  "chap": "2"
+ },
+ {
+  "title": "2.1  État de l'art : approches de détection AML",
+  "level": 2,
+  "kind": "num",
+  "num": "2.1",
+  "text": "État de l'art : approches de détection AML",
+  "chap": "2"
+ },
+ {
+  "title": "2.1.1  Les moteurs de règles",
+  "level": 3,
+  "kind": "num",
+  "num": "2.1.1",
+  "text": "Les moteurs de règles",
+  "chap": "2"
+ },
+ {
+  "title": "2.1.2  L'apprentissage automatique supervise",
+  "level": 3,
+  "kind": "num",
+  "num": "2.1.2",
+  "text": "L'apprentissage automatique supervise",
+  "chap": "2"
+ },
+ {
+  "title": "2.1.3  L'analyse de réseau",
+  "level": 3,
+  "kind": "num",
+  "num": "2.1.3",
+  "text": "L'analyse de réseau",
+  "chap": "2"
+ },
+ {
+  "title": "2.2  Le jeu de données SAML-D",
+  "level": 2,
+  "kind": "num",
+  "num": "2.2",
+  "text": "Le jeu de données SAML-D",
+  "chap": "2"
+ },
+ {
+  "title": "2.3  Méthodologie commune aux trois prototypes",
+  "level": 2,
+  "kind": "num",
+  "num": "2.3",
+  "text": "Méthodologie commune aux trois prototypes",
+  "chap": "2"
+ },
+ {
+  "title": "2.3.1  Architecture générale",
+  "level": 3,
+  "kind": "num",
+  "num": "2.3.1",
+  "text": "Architecture générale",
+  "chap": "2"
+ },
+ {
+  "title": "2.3.2  Validation par split temporel out-of-time",
+  "level": 3,
+  "kind": "num",
+  "num": "2.3.2",
+  "text": "Validation par split temporel out-of-time",
+  "chap": "2"
+ },
+ {
+  "title": "2.3.3  Tuning du seuil de décision",
+  "level": 3,
+  "kind": "num",
+  "num": "2.3.3",
+  "text": "Tuning du seuil de décision",
+  "chap": "2"
+ },
+ {
+  "title": "2.3.4  Diagnostic de calibration",
+  "level": 3,
+  "kind": "num",
+  "num": "2.3.4",
+  "text": "Diagnostic de calibration",
+  "chap": "2"
+ },
+ {
+  "title": "2.4  Calibration réglementaire marocaine",
+  "level": 2,
+  "kind": "num",
+  "num": "2.4",
+  "text": "Calibration réglementaire marocaine",
+  "chap": "2"
+ },
+ {
+  "title": "2.5  Définitions détaillées des typologies ciblées",
+  "level": 2,
+  "kind": "num",
+  "num": "2.5",
+  "text": "Définitions détaillées des typologies ciblées",
+  "chap": "2"
+ },
+ {
+  "title": "2.5.1  Structuring",
+  "level": 3,
+  "kind": "num",
+  "num": "2.5.1",
+  "text": "Structuring",
+  "chap": "2"
+ },
+ {
+  "title": "2.5.2  Smurfing",
+  "level": 3,
+  "kind": "num",
+  "num": "2.5.2",
+  "text": "Smurfing",
+  "chap": "2"
+ },
+ {
+  "title": "2.5.3  Typologies cash-intensif",
+  "level": 3,
+  "kind": "num",
+  "num": "2.5.3",
+  "text": "Typologies cash-intensif",
+  "chap": "2"
+ },
+ {
+  "title": "2.5.4  Motifs de graphe (prototype réseau)",
+  "level": 3,
+  "kind": "num",
+  "num": "2.5.4",
+  "text": "Motifs de graphe (prototype réseau)",
+  "chap": "2"
+ },
+ {
+  "title": "2.6  Spécification des besoins : cas d'utilisation",
+  "level": 2,
+  "kind": "num",
+  "num": "2.6",
+  "text": "Spécification des besoins : cas d'utilisation",
+  "chap": "2"
+ },
+ {
+  "title": "Conclusion",
+  "level": 2,
+  "kind": "chapConcl",
+  "chap": "2"
+ },
+ {
+  "title": "Chapitre 3 : Étude technique",
+  "level": 1,
+  "kind": "chapter",
+  "chap": "3"
+ },
+ {
+  "title": "Introduction",
+  "level": 2,
+  "kind": "chapIntro",
+  "chap": "3"
+ },
+ {
+  "title": "3.1  Technologies utilisées",
+  "level": 2,
+  "kind": "num",
+  "num": "3.1",
+  "text": "Technologies utilisées",
+  "chap": "3"
+ },
+ {
+  "title": "3.1.1  Langage et bibliothèques de traitement de données",
+  "level": 3,
+  "kind": "num",
+  "num": "3.1.1",
+  "text": "Langage et bibliothèques de traitement de données",
+  "chap": "3"
+ },
+ {
+  "title": "3.1.2  Modélisation",
+  "level": 3,
+  "kind": "num",
+  "num": "3.1.2",
+  "text": "Modélisation",
+  "chap": "3"
+ },
+ {
+  "title": "3.1.3  Analyse de réseau",
+  "level": 3,
+  "kind": "num",
+  "num": "3.1.3",
+  "text": "Analyse de réseau",
+  "chap": "3"
+ },
+ {
+  "title": "3.1.4  Restitution et scoring",
+  "level": 3,
+  "kind": "num",
+  "num": "3.1.4",
+  "text": "Restitution et scoring",
+  "chap": "3"
+ },
+ {
+  "title": "3.1.5  Recherche d'hyperparamètres",
+  "level": 3,
+  "kind": "num",
+  "num": "3.1.5",
+  "text": "Recherche d'hyperparamètres",
+  "chap": "3"
+ },
+ {
+  "title": "3.2  Architecture du pipeline de détection",
+  "level": 2,
+  "kind": "num",
+  "num": "3.2",
+  "text": "Architecture du pipeline de détection",
+  "chap": "3"
+ },
+ {
+  "title": "3.2.1  Fonctions partagées entre prototypes",
+  "level": 3,
+  "kind": "num",
+  "num": "3.2.1",
+  "text": "Fonctions partagées entre prototypes",
+  "chap": "3"
+ },
+ {
+  "title": "3.3  Architecture du dashboard et de l'API de scoring",
+  "level": 2,
+  "kind": "num",
+  "num": "3.3",
+  "text": "Architecture du dashboard et de l'API de scoring",
+  "chap": "3"
+ },
+ {
+  "title": "3.3.1  Traitement par lots (batch), pas en flux continu (streaming)",
+  "level": 3,
+  "kind": "num",
+  "num": "3.3.1",
+  "text": "Traitement par lots (batch), pas en flux continu (streaming)",
+  "chap": "3"
+ },
+ {
+  "title": "Conclusion",
+  "level": 2,
+  "kind": "chapConcl",
+  "chap": "3"
+ },
+ {
+  "title": "Chapitre 4 : Réalisation et résultats",
+  "level": 1,
+  "kind": "chapter",
+  "chap": "4"
+ },
+ {
+  "title": "Introduction",
+  "level": 2,
+  "kind": "chapIntro",
+  "chap": "4"
+ },
+ {
+  "title": "4.1  Prototype 1 : Structuring et Smurfing",
+  "level": 2,
+  "kind": "num",
+  "num": "4.1",
+  "text": "Prototype 1 : Structuring et Smurfing",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.1  Principe et règles métier",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.1",
+  "text": "Principe et règles métier",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.2  Optimisation du seuil de décision",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.2",
+  "text": "Optimisation du seuil de décision",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.3  Validation par split temporel",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.3",
+  "text": "Validation par split temporel",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.4  Diagnostic de calibration",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.4",
+  "text": "Diagnostic de calibration",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.5  Répartition par typologie",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.5",
+  "text": "Répartition par typologie",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.6  Enrichissement du feature engineering côté bénéficiaire",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.6",
+  "text": "Enrichissement du feature engineering côté bénéficiaire",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.7  Ancrage réglementaire marocain (règle RM1)",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.7",
+  "text": "Ancrage réglementaire marocain (règle RM1)",
+  "chap": "4"
+ },
+ {
+  "title": "4.1.8  Étude de cas : compte 2802084103",
+  "level": 3,
+  "kind": "num",
+  "num": "4.1.8",
+  "text": "Étude de cas : compte 2802084103",
+  "chap": "4"
+ },
+ {
+  "title": "4.2  Prototype 2 : Cash-intensif",
+  "level": 2,
+  "kind": "num",
+  "num": "4.2",
+  "text": "Prototype 2 : Cash-intensif",
+  "chap": "4"
+ },
+ {
+  "title": "4.2.1  Principe et calibration réglementaire",
+  "level": 3,
+  "kind": "num",
+  "num": "4.2.1",
+  "text": "Principe et calibration réglementaire",
+  "chap": "4"
+ },
+ {
+  "title": "4.2.2  Un premier écueil méthodologique et sa correction",
+  "level": 3,
+  "kind": "num",
+  "num": "4.2.2",
+  "text": "Un premier écueil méthodologique et sa correction",
+  "chap": "4"
+ },
+ {
+  "title": "4.2.3  Résultats et répartition par typologie",
+  "level": 3,
+  "kind": "num",
+  "num": "4.2.3",
+  "text": "Résultats et répartition par typologie",
+  "chap": "4"
+ },
+ {
+  "title": "4.2.4  Étude de cas : compte 2979584834",
+  "level": 3,
+  "kind": "num",
+  "num": "4.2.4",
+  "text": "Étude de cas : compte 2979584834",
+  "chap": "4"
+ },
+ {
+  "title": "4.3  Prototype 3 : analyse de réseau",
+  "level": 2,
+  "kind": "num",
+  "num": "4.3",
+  "text": "Prototype 3 : analyse de réseau",
+  "chap": "4"
+ },
+ {
+  "title": "4.3.1  Principe",
+  "level": 3,
+  "kind": "num",
+  "num": "4.3.1",
+  "text": "Principe",
+  "chap": "4"
+ },
+ {
+  "title": "4.3.2  Une fuite de données détectée et corrigée",
+  "level": 3,
+  "kind": "num",
+  "num": "4.3.2",
+  "text": "Une fuite de données détectée et corrigée",
+  "chap": "4"
+ },
+ {
+  "title": "4.3.3  Résultats",
+  "level": 3,
+  "kind": "num",
+  "num": "4.3.3",
+  "text": "Résultats",
+  "chap": "4"
+ },
+ {
+  "title": "4.3.4  Ancrage réglementaire marocain (règle RM2)",
+  "level": 3,
+  "kind": "num",
+  "num": "4.3.4",
+  "text": "Ancrage réglementaire marocain (règle RM2)",
+  "chap": "4"
+ },
+ {
+  "title": "4.3.5  Pourquoi pas un Graph Neural Network ?",
+  "level": 3,
+  "kind": "num",
+  "num": "4.3.5",
+  "text": "Pourquoi pas un Graph Neural Network ?",
+  "chap": "4"
+ },
+ {
+  "title": "4.3.6  Étude de cas : compte 3704174579",
+  "level": 3,
+  "kind": "num",
+  "num": "4.3.6",
+  "text": "Étude de cas : compte 3704174579",
+  "chap": "4"
+ },
+ {
+  "title": "4.4  Valeur métier",
+  "level": 2,
+  "kind": "num",
+  "num": "4.4",
+  "text": "Valeur métier",
+  "chap": "4"
+ },
+ {
+  "title": "4.4.1  Classification du niveau de risque",
+  "level": 3,
+  "kind": "num",
+  "num": "4.4.1",
+  "text": "Classification du niveau de risque",
+  "chap": "4"
+ },
+ {
+  "title": "4.5  Dashboard unifie et scoring à la demande",
+  "level": 2,
+  "kind": "num",
+  "num": "4.5",
+  "text": "Dashboard unifie et scoring à la demande",
+  "chap": "4"
+ },
+ {
+  "title": "4.5.1  Démonstration",
+  "level": 3,
+  "kind": "num",
+  "num": "4.5.1",
+  "text": "Démonstration",
+  "chap": "4"
+ },
+ {
+  "title": "4.5.2  Sécurisation de l'application",
+  "level": 3,
+  "kind": "num",
+  "num": "4.5.2",
+  "text": "Sécurisation de l'application",
+  "chap": "4"
+ },
+ {
+  "title": "4.5.3  Préparation au déploiement",
+  "level": 3,
+  "kind": "num",
+  "num": "4.5.3",
+  "text": "Préparation au déploiement",
+  "chap": "4"
+ },
+ {
+  "title": "4.5.4  Tests réalisés sur le scorer",
+  "level": 3,
+  "kind": "num",
+  "num": "4.5.4",
+  "text": "Tests réalisés sur le scorer",
+  "chap": "4"
+ },
+ {
+  "title": "Conclusion",
+  "level": 2,
+  "kind": "chapConcl",
+  "chap": "4"
+ },
+ {
+  "title": "Conclusion Générale et Perspectives",
+  "level": 1,
+  "kind": "conclGen"
+ },
+ {
+  "title": "Références",
+  "level": 1,
+  "kind": "refs"
+ },
+ {
+  "title": "Annexes",
+  "level": 1,
+  "kind": "annexes"
+ },
+ {
+  "title": "A.1  Liste des scripts développés",
+  "level": 2,
+  "kind": "num",
+  "num": "A.1",
+  "text": "Liste des scripts développés",
+  "chap": "A"
+ },
+ {
+  "title": "A.2  Détail des variables (features) par prototype",
+  "level": 2,
+  "kind": "num",
+  "num": "A.2",
+  "text": "Détail des variables (features) par prototype",
+  "chap": "A"
+ },
+ {
+  "title": "A.3  Catalogue complet des règles métier",
+  "level": 2,
+  "kind": "num",
+  "num": "A.3",
+  "text": "Catalogue complet des règles métier",
+  "chap": "A"
+ },
+ {
+  "title": "A.4  Définitions des indicateurs de performance",
+  "level": 2,
+  "kind": "num",
+  "num": "A.4",
+  "text": "Définitions des indicateurs de performance",
+  "chap": "A"
+ }
+]

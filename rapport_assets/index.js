@@ -2,10 +2,11 @@ const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, PageBreak,
   Header, Footer, TableOfContents, NumberFormat, PageNumber, SectionType,
+  Tab, TabStopType, LeaderType,
 } = require("docx");
 
 const H = require("./build_rapport.js");
-const { specialTitle, TNR, figureLog, tableLog } = H;
+const { specialTitle, TNR, figureLog, tableLog, headingLog } = H;
 const pb = () => new Paragraph({ children: [new PageBreak()] });
 const front = require("./main.js");
 // IMPORTANT : requerir les chapitres AVANT de construire les listes de figures/tableaux,
@@ -44,12 +45,45 @@ const listeTableaux = [
   })),
 ];
 
+// ---------------------------------------------------------------------------
+// Table des matieres STATIQUE (les champs TOC de Word ne sont pas remplis par la
+// conversion LibreOffice -> PDF, ce qui laissait la page vide). Les numeros de page
+// viennent de toc_pages.json, produit par make_toc.py a partir d'une premiere passe PDF.
+// ---------------------------------------------------------------------------
+const tocEntries = [];
+["Dédicace", "Remerciements", "Résumé", "Abstract", "Glossaire", "Liste des figures", "Liste des tableaux"]
+  .forEach(t => tocEntries.push({ title: t, level: 1, kind: "front" }));
+tocEntries.push({ title: "Introduction Générale", level: 1, kind: "intro" });
+const chapters = headingLog.filter(h => h.level === 1);
+const bodyHeads = headingLog.filter(h => h.level > 1 && !/^A\./.test(h.num));
+const annexHeads = headingLog.filter(h => /^A\./.test(h.num));
+chapters.forEach(ch => {
+  tocEntries.push({ title: `Chapitre ${ch.num} : ${ch.text}`, level: 1, kind: "chapter", chap: ch.num });
+  tocEntries.push({ title: "Introduction", level: 2, kind: "chapIntro", chap: ch.num });
+  bodyHeads.filter(h => h.num.split(".")[0] === ch.num).forEach(h =>
+    tocEntries.push({ title: `${h.num}  ${h.text}`, level: h.level, kind: "num", num: h.num, text: h.text, chap: ch.num }));
+  tocEntries.push({ title: "Conclusion", level: 2, kind: "chapConcl", chap: ch.num });
+});
+tocEntries.push({ title: "Conclusion Générale et Perspectives", level: 1, kind: "conclGen" });
+tocEntries.push({ title: "Références", level: 1, kind: "refs" });
+tocEntries.push({ title: "Annexes", level: 1, kind: "annexes" });
+annexHeads.forEach(h => tocEntries.push({ title: `${h.num}  ${h.text}`, level: 2, kind: "num", num: h.num, text: h.text, chap: "A" }));
+fs.writeFileSync("toc_entries.json", JSON.stringify(tocEntries, null, 1));
+
+let tocPages = [];
+try { tocPages = JSON.parse(fs.readFileSync("toc_pages.json", "utf-8")); } catch (e) { /* premiere passe */ }
+const INDENT = { 1: 0, 2: 400, 3: 800 };
 const tableDesMatieres = [
-  specialTitle("Table des matieres"),
-  new TableOfContents("Table des matieres", {
-    hyperlink: true,
-    headingStyleRange: "1-3",
-  }),
+  specialTitle("Table des matières"),
+  ...tocEntries.map((e, i) => new Paragraph({
+    tabStops: [{ type: TabStopType.RIGHT, position: 9000, leader: LeaderType.DOT }],
+    indent: { left: INDENT[e.level], right: 700, hanging: 0 },
+    spacing: { before: e.level === 1 ? 120 : 0, after: 30, line: 260 },
+    children: [
+      new TextRun({ text: e.title, font: TNR, size: e.level === 1 ? 24 : 22, bold: e.level === 1 }),
+      new TextRun({ children: [new Tab(), tocPages[i] || "0"], font: TNR, size: e.level === 1 ? 24 : 22 }),
+    ],
+  })),
 ];
 
 const introGenerale = [
@@ -90,7 +124,7 @@ const doc = new Document({
     default: {
       document: { run: { font: TNR, size: 24 }, paragraph: { spacing: { line: 360 } } },
       heading1: { run: { font: TNR, size: 36, bold: true, color: "041C40" }, paragraph: { spacing: { before: 400, after: 300 } } },
-      heading2: { run: { font: TNR, size: 28, bold: true, color: "041C40" }, paragraph: { spacing: { before: 300, after: 200 } } },
+      heading2: { run: { font: TNR, size: 32, bold: true, color: "041C40" }, paragraph: { spacing: { before: 300, after: 200 } } },
       heading3: { run: { font: TNR, size: 26, bold: true, color: "000000" }, paragraph: { spacing: { before: 200, after: 150 } } },
     },
   },
