@@ -17,3 +17,6 @@ __pycache__/
 
 # Logs locaux
 *.log
+
+# Donnees applicatives (base SQLite, fichiers importes)
+data/
