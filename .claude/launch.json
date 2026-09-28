@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aml",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/ios/Desktop/AML && PORT=5001 python3 app.py"
+      ],
+      "port": 5001
+    },
+    {
+      "name": "proprism",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/ios/Downloads/ProPrism-main/app' && streamlit run streamlit_app.py --server.port 8501 --server.headless true"
+      ],
+      "port": 8501
+    }
+  ]
+}
