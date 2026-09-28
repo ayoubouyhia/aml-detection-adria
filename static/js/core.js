@@ -198,7 +198,7 @@ const App = {
   clearTimers() { this.timers.forEach(clearInterval); this.timers = []; },
   every(fn, ms) { const t = setInterval(fn, ms); this.timers.push(t); return t; },
   async route() {
-    this.clearTimers(); Object.keys(Charts.reg).forEach((k) => Charts.destroy(k));
+    this.clearTimers(); Drawer.close(); Modal.close(); Object.keys(Charts.reg).forEach((k) => Charts.destroy(k));
     const parts = (location.hash.replace(/^#\/?/, '') || 'overview').split('/');
     const name = Pages[parts[0]] ? parts[0] : 'overview';
     const page = Pages[name];

@@ -37,12 +37,33 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
   }
   // footer : numero de page seul sur les dividers, "Nom . Soutenance - EMSI | N" sur le contenu
   function footer(s, n, withName = true) {
+    n = pres.slides.length; // numérotation automatique (ordre de création des slides)
     if (withName) {
       s.addText(`${ETUDIANT}  ·  Soutenance — EMSI`, {
         x: 0.5, y: 7.05, w: 9.5, h: 0.32, fontSize: 11, bold: true, color: MUTED, fontFace: "Calibri",
       });
     }
     s.addText(String(n), { x: 12.5, y: 7.05, w: 0.7, h: 0.32, fontSize: 11, bold: true, color: MUTED, fontFace: "Calibri", align: "right" });
+  }
+  // capture d'écran de la plateforme (ratio 16:10) avec liseré
+  function screenshot(s, file, x, y, h) {
+    const w = h * 1.6;
+    s.addShape("rect", { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: "CBD3DC" }, line: { type: "none" } });
+    s.addImage({ path: `screens/${file}`, x, y, w, h });
+    return w;
+  }
+  function bulletList(s, items, x, y, w, h, size = 16) {
+    s.addText(items.map((t) => ({ text: t, options: { bullet: { code: "2022", color: GREEN }, breakLine: true, paraSpaceAfter: 12 } })),
+      { x, y, w, h, fontSize: size, bold: true, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.15 });
+  }
+  // rangée d'étapes reliées par des flèches
+  function flowRow(s, steps, x0, y, chipW, gap, h, size) {
+    steps.forEach((t, i) => {
+      const x = x0 + i * (chipW + gap);
+      s.addShape("roundRect", { x, y, w: chipW, h, rectRadius: 0.06, fill: { color: i % 2 === 0 ? NAVY : GREEN }, line: { type: "none" } });
+      s.addText(t, { x: x + 0.05, y, w: chipW - 0.1, h, fontSize: size, bold: true, color: WHITE, fontFace: "Calibri", align: "center", valign: "middle" });
+      if (i < steps.length - 1) s.addShape("rightArrow", { x: x + chipW + 0.03, y: y + h / 2 - 0.16, w: gap - 0.06, h: 0.32, fill: { color: ORANGE }, line: { type: "none" } });
+    });
   }
   function sectionDivider(num, title, subtitle, pageNum) {
     const s = pres.addSlide();
@@ -122,7 +143,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
       ["01", "Introduction", "Cadre du stage · Objectif"],
       ["02", "Contexte général du projet", "Problématique · Feuille de route · Planning"],
       ["03", "Étude conceptuelle de la solution", "Architecture · Cas d'utilisation · 3 prototypes"],
-      ["04", "Réalisation et mise en œuvre", "Outils · Résultats · Démonstration"],
+      ["04", "Réalisation et mise en œuvre", "Plateforme · Outils · Résultats · Démonstration"],
       ["05", "Conclusion et perspectives", "Bilan · Limites · Prochaines étapes"],
     ];
     let y = 2.62;
@@ -201,7 +222,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
       ["État des lieux et cadrage", "3E5C9A", [["État des lieux réglementaire (Maroc, GAFI)", 1, 1], ["Benchmark marché + étude de faisabilité", 1, 2]]],
       ["Prototype Structuring/Smurfing", "A8701F", [["Feature engineering + règles R1-R4", 3, 1], ["Entraînement XGBoost + tuning", 3, 2], ["Diagnostic de calibration", 4, 1]]],
       ["Prototypes Cash-intensif et Réseau", "2F8C82", [["Cash-intensif : règles CGI + correction du seuil", 5, 1], ["Réseau/Graphe : graphe + correction fuite de données", 5, 2]]],
-      ["Consolidation et rédaction", "B23A48", [["Dashboard unifié + API de scoring", 7, 1], ["Sécurisation + déploiement (Render)", 7, 1], ["Rédaction du rapport de stage", 7, 2], ["Préparation de la soutenance", 8, 1]]],
+      ["Consolidation et rédaction", "B23A48", [["Plateforme v2 : SaaS, monitoring, exports", 7, 1], ["Sécurisation + déploiement (Render)", 7, 1], ["Rédaction du rapport de stage", 7, 2], ["Préparation de la soutenance", 8, 1]]],
     ];
     const gx = 0.5, lblW = 5.9, cx = gx + lblW, weekW = 0.8, rowH = 0.33, top = 1.68, hdrH = 0.3;
     const totalW = lblW + 8 * weekW;
@@ -251,16 +272,16 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
   }
   {
     const s = contentSlide("CONCEPTION", "Architecture logicielle en couches");
-    // Meme diagramme que le rapport de stage (charts/schema_architecture_couches.png, ratio 1396x999).
-    const imgH = 4.65, imgW = imgH * 1688 / 1227;
-    s.addImage({ path: "../charts/schema_architecture_couches.png", x: (13.33 - imgW) / 2, y: 2.3, w: imgW, h: imgH });
+    // Version 2 (plateforme complète) : charts/schema_architecture_couches_v2.png (3095x1675)
+    const imgH = 4.85, imgW = imgH * 3095 / 1779;
+    s.addImage({ path: "../charts/schema_architecture_couches_v2.png", x: (13.33 - imgW) / 2, y: 2.15, w: imgW, h: imgH });
     footer(s, 11);
   }
   {
     const s = contentSlide("CONCEPTION", "Diagramme de cas d'utilisation");
-    // Meme diagramme que le rapport de stage (charts/schema_cas_utilisation.png, ratio 1290x895).
-    const imgH = 4.65, imgW = imgH * 1560 / 1143;
-    s.addImage({ path: "../charts/schema_cas_utilisation.png", x: (13.33 - imgW) / 2, y: 2.3, w: imgW, h: imgH });
+    // Version 2 (3 acteurs, plateforme complète) : charts/schema_cas_utilisation_v2.png (3271x2009)
+    const imgH = 4.85, imgW = imgH * 3271 / 1909;
+    s.addImage({ path: "../charts/schema_cas_utilisation_v2.png", x: (13.33 - imgW) / 2, y: 2.15, w: imgW, h: imgH });
     footer(s, 12);
   }
   {
@@ -287,7 +308,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
   // -----------------------------------------------------------------
   // 6. RÉALISATION ET MISE EN ŒUVRE
   // -----------------------------------------------------------------
-  sectionDivider("04", "Réalisation et mise en œuvre", "Outils \u00b7 Résultats \u00b7 Démonstration", 14);
+  sectionDivider("04", "Réalisation et mise en œuvre", "Plateforme \u00b7 Outils \u00b7 Résultats \u00b7 Démonstration", 14);
   {
     const s = contentSlide("RÉALISATION", "Outils de développement");
     const tools = [
@@ -300,19 +321,82 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
       ["flask", "Flask", "API de scoring"],
       ["javascript", "JavaScript", "Dashboard interactif"],
       ["googlegemini", "Google Gemini", "Explications en langage naturel"],
+      ["sqlite", "SQLite", "Persistance des runs et audit"],
+      ["chartdotjs", "Chart.js", "Graphiques et monitoring"],
+      ["gunicorn", "Gunicorn", "Serveur d'application"],
     ];
-    const cardW = 3.95, cardH = 1.35, gapX = 0.2, gapY = 0.18, startX = 0.5, startY = 2.15;
+    const cardW = 3.95, cardH = 1.06, gapX = 0.2, gapY = 0.13, startX = 0.5, startY = 2.1;
     tools.forEach((t, i) => {
       const col = i % 3, row = Math.floor(i / 3);
       const x = startX + col * (cardW + gapX);
       const y = startY + row * (cardH + gapY);
       s.addShape("roundRect", { x, y, w: cardW, h: cardH, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
-      s.addImage({ path: `logos/${t[0]}.png`, x: x + 0.18, y: y + cardH / 2 - 0.4, w: 0.8, h: 0.8 });
-      s.addText(t[1], { x: x + 1.15, y: y + 0.2, w: cardW - 1.3, h: 0.5, fontSize: 18, bold: true, color: NAVY, fontFace: "Calibri" });
-      s.addText(t[2], { x: x + 1.15, y: y + 0.72, w: cardW - 1.3, h: 0.5, fontSize: 13.5, bold: true, color: INK, fontFace: "Calibri", valign: "top" });
+      s.addImage({ path: `logos/${t[0]}.png`, x: x + 0.18, y: y + cardH / 2 - 0.34, w: 0.68, h: 0.68 });
+      s.addText(t[1], { x: x + 1.05, y: y + 0.12, w: cardW - 1.2, h: 0.42, fontSize: 18, bold: true, color: NAVY, fontFace: "Calibri" });
+      s.addText(t[2], { x: x + 1.05, y: y + 0.55, w: cardW - 1.2, h: 0.42, fontSize: 13.5, bold: true, color: INK, fontFace: "Calibri", valign: "top" });
     });
     footer(s, 15);
   }
+  // -----------------------------------------------------------------
+  // PLATEFORME AML (interface SaaS, scorer avance, monitoring, ingestion)
+  // -----------------------------------------------------------------
+  {
+    const s = contentSlide("RÉALISATION", "Plateforme AML : parcours utilisateur");
+    flowRow(s, ["Importer", "Mapper et contrôler", "Régler les seuils", "Scorer", "Traiter les alertes", "Monitorer", "Exporter"], 0.5, 2.1, 1.5, 0.3, 0.72, 13);
+    const w = screenshot(s, "overview.png", 0.5, 3.15, 3.8);
+    bulletList(s, ["Vue d'ensemble : indicateurs du run, tendance des alertes, répartition par scénario",
+      "File de travail priorisée par niveau de risque",
+      "Traitement des alertes suivi en temps réel : nouveau, en revue, escaladé, confirmé, faux positif",
+      "Réduction de la charge d'alertes démontrée face aux règles seules"], 0.5 + w + 0.4, 3.2, 12.83 - (0.5 + w + 0.4), 3.7, 16);
+    footer(s);
+  }
+  {
+    const s = contentSlide("RÉALISATION", "Le scorer pour l'analyste data");
+    const w = screenshot(s, "scoring_mapping.png", 0.5, 2.2, 4.5);
+    bulletList(s, ["Mapping automatique (FR / EN) avec niveau de confiance, profils réutilisables",
+      "Contrôle qualité en direct : score, dates et montants invalides, doublons, auto-virements",
+      "Seuils réglables par modèle et simulateur de seuil sur la distribution des scores",
+      "CSV ou Excel de toute taille, exécution asynchrone avec progression"], 0.5 + w + 0.4, 2.25, 12.83 - (0.5 + w + 0.4), 4.6, 16);
+    footer(s);
+  }
+  {
+    const s = contentSlide("RÉALISATION", "Dossier d'investigation de l'analyste");
+    const w = screenshot(s, "alert_dossier.png", 0.5, 2.2, 4.5);
+    bulletList(s, ["Score face au seuil et motif en langage clair",
+      "Règles déclenchées avec leur référence réglementaire (CGI, MENAFATF, BAM)",
+      "Position des variables dans la population, frise et réseau de contreparties",
+      "Workflow : prise en charge, escalade (déclaration de soupçon), confirmé, faux positif, tracé dans un journal d'audit"], 0.5 + w + 0.4, 2.25, 12.83 - (0.5 + w + 0.4), 4.6, 16);
+    footer(s);
+  }
+  {
+    const s = contentSlide("RÉALISATION", "Monitoring des modèles");
+    const w = screenshot(s, "monitoring.png", 0.5, 2.2, 4.5);
+    bulletList(s, ["Débit, latence, taux d'alerte et qualité des données à chaque run",
+      "Dérive des scores et des variables (PSI) par rapport au run précédent ou à un run de référence",
+      "Précision « terrain » calculée à partir des décisions des analystes",
+      "Sur un fichier étiqueté : précision, rappel et courbes ROC mesurés"], 0.5 + w + 0.4, 2.25, 12.83 - (0.5 + w + 0.4), 4.6, 16);
+    footer(s);
+  }
+  {
+    const s = contentSlide("RÉALISATION", "Prêt pour l'ingestion bancaire");
+    const cards = [
+      ["Entrée", "Schéma canonique de 12 champs (4 obligatoires), profils de mapping, gabarit CSV"],
+      ["Sortie normalisée", "3 tables CSV (alerte, scénario, variable), NDJSON, JSON Schema, DDL PostgreSQL, manifeste SHA-256"],
+      ["Intégration", "API REST v1 (fichier ou JSON), clé API, webhook signé HMAC, spécification OpenAPI"],
+    ];
+    const cw = 3.95, cg = 0.24, cy = 2.15;
+    cards.forEach((c, i) => {
+      const x = 0.5 + i * (cw + cg);
+      s.addShape("roundRect", { x, y: cy, w: cw, h: 2.45, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
+      s.addShape("rect", { x, y: cy, w: cw, h: 0.08, fill: { color: GREEN }, line: { type: "none" } });
+      s.addText(c[0], { x: x + 0.25, y: cy + 0.25, w: cw - 0.5, h: 0.5, fontSize: 19, bold: true, color: NAVY, fontFace: "Calibri" });
+      s.addText(c[1], { x: x + 0.25, y: cy + 0.85, w: cw - 0.5, h: 1.5, fontSize: 15, bold: true, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.15 });
+    });
+    flowRow(s, ["Export bancaire", "Mapping", "Contrôle qualité", "3 modèles + règles", "Paquet d'ingestion"], 0.5, 5.2, 2.05, 0.52, 1.0, 15);
+    s.addText("Chaque run conserve : fichier source (SHA-256), mapping, seuils, version des modèles et journal d'audit.", { x: 0.5, y: 6.4, w: 12.3, h: 0.45, fontSize: 14, bold: true, italic: true, color: MUTED, fontFace: "Calibri" });
+    footer(s);
+  }
+
   {
     const s = contentSlide("RÉSULTATS", "Les trois prototypes, validés par split temporel");
     const rows = [
@@ -342,30 +426,31 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
       ["Multi-scenarios", "Fichier combiné déclenchant simultanément les 3 modèles (test_full_scenarios.csv)", "12 alertes / 165 comptes, dont 3 en risque élevé"],
       ["Cohérence du pipeline", "Script dédié (diagnostic_structuring_vs_smurfing.py) rejouant le scoring et comparant aux métriques agrégées", "Écart expliqué - pas une régression du modèle"],
       ["Robustesse", "Upload d'un fichier CSV de grande taille via l'API de scoring", "Traitement complet, avertissement de temps affiché à l'utilisateur"],
+      ["Plateforme (import)", "Excel, export français (« ; », virgule décimale), fichiers invalides, rôles et clé API", "Mapping et parsing corrects, erreurs explicites, accès refusé sans clé"],
     ];
     s.addTable(
       [
         [{ text: "Domaine", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 15 } },
          { text: "Scénario testé", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 15 } },
          { text: "Résultat", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 15 } }],
-        ...rows.map(r => r.map(v => ({ text: v, options: { bold: true, color: INK, fontFace: "Calibri", fontSize: 13.5, fill: { color: CARD }, valign: "middle" } }))),
+        ...rows.map(r => r.map(v => ({ text: v, options: { bold: true, color: INK, fontFace: "Calibri", fontSize: 12.5, fill: { color: CARD }, valign: "middle" } }))),
       ],
-      { x: 0.5, y: 2.3, w: 12.3, h: 3.9, colW: [2.4, 5.7, 4.2], border: { type: "solid", color: "E3E6EA", pt: 1 }, autoPage: false }
+      { x: 0.5, y: 2.15, w: 12.3, h: 4.1, colW: [2.4, 5.7, 4.2], border: { type: "solid", color: "E3E6EA", pt: 1 }, autoPage: false }
     );
-    s.addText("Au-delà de la validation des 3 modèles sur SAML-D (out-of-time), le scorer à la demande fait l'objet de tests dédiés plutôt que d'une vérification manuelle ponctuelle.", {
+    s.addText("Au-delà de la validation des 3 modèles sur SAML-D (out-of-time), le scorer et la plateforme font l'objet de tests dédiés plutôt que d'une vérification manuelle ponctuelle.", {
       x: 0.5, y: 6.4, w: 12.3, h: 0.6, fontSize: 14, bold: true, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 17);
   }
   {
-    const s = contentSlide("RÉALISATION", "Démonstration : dashboard et scorer");
+    const s = contentSlide("RÉALISATION", "Démonstration : la plateforme AML");
     s.addText([
-      { text: "Dashboard unifie : ", options: { bold: true, color: GREEN } },
-      { text: "indicateurs par prototype, alertes prioritaires expliquées, export PDF.\n\n", options: {} },
-      { text: "Scorer un fichier : ", options: { bold: true, color: GREEN } },
-      { text: "import CSV, orchestration automatique des 3 modèles, alertes classées par scénario avec motif explicite (règle CGI, comptage d'émetteurs, taille de cycle) - sans réentraînement.\n\n", options: {} },
-      { text: "Précision : ", options: { bold: true, color: GREEN } },
-      { text: "seuls les comptes dépassant réellement le seuil de décision d'au moins un modèle remontent comme alerte.", options: {} },
+      { text: "1. Import et mapping : ", options: { bold: true, color: GREEN } },
+      { text: "un export bancaire au format français, colonnes reconnues automatiquement, contrôle qualité, profil enregistré.\n\n", options: {} },
+      { text: "2. Scoring et alertes : ", options: { bold: true, color: GREEN } },
+      { text: "seuils réglables, orchestration des 3 modèles, alerte à risque élevé expliquée (motif, règles, référence), escalade tracée.\n\n", options: {} },
+      { text: "3. Monitoring et intégration : ", options: { bold: true, color: GREEN } },
+      { text: "performance mesurée, dérive, précision terrain, paquet d'ingestion et appel de l'API en direct.", options: {} },
     ], { x: 0.6, y: 2.4, w: 11.8, h: 4.3, fontSize: 18, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.35, valign: "top" });
     footer(s, 18);
   }
@@ -378,8 +463,9 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
     const s = contentSlide("CONCLUSION", "Bilan");
     s.addText([
       { text: "La question de faisabilité technique n'est plus ouverte pour les trois typologies cibles : chacune atteint, après validation par split temporel hors échantillon, un point de fonctionnement exploitable avec une réduction très significative du volume d'alertes.\n\n", options: {} },
-      { text: "Deux erreurs méthodologiques réelles ont été détectées et corrigées en cours de route, documentées explicitement plutôt que masquées - une preuve de rigueur au moins aussi importante que les scores obtenus.", options: {} },
-    ], { x: 0.6, y: 2.3, w: 11.8, h: 3.3, fontSize: 19, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.35, valign: "top" });
+      { text: "Deux erreurs méthodologiques réelles ont été détectées et corrigées en cours de route, documentées explicitement plutôt que masquées - une preuve de rigueur au moins aussi importante que les scores obtenus.\n\n", options: {} },
+      { text: "Au-delà des modèles, une plateforme complète (interface SaaS, API, monitoring, exports d'ingestion) rend le résultat exploitable par un analyste et intégrable par une banque.", options: {} },
+    ], { x: 0.6, y: 2.2, w: 11.8, h: 4.6, fontSize: 18, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.3, valign: "top" });
     footer(s, 20);
   }
   {
@@ -391,15 +477,17 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
       "Aucune donnée bancaire marocaine réelle n'est accessible",
       "Les techniques récentes ne sont pas automatiquement meilleures",
       "Expliquer une alerte compte autant que la détecter",
+      "Un modèle sans monitoring ni traçabilité n'est pas exploitable en banque",
+      "Un résultat exploitable doit être prêt pour l'ingestion (schémas versionnés)",
     ];
-    const colW = 5.95, gap = 0.3, rowH = 1.35, rowGap = 0.22, startX = 0.5, startY = 2.15;
+    const colW = 5.95, gap = 0.3, rowH = 1.0, rowGap = 0.15, startX = 0.5, startY = 2.15;
     constats.forEach((title, i) => {
       const col = i % 2, row = Math.floor(i / 2);
       const x = startX + col * (colW + gap);
       const y = startY + row * (rowH + rowGap);
       s.addShape("roundRect", { x, y, w: colW, h: rowH, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
       s.addShape("rect", { x, y, w: 0.08, h: rowH, fill: { color: GREEN }, line: { type: "none" } });
-      s.addText(title, { x: x + 0.3, y, w: colW - 0.55, h: rowH, fontSize: 19, bold: true, color: NAVY, fontFace: "Calibri", valign: "middle", lineSpacingMultiple: 1.15 });
+      s.addText(title, { x: x + 0.3, y, w: colW - 0.55, h: rowH, fontSize: 17, bold: true, color: NAVY, fontFace: "Calibri", valign: "middle", lineSpacingMultiple: 1.1 });
     });
     footer(s, 21);
   }
@@ -408,9 +496,11 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
     ["Données exclusivement synthétiques (SAML-D) - pas encore de validation sur données bancaires réelles",
      "Traitement par lots (batch) uniquement - pas de streaming, cohérent avec la nature multi-jours des signaux cibles",
      "Phases 2/3 nécessitent un accès institutionnel aux registres OMPIC/ANCFCC (pas d'API publique en masse)",
-     "Recherche d'un partenariat bancaire pour un Proof of Value sur données réelles"]
+     "Recherche d'un partenariat bancaire pour un Proof of Value sur données réelles",
+     "Dérive et précision terrain validées uniquement sur données synthétiques",
+     "Authentification minimale et base SQLite : à remplacer (SSO, SGBD) en production"]
       .forEach((t, i) => {
-        s.addText(t, { x: 0.9, y: 2.5 + i * 1.05, w: 11, h: 0.95, fontSize: 17, bold: true, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN }, valign: "top" });
+        s.addText(t, { x: 0.9, y: 2.25 + i * 0.75, w: 11.6, h: 0.7, fontSize: 16, bold: true, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN }, valign: "top" });
       });
     footer(s, 22);
   }
