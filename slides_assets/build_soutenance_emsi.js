@@ -209,10 +209,13 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
   {
     const s = contentSlide("CONCEPTION", "Architecture générale du pipeline");
     const steps = ["Chargement +\ndétection colonnes", "Feature\nengineering", "Règles métier\n(R1-R12, RM1/RM2)", "Entraînement\nXGBoost", "Seuil de décision\noptimisé", "Export dashboard\n+ API"];
-    const w = 1.95, gap = 0.12, startX = 0.5, y = 3.1;
+    const w = 1.75, gap = 0.36, startX = 0.5, y = 3.1;
     steps.forEach((t, i) => {
       const x = startX + i * (w + gap);
       s.addShape("roundRect", { x, y, w, h: 1.6, rectRadius: 0.06, fill: { color: i % 2 === 0 ? NAVY : GREEN }, line: { type: "none" } });
+      if (i < steps.length - 1) {
+        s.addShape("rightArrow", { x: x + w + 0.03, y: y + 0.6, w: gap - 0.06, h: 0.4, fill: { color: ORANGE }, line: { type: "none" } });
+      }
       s.addText(t, { x: x + 0.08, y: y + 0.15, w: w - 0.16, h: 1.3, fontSize: 13, bold: true, color: WHITE, fontFace: "Calibri", align: "center", valign: "middle" });
     });
     s.addText("Architecture commune aux 3 prototypes - fonctions partagées par import plutôt que dupliquées.", {
