@@ -339,6 +339,28 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     footer(s, 20);
   }
   {
+    const s = contentSlide("CONCLUSION", "Constats cles de l'etude");
+    const constats = [
+      ["Les regles seules noient l'analyste", "Un moteur de regles pur genererait plusieurs milliers d'alertes/jour pour a peine une poignee de vrais cas. Le modele reduit ce volume d'environ 1500 fois."],
+      ["Verifier les resultats trop beaux evite un systeme biaise", "Deux erreurs reelles (reglage inadapte, fuite d'information) trouvees en questionnant des resultats suspects plutot qu'en les acceptant."],
+      ["Le droit marocain permet un ancrage reel, mais pas partout", "La fiscalite et Bank Al-Maghrib donnent des reperes concrets. Mais la loi fonctionne par jugement au cas par cas - un vide qu'il ne faut pas combler par un chiffre invente."],
+      ["Aucune donnee bancaire marocaine reelle n'est accessible", "Pas propre a Adria : aucune banque ne publie ses transactions, pour des raisons de secret bancaire universelles au secteur."],
+      ["Les techniques recentes ne sont pas automatiquement meilleures", "Le deep learning sur graphe existe, mais des etudes recentes montrent qu'il ne bat pas systematiquement l'approche retenue quand les cas de fraude sont rares."],
+      ["Expliquer une alerte compte autant que la detecter", "Un analyste doit pouvoir justifier pourquoi un compte est signale. Le systeme genere une explication en langage clair, pas seulement un score."],
+    ];
+    const colW = 5.95, gap = 0.3, rowH = 1.55, rowGap = 0.15, startX = 0.5, startY = 2.15;
+    constats.forEach((c, i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const x = startX + col * (colW + gap);
+      const y = startY + row * (rowH + rowGap);
+      s.addShape("roundRect", { x, y, w: colW, h: rowH, rectRadius: 0.06, fill: { color: CARD }, line: { type: "none" } });
+      s.addShape("rect", { x, y, w: 0.06, h: rowH, fill: { color: GREEN }, line: { type: "none" } });
+      s.addText(c[0], { x: x + 0.25, y: y + 0.12, w: colW - 0.45, h: 0.55, fontSize: 12.5, bold: true, color: NAVY, fontFace: "Calibri", valign: "top" });
+      s.addText(c[1], { x: x + 0.25, y: y + 0.68, w: colW - 0.45, h: 0.82, fontSize: 10, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.15 });
+    });
+    footer(s, 21);
+  }
+  {
     const s = contentSlide("PERSPECTIVES", "Limites assumees et prochaines etapes");
     ["Donnees exclusivement synthetiques (SAML-D) - pas encore de validation sur donnees bancaires reelles",
      "Traitement par lots (batch) uniquement - pas de streaming, coherent avec la nature multi-jours des signaux cibles",
@@ -347,7 +369,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       .forEach((t, i) => {
         s.addText(t, { x: 0.9, y: 2.5 + i * 0.85, w: 11, h: 0.75, fontSize: 14.5, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN }, valign: "top" });
       });
-    footer(s, 21);
+    footer(s, 22);
   }
 
   // -----------------------------------------------------------------
