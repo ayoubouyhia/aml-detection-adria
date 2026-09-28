@@ -14,8 +14,8 @@ const chapitre1 = [
   h2("1.1", "Présentation d'Adria Business & Technology"),
   body("Adria Business & Technology est une entreprise marocaine positionnée sur le conseil et l'intégration de solutions technologiques pour le secteur bancaire et financier. Son positionnement repose sur une connaissance approfondie du contexte réglementaire marocain et sur des relations commerciales établies avec des établissements bancaires, plutôt que sur un avantage purement technique ou sur la possession préalable de données transactionnelles."),
   body("L'entreprise dispose déjà d'une suite modulaire déployée chez ses clients bancaires (Mobile Banking, Cash Management, E-Signature, Trade Finance, Crédit en ligne). Le module de détection AML développé durant ce stage s'inscrit comme une extension naturelle de cette suite plutôt que comme un produit isolé, ainsi que l'illustre la figure 1.1."),
-  ...figure(1, "schema_domaines_adria.png", "Suite modulaire d'Adria Business & Technology et positionnement du module AML développé durant ce stage", 520, 1369/768),
-  ...figure(1, "schema_positionnement_adria.png", "Positionnement d'Adria : éditeur de logiciels bancaires, pas opérateur de données", 560, 1251/181),
+  ...figure(1, "schema_domaines_adria.png", "Suite modulaire d'Adria Business & Technology et positionnement du module AML développé durant ce stage", 520, 1685/954),
+  ...figure(1, "schema_positionnement_adria.png", "Positionnement d'Adria : éditeur de logiciels bancaires, pas opérateur de données", 560, 3105/445),
   body("Ce positionnement a une conséquence directe sur la manière dont ce stage a été mené : Adria ne dispose ni de données bancaires réelles, ni de schéma de données, ni de connecteurs vers le core banking de ses clients potentiels - un point vérifié explicitement en début de stage plutôt que suppose. L'entreprise souhaite néanmoins développer une offre de détection du blanchiment de capitaux (Anti-Money Laundering, AML) adaptée aux typologies marocaines, pour se positionner sur ce segment auprès de ses clients bancaires."),
 
   h2("1.2", "Contexte du projet"),
@@ -142,7 +142,7 @@ const chapitre2 = [
 
   h2("2.6", "Spécification des besoins : cas d'utilisation"),
   body("Au-delà des trois moteurs de détection, le système livré à l'issue de ce stage est aussi un outil d'usage quotidien pour un analyste conformité, via le dashboard et l'API de scoring détaillés au Chapitre 3. Un seul acteur humain interagit directement avec le système - l'analyste conformité - les trois pipelines d'entraînement restant, eux, opérés hors ligne par le data scientist lors de la construction de chaque prototype, hors périmètre de ce diagramme."),
-  ...figure(2, "schema_cas_utilisation.png", "Diagramme de cas d'utilisation du dashboard et de l'API de scoring", 480, 1290/895),
+  ...figure(2, "schema_cas_utilisation.png", "Diagramme de cas d'utilisation du dashboard et de l'API de scoring", 480, 1560/1143),
   body("Les cas d'utilisation reflètent directement les fonctionnalités réellement implémentées dans app.py et generate_dashboard.py (cf. Chapitre 3) : consultation des indicateurs de performance par prototype, import d'un fichier CSV pour un scoring à la demande sans réentraînement, consultation du motif explicite associé à chaque alerte, et export du dashboard en PDF."),
 
   body("Conclusion", { children: [new TextRun({ text: "Conclusion", font: TNR, size: 26, bold: true })] }),

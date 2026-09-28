@@ -191,7 +191,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     const s = contentSlide("CONTEXTE", "Planning detaille du stage (8 semaines)");
     // Diagramme de Gantt detaille (sous-taches par phase), genere avec la meme methode
     // que le reste des schemas (charts/schema_planification_detaillee.png, ratio 2204x1373).
-    const imgH = 4.65, imgW = imgH * 2204 / 1373;
+    const imgH = 4.75, imgW = imgH * 3125 / 2049;
     s.addImage({ path: "../charts/schema_planification_detaillee.png", x: (13.33 - imgW) / 2, y: 2.2, w: imgW, h: imgH });
     footer(s, 8);
   }
@@ -217,14 +217,14 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
   {
     const s = contentSlide("CONCEPTION", "Architecture logicielle en couches");
     // Meme diagramme que le rapport de stage (charts/schema_architecture_couches.png, ratio 1396x999).
-    const imgH = 4.35, imgW = imgH * 1396 / 999;
+    const imgH = 4.65, imgW = imgH * 1688 / 1227;
     s.addImage({ path: "../charts/schema_architecture_couches.png", x: (13.33 - imgW) / 2, y: 2.3, w: imgW, h: imgH });
     footer(s, 11);
   }
   {
     const s = contentSlide("CONCEPTION", "Diagramme de cas d'utilisation");
     // Meme diagramme que le rapport de stage (charts/schema_cas_utilisation.png, ratio 1290x895).
-    const imgH = 4.35, imgW = imgH * 1290 / 895;
+    const imgH = 4.65, imgW = imgH * 1560 / 1143;
     s.addImage({ path: "../charts/schema_cas_utilisation.png", x: (13.33 - imgW) / 2, y: 2.3, w: imgW, h: imgH });
     footer(s, 12);
   }
@@ -341,22 +341,21 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
   {
     const s = contentSlide("CONCLUSION", "Constats cles de l'etude");
     const constats = [
-      ["Les regles seules noient l'analyste", "Un moteur de regles pur genererait plusieurs milliers d'alertes/jour pour a peine une poignee de vrais cas. Le modele reduit ce volume d'environ 1500 fois."],
-      ["Verifier les resultats trop beaux evite un systeme biaise", "Deux erreurs reelles (reglage inadapte, fuite d'information) trouvees en questionnant des resultats suspects plutot qu'en les acceptant."],
-      ["Le droit marocain permet un ancrage reel, mais pas partout", "La fiscalite et Bank Al-Maghrib donnent des reperes concrets. Mais la loi fonctionne par jugement au cas par cas - un vide qu'il ne faut pas combler par un chiffre invente."],
-      ["Aucune donnee bancaire marocaine reelle n'est accessible", "Pas propre a Adria : aucune banque ne publie ses transactions, pour des raisons de secret bancaire universelles au secteur."],
-      ["Les techniques recentes ne sont pas automatiquement meilleures", "Le deep learning sur graphe existe, mais des etudes recentes montrent qu'il ne bat pas systematiquement l'approche retenue quand les cas de fraude sont rares."],
-      ["Expliquer une alerte compte autant que la detecter", "Un analyste doit pouvoir justifier pourquoi un compte est signale. Le systeme genere une explication en langage clair, pas seulement un score."],
+      "Les regles seules noient l'analyste",
+      "Verifier les resultats trop beaux evite un systeme biaise",
+      "Le droit marocain permet un ancrage reel, mais pas partout",
+      "Aucune donnee bancaire marocaine reelle n'est accessible",
+      "Les techniques recentes ne sont pas automatiquement meilleures",
+      "Expliquer une alerte compte autant que la detecter",
     ];
-    const colW = 5.95, gap = 0.3, rowH = 1.55, rowGap = 0.15, startX = 0.5, startY = 2.15;
-    constats.forEach((c, i) => {
+    const colW = 5.95, gap = 0.3, rowH = 1.35, rowGap = 0.22, startX = 0.5, startY = 2.15;
+    constats.forEach((title, i) => {
       const col = i % 2, row = Math.floor(i / 2);
       const x = startX + col * (colW + gap);
       const y = startY + row * (rowH + rowGap);
-      s.addShape("roundRect", { x, y, w: colW, h: rowH, rectRadius: 0.06, fill: { color: CARD }, line: { type: "none" } });
-      s.addShape("rect", { x, y, w: 0.06, h: rowH, fill: { color: GREEN }, line: { type: "none" } });
-      s.addText(c[0], { x: x + 0.25, y: y + 0.12, w: colW - 0.45, h: 0.55, fontSize: 12.5, bold: true, color: NAVY, fontFace: "Calibri", valign: "top" });
-      s.addText(c[1], { x: x + 0.25, y: y + 0.68, w: colW - 0.45, h: 0.82, fontSize: 10, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.15 });
+      s.addShape("roundRect", { x, y, w: colW, h: rowH, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
+      s.addShape("rect", { x, y, w: 0.08, h: rowH, fill: { color: GREEN }, line: { type: "none" } });
+      s.addText(title, { x: x + 0.3, y, w: colW - 0.55, h: rowH, fontSize: 17, bold: true, color: NAVY, fontFace: "Calibri", valign: "middle", lineSpacingMultiple: 1.15 });
     });
     footer(s, 21);
   }

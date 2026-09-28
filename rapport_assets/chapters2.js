@@ -46,9 +46,9 @@ const chapitre3 = [
 
   h2("3.2", "Architecture du pipeline de détection"),
   body("Avant de détailler les sept étapes du pipeline, la figure 3.3 situe ces étapes dans l'architecture logicielle globale du système, en couches : les données brutes remontent successivement vers la restitution, la couche « règles métier + modèle ML » étant délibérément évaluée en parallèle plutôt que fusionnée, un choix architectural justifié au Chapitre 4 (section 4.3.4)."),
-  ...figure(3, "schema_architecture_couches.png", "Architecture logicielle en couches du système de détection AML", 460, 1396/999),
+  ...figure(3, "schema_architecture_couches.png", "Architecture logicielle en couches du système de détection AML", 460, 1688/1227),
   body("Chacun des trois scripts de détection (un par prototype) suit la même architecture en sept étapes :"),
-  ...figure(3, "schema_pipeline7.png", "Les sept étapes du pipeline de détection, communes aux trois prototypes", 560, 1541/189),
+  ...figure(3, "schema_pipeline7.png", "Les sept étapes du pipeline de détection, communes aux trois prototypes", 560, 4045/496),
   body("Les règles métier de référence de l'étape 3 (R1-R4 pour le structuring/smurfing, R5-R8 pour le cash-intensif, R9-R12 pour le réseau, catalogue complet en Annexe A.3) servent à la fois de signal complémentaire et de point de comparaison avec le modèle. Deux règles complémentaires RM1 et RM2, ancrées sur le contexte réglementaire marocain (Bank Al-Maghrib), ont été ajoutées respectivement aux prototypes 1 et 3, détaillées au Chapitre 4."),
   body("Cette architecture commune, dont les fonctions génériques sont partagées par import entre les trois scripts plutôt que dupliquées, garantit que les résultats des trois prototypes sont obtenus par une méthode strictement comparable."),
 
@@ -91,7 +91,7 @@ const chapitre4 = [
     "Ce chapitre présente en détail la réalisation et les résultats de chacun des trois prototypes, la traduction de ces résultats en valeur métier, et les outils de restitution développés."),
 
   body("Avant de détailler les résultats propres à chaque prototype, la figure 4.1 récapitule le pipeline d'entraînement partagé par les trois (étape 5 de l'architecture générale, section 3.2) : un même enchaînement split temporel -> comparaison modèle par défaut/recherche d'hyperparamètres -> sélection du meilleur -> tuning du seuil -> diagnostic de calibration, déjà détaillé aux sections 2.3 et 3.1.5."),
-  ...figure(4, "schema_pipeline_entrainement.png", "Pipeline d'entraînement commun aux trois prototypes", 440, 1183/1111),
+  ...figure(4, "schema_pipeline_entrainement.png", "Pipeline d'entraînement commun aux trois prototypes", 440, 1583/1461),
 
   h2("4.1", "Prototype 1 : Structuring et Smurfing"),
   h3("4.1.1", "Principe et règles métier"),
