@@ -39,10 +39,10 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
   function footer(s, n, withName = true) {
     if (withName) {
       s.addText(`${ETUDIANT}  ·  Soutenance — EMSI`, {
-        x: 0.5, y: 7.08, w: 9.5, h: 0.3, fontSize: 9.5, color: MUTED, fontFace: "Calibri",
+        x: 0.5, y: 7.05, w: 9.5, h: 0.32, fontSize: 11, bold: true, color: MUTED, fontFace: "Calibri",
       });
     }
-    s.addText(String(n), { x: 12.6, y: 7.08, w: 0.6, h: 0.3, fontSize: 9.5, color: MUTED, fontFace: "Calibri", align: "right" });
+    s.addText(String(n), { x: 12.5, y: 7.05, w: 0.7, h: 0.32, fontSize: 11, bold: true, color: MUTED, fontFace: "Calibri", align: "right" });
   }
   function sectionDivider(num, title, subtitle, pageNum) {
     const s = pres.addSlide();
@@ -50,13 +50,13 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     logo(s);
     s.addShape("rect", { x: 10.85, y: 0, w: 2.48, h: 0.65, fill: { color: GREEN }, line: { type: "none" } });
     s.addShape("rect", { x: 10.85, y: 6.85, w: 2.48, h: 0.65, fill: { color: GREEN }, line: { type: "none" } });
-    s.addText(num, { x: 1.0, y: 1.7, w: 3.0, h: 1.1, fontSize: 60, bold: true, color: CARD, fontFace: "Cambria" });
-    s.addText(`CHAPITRE ${num}`, { x: 1.05, y: 2.55, w: 6, h: 0.35, fontSize: 13, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 3 });
+    s.addText(num, { x: 1.0, y: 1.65, w: 3.0, h: 1.15, fontSize: 64, bold: true, color: CARD, fontFace: "Cambria" });
+    s.addText(`CHAPITRE ${num}`, { x: 1.05, y: 2.6, w: 6, h: 0.38, fontSize: 15, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 3 });
     s.addText(title, {
-      x: 1.0, y: 2.95, w: 10.0, h: 1.2, fontSize: 34, bold: true, color: NAVY, fontFace: "Cambria", charSpacing: 1,
+      x: 1.0, y: 3.02, w: 10.5, h: 1.2, fontSize: 37, bold: true, color: NAVY, fontFace: "Cambria", charSpacing: 1,
     });
     if (subtitle) {
-      s.addText(subtitle, { x: 1.0, y: 4.05, w: 9.5, h: 0.4, fontSize: 14, italic: true, color: MUTED, fontFace: "Calibri" });
+      s.addText(subtitle, { x: 1.0, y: 4.15, w: 9.8, h: 0.45, fontSize: 16, bold: true, italic: true, color: MUTED, fontFace: "Calibri" });
     }
     if (pageNum) footer(s, pageNum, false);
     return s;
@@ -65,8 +65,8 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     const s = pres.addSlide();
     s.background = { color: WHITE };
     logo(s);
-    s.addText(kicker, { x: 0.5, y: 0.95, w: 11, h: 0.3, fontSize: 12, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 2 });
-    s.addText(title, { x: 0.5, y: 1.25, w: 12.2, h: 0.8, fontSize: 26, bold: true, color: NAVY, fontFace: "Cambria", margin: 0 });
+    s.addText(kicker, { x: 0.5, y: 0.95, w: 11, h: 0.32, fontSize: 13, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 2 });
+    s.addText(title, { x: 0.5, y: 1.25, w: 12.2, h: 0.8, fontSize: 28, bold: true, color: NAVY, fontFace: "Cambria", margin: 0 });
     return s;
   }
 
@@ -80,32 +80,32 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     logo(s);
     adriaLogo(s);
     s.addText("SOUTENANCE — PROJET DE FIN D'ANNEE", {
-      x: 0.6, y: 1.55, w: 12, h: 0.35, fontSize: 13, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 3,
+      x: 0.6, y: 1.5, w: 12, h: 0.38, fontSize: 15, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 3,
     });
     s.addText("Detection du blanchiment de capitaux par apprentissage automatique", {
-      x: 0.6, y: 1.95, w: 12, h: 0.7, fontSize: 28, bold: true, color: NAVY, fontFace: "Cambria",
+      x: 0.6, y: 1.92, w: 12, h: 0.75, fontSize: 30, bold: true, color: NAVY, fontFace: "Cambria",
     });
     s.addShape("roundRect", { x: 0.6, y: 2.75, w: 12.1, h: 0.9, rectRadius: 0.04, fill: { color: WHITE }, line: { color: GREEN, width: 1.5 } });
     s.addText("Prototypes structuring/smurfing, cash-intensif et analyse de reseau", {
-      x: 0.95, y: 2.75, w: 11.4, h: 0.9, fontSize: 16, italic: true, color: NAVY, fontFace: "Cambria", valign: "middle",
+      x: 0.95, y: 2.75, w: 11.4, h: 0.9, fontSize: 18, bold: true, italic: true, color: NAVY, fontFace: "Cambria", valign: "middle",
     });
     s.addText([
-      { text: "Presente par : ", options: { color: MUTED } },
+      { text: "Presente par : ", options: { color: MUTED, bold: true } },
       { text: ETUDIANT, options: { bold: true, color: INK } },
-    ], { x: 0.6, y: 4.05, w: 8, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+    ], { x: 0.6, y: 4.05, w: 8, h: 0.42, fontSize: 16, fontFace: "Calibri" });
     s.addText([
-      { text: "Encadre par : ", options: { color: MUTED } },
+      { text: "Encadre par : ", options: { color: MUTED, bold: true } },
       { text: ENCADRANT_ADRIA, options: { bold: true, color: INK } },
-    ], { x: 0.6, y: 4.5, w: 10, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+    ], { x: 0.6, y: 4.5, w: 10, h: 0.42, fontSize: 16, fontFace: "Calibri" });
     s.addText([
       { text: "                     ", options: { color: MUTED } },
       { text: ENCADRANT_EMSI, options: { bold: true, color: INK } },
-    ], { x: 0.6, y: 4.9, w: 10, h: 0.4, fontSize: 14, fontFace: "Calibri" });
+    ], { x: 0.6, y: 4.92, w: 10, h: 0.42, fontSize: 16, fontFace: "Calibri" });
     s.addText([
-      { text: "Formation : ", options: { color: MUTED } },
+      { text: "Formation : ", options: { color: MUTED, bold: true } },
       { text: "Ingenierie Informatique et Reseaux", options: { bold: true, color: INK } },
-    ], { x: 0.6, y: 5.5, w: 8, h: 0.4, fontSize: 14, fontFace: "Calibri" });
-    s.addText("EMSI  ·  2025-2026", { x: 0.6, y: 6.7, w: 5, h: 0.4, fontSize: 14, bold: true, color: NAVY, fontFace: "Calibri" });
+    ], { x: 0.6, y: 5.5, w: 8, h: 0.42, fontSize: 16, fontFace: "Calibri" });
+    s.addText("EMSI  ·  2025-2026", { x: 0.6, y: 6.65, w: 5, h: 0.42, fontSize: 16, bold: true, color: NAVY, fontFace: "Calibri" });
   }
 
   // -----------------------------------------------------------------
@@ -116,8 +116,8 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     s.background = { color: WHITE };
     logo(s);
     s.addShape("ellipse", { x: -0.9, y: -0.9, w: 2.2, h: 2.2, fill: { color: GREEN }, line: { type: "none" } });
-    s.addText("Sommaire", { x: 1.0, y: 1.15, w: 6, h: 0.7, fontSize: 34, bold: true, color: NAVY, fontFace: "Cambria" });
-    s.addText("Plan de la presentation", { x: 1.0, y: 1.75, w: 8, h: 0.4, fontSize: 14, italic: true, color: MUTED, fontFace: "Calibri" });
+    s.addText("Sommaire", { x: 1.0, y: 1.1, w: 6, h: 0.75, fontSize: 38, bold: true, color: NAVY, fontFace: "Cambria" });
+    s.addText("Plan de la presentation", { x: 1.0, y: 1.78, w: 8, h: 0.42, fontSize: 16, bold: true, italic: true, color: MUTED, fontFace: "Calibri" });
     const items = [
       ["01", "Introduction", "Cadre du stage · Objectif"],
       ["02", "Contexte general du projet", "Problematique · Feuille de route · Planning"],
@@ -125,13 +125,13 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       ["04", "Realisation et mise en oeuvre", "Outils · Resultats · Demonstration"],
       ["05", "Conclusion et perspectives", "Bilan · Limites · Prochaines etapes"],
     ];
-    let y = 2.55;
+    let y = 2.62;
     items.forEach(([num, title, sub]) => {
-      s.addShape("roundRect", { x: 1.0, y, w: 0.62, h: 0.62, rectRadius: 0.08, fill: { color: GREEN }, line: { type: "none" } });
-      s.addText(num, { x: 1.0, y, w: 0.62, h: 0.62, fontSize: 17, bold: true, color: WHITE, fontFace: "Cambria", align: "center", valign: "middle" });
-      s.addText(title, { x: 1.85, y: y - 0.02, w: 9.5, h: 0.4, fontSize: 17, bold: true, color: NAVY, fontFace: "Cambria" });
-      s.addText(sub, { x: 1.85, y: y + 0.36, w: 9.5, h: 0.3, fontSize: 11.5, color: MUTED, fontFace: "Calibri" });
-      y += 0.86;
+      s.addShape("roundRect", { x: 1.0, y, w: 0.68, h: 0.68, rectRadius: 0.09, fill: { color: GREEN }, line: { type: "none" } });
+      s.addText(num, { x: 1.0, y, w: 0.68, h: 0.68, fontSize: 20, bold: true, color: WHITE, fontFace: "Cambria", align: "center", valign: "middle" });
+      s.addText(title, { x: 1.9, y: y - 0.02, w: 9.5, h: 0.42, fontSize: 20, bold: true, color: NAVY, fontFace: "Cambria" });
+      s.addText(sub, { x: 1.9, y: y + 0.4, w: 9.5, h: 0.32, fontSize: 13.5, bold: true, color: MUTED, fontFace: "Calibri" });
+      y += 0.92;
     });
     footer(s, 2);
   }
@@ -146,7 +146,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       { text: "Adria Business & Technology souhaite developper une offre de detection du blanchiment de capitaux (AML) pour ses clients bancaires marocains, mais ne dispose d'aucune donnee bancaire reelle ni d'acces au core banking.\n\n", options: { breakLine: true } },
       { text: "Objectif du stage : ", options: { bold: true, color: GREEN } },
       { text: "demontrer la faisabilite technique de la detection par apprentissage automatique sur un jeu de donnees synthetique labellise (SAML-D, 9,5M transactions), avant tout investissement dans une integration bancaire reelle.", options: {} },
-    ], { x: 0.6, y: 2.3, w: 11.8, h: 3.5, fontSize: 16, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.4, valign: "top" });
+    ], { x: 0.6, y: 2.3, w: 11.8, h: 3.8, fontSize: 19, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.4, valign: "top" });
     footer(s, 4);
   }
 
@@ -159,12 +159,12 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     s.addText([
       { text: "Comment detecter des schemas de blanchiment de capitaux sans disposer de donnees bancaires marocaines reelles, tout en produisant un volume d'alertes exploitable par une equipe de conformite aux ressources limitees ?\n\n", options: {} },
       { text: "Questions cles :", options: { bold: true, color: GREEN } },
-    ], { x: 0.6, y: 2.3, w: 11.8, h: 1.6, fontSize: 16, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.35 });
+    ], { x: 0.6, y: 2.3, w: 11.8, h: 1.7, fontSize: 18, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.3 });
     ["Les typologies de blanchiment (structuring, cash-intensif, reseau) sont-elles apprenables par un modele supervise ?",
      "Un modele ML reduit-il reellement le volume d'alertes par rapport a un moteur de regles seul ?",
      "Peut-on ancrer les regles metier sur des references reglementaires marocaines reelles plutot que sur des hypotheses ?"]
       .forEach((t, i) => {
-        s.addText(t, { x: 0.9, y: 3.85 + i * 0.75, w: 11, h: 0.65, fontSize: 14.5, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN } });
+        s.addText(t, { x: 0.9, y: 3.95 + i * 0.92, w: 11, h: 0.82, fontSize: 16.5, bold: true, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN } });
       });
     footer(s, 6);
   }
@@ -179,20 +179,26 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     steps.forEach((st, i) => {
       const x = startX + i * (cardW + gap);
       s.addShape("roundRect", { x, y, w: cardW, h: 2.6, rectRadius: 0.08, fill: { color: i === 0 ? GREEN : CARD }, line: { type: "none" } });
-      s.addText(st[0], { x: x + 0.25, y: y + 0.3, w: cardW - 0.5, h: 0.6, fontSize: 16, bold: true, color: i === 0 ? WHITE : NAVY, fontFace: "Calibri" });
-      s.addText(st[1], { x: x + 0.25, y: y + 1.0, w: cardW - 0.5, h: 1.4, fontSize: 13, color: i === 0 ? WHITE : INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.2 });
+      s.addText(st[0], { x: x + 0.25, y: y + 0.3, w: cardW - 0.5, h: 0.65, fontSize: 18, bold: true, color: i === 0 ? WHITE : NAVY, fontFace: "Calibri" });
+      s.addText(st[1], { x: x + 0.25, y: y + 1.05, w: cardW - 0.5, h: 1.4, fontSize: 15, bold: true, color: i === 0 ? WHITE : INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.2 });
     });
     s.addText("Ce rapport couvre exclusivement la Phase 1, etendue en cours de stage a trois prototypes.", {
-      x: 0.6, y: 5.6, w: 11.8, h: 0.5, fontSize: 13, italic: true, color: MUTED, fontFace: "Calibri",
+      x: 0.6, y: 5.6, w: 11.8, h: 0.5, fontSize: 15, bold: true, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 7);
   }
   {
-    const s = contentSlide("CONTEXTE", "Planning detaille du stage (8 semaines)");
+    // Titre compact (au lieu de contentSlide standard) pour liberer un maximum de
+    // hauteur au Gantt detaille, dont chaque ligne de texte doit rester grande.
+    const s = pres.addSlide();
+    s.background = { color: WHITE };
+    logo(s);
+    s.addText("CONTEXTE", { x: 0.5, y: 0.75, w: 11, h: 0.3, fontSize: 12, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 2 });
+    s.addText("Planning detaille du stage (8 semaines)", { x: 0.5, y: 1.0, w: 12.2, h: 0.55, fontSize: 22, bold: true, color: NAVY, fontFace: "Cambria", margin: 0 });
     // Diagramme de Gantt detaille (sous-taches par phase), genere avec la meme methode
-    // que le reste des schemas (charts/schema_planification_detaillee.png, ratio 2204x1373).
-    const imgH = 4.75, imgW = imgH * 3125 / 2049;
-    s.addImage({ path: "../charts/schema_planification_detaillee.png", x: (13.33 - imgW) / 2, y: 2.2, w: imgW, h: imgH });
+    // que le reste des schemas (charts/schema_planification_detaillee.png).
+    const imgH = 5.35, imgW = imgH * 4465 / 3335;
+    s.addImage({ path: "../charts/schema_planification_detaillee.png", x: (13.33 - imgW) / 2, y: 1.6, w: imgW, h: imgH });
     footer(s, 8);
   }
 
@@ -207,10 +213,10 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     steps.forEach((t, i) => {
       const x = startX + i * (w + gap);
       s.addShape("roundRect", { x, y, w, h: 1.6, rectRadius: 0.06, fill: { color: i % 2 === 0 ? NAVY : GREEN }, line: { type: "none" } });
-      s.addText(t, { x: x + 0.08, y: y + 0.15, w: w - 0.16, h: 1.3, fontSize: 11, bold: true, color: WHITE, fontFace: "Calibri", align: "center", valign: "middle" });
+      s.addText(t, { x: x + 0.08, y: y + 0.15, w: w - 0.16, h: 1.3, fontSize: 13, bold: true, color: WHITE, fontFace: "Calibri", align: "center", valign: "middle" });
     });
     s.addText("Architecture commune aux 3 prototypes - fonctions partagees par import plutot que dupliquees.", {
-      x: 0.5, y: 5.1, w: 12, h: 0.5, fontSize: 13, italic: true, color: MUTED, fontFace: "Calibri",
+      x: 0.5, y: 5.1, w: 12, h: 0.5, fontSize: 15, bold: true, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 10);
   }
@@ -240,11 +246,11 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       const x = startX + i * (colW + gap);
       s.addShape("roundRect", { x, y, w: colW, h: 2.4, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
       s.addShape("rect", { x, y, w: colW, h: 0.08, fill: { color: GREEN }, line: { type: "none" } });
-      s.addText(c[0], { x: x + 0.25, y: y + 0.3, w: colW - 0.5, h: 0.6, fontSize: 15, bold: true, color: NAVY, fontFace: "Calibri" });
-      s.addText(c[1], { x: x + 0.25, y: y + 0.95, w: colW - 0.5, h: 1.3, fontSize: 12, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.2 });
+      s.addText(c[0], { x: x + 0.25, y: y + 0.3, w: colW - 0.5, h: 0.65, fontSize: 17, bold: true, color: NAVY, fontFace: "Calibri" });
+      s.addText(c[1], { x: x + 0.25, y: y + 1.0, w: colW - 0.5, h: 1.3, fontSize: 14, bold: true, color: INK, fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.2 });
     });
     s.addText("Orchestration de 3 detecteurs specialises - fusionner degraderait la precision par typologie (constate empiriquement).", {
-      x: 0.6, y: 5.15, w: 11.8, h: 0.5, fontSize: 13, italic: true, color: MUTED, fontFace: "Calibri",
+      x: 0.6, y: 5.15, w: 11.8, h: 0.5, fontSize: 15, bold: true, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 13);
   }
@@ -256,16 +262,25 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
   {
     const s = contentSlide("REALISATION", "Outils de developpement");
     const tools = [
-      ["Python / Pandas / NumPy", "Traitement des 9,5M transactions, feature engineering sur fenetres glissantes"],
-      ["XGBoost / scikit-learn", "Modelisation, validation, courbe precision-rappel, calibration"],
-      ["NetworkX", "Construction du graphe et calcul des proprietes structurelles"],
-      ["Flask + JavaScript", "API de scoring et dashboard unifie"],
+      ["python", "Python", "Traitement des donnees"],
+      ["pandas", "Pandas", "9,5M transactions"],
+      ["numpy", "NumPy", "Calculs vectorises"],
+      ["scikitlearn", "scikit-learn", "Validation, calibration"],
+      ["xgboost", "XGBoost", "Modele de classification"],
+      ["networkx", "NetworkX", "Graphe et proprietes"],
+      ["flask", "Flask", "API de scoring"],
+      ["javascript", "JavaScript", "Dashboard interactif"],
+      ["googlegemini", "Google Gemini", "Explications en langage naturel"],
     ];
-    let y = 2.4;
-    tools.forEach(t => {
-      s.addText(t[0], { x: 0.6, y, w: 4.2, h: 0.6, fontSize: 14.5, bold: true, color: GREEN, fontFace: "Calibri" });
-      s.addText(t[1], { x: 4.9, y, w: 7.5, h: 0.6, fontSize: 13.5, color: INK, fontFace: "Calibri", valign: "top" });
-      y += 0.85;
+    const cardW = 3.95, cardH = 1.35, gapX = 0.2, gapY = 0.18, startX = 0.5, startY = 2.15;
+    tools.forEach((t, i) => {
+      const col = i % 3, row = Math.floor(i / 3);
+      const x = startX + col * (cardW + gapX);
+      const y = startY + row * (cardH + gapY);
+      s.addShape("roundRect", { x, y, w: cardW, h: cardH, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
+      s.addImage({ path: `logos/${t[0]}.png`, x: x + 0.18, y: y + cardH / 2 - 0.4, w: 0.8, h: 0.8 });
+      s.addText(t[1], { x: x + 1.15, y: y + 0.2, w: cardW - 1.3, h: 0.5, fontSize: 18, bold: true, color: NAVY, fontFace: "Calibri" });
+      s.addText(t[2], { x: x + 1.15, y: y + 0.72, w: cardW - 1.3, h: 0.5, fontSize: 13.5, bold: true, color: INK, fontFace: "Calibri", valign: "top" });
     });
     footer(s, 15);
   }
@@ -278,16 +293,16 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     ];
     s.addTable(
       [
-        [{ text: "Prototype", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 14 } },
-         { text: "Precision", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 14 } },
-         { text: "Rappel", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 14 } },
-         { text: "Alertes generees", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 14 } }],
-        ...rows.map(r => r.map(v => ({ text: v, options: { color: INK, fontFace: "Calibri", fontSize: 14, fill: { color: CARD } } }))),
+        [{ text: "Prototype", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 17 } },
+         { text: "Precision", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 17 } },
+         { text: "Rappel", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 17 } },
+         { text: "Alertes generees", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 17 } }],
+        ...rows.map(r => r.map(v => ({ text: v, options: { bold: true, color: INK, fontFace: "Calibri", fontSize: 17, fill: { color: CARD } } }))),
       ],
-      { x: 0.6, y: 2.5, w: 12.1, h: 2.0, colW: [4.6, 2.5, 2.5, 2.5], border: { type: "solid", color: "E3E6EA", pt: 1 } }
+      { x: 0.6, y: 2.5, w: 12.1, h: 2.2, colW: [4.6, 2.5, 2.5, 2.5], border: { type: "solid", color: "E3E6EA", pt: 1 } }
     );
     s.addText(`Volume d'alertes : le moteur de regles seul genererait ~${business.regles_seules.alertes_par_jour.toLocaleString("fr-FR")} alertes/jour, contre ${business.modele_ml.alertes_par_jour} avec le modele - une reduction d'environ ${Math.round(business.regles_seules.alertes_par_jour / business.modele_ml.alertes_par_jour).toLocaleString("fr-FR")}x.`, {
-      x: 0.6, y: 4.9, w: 11.9, h: 0.8, fontSize: 14, color: MUTED, fontFace: "Calibri", italic: true, lineSpacingMultiple: 1.3,
+      x: 0.6, y: 5.05, w: 11.9, h: 0.9, fontSize: 16, bold: true, color: MUTED, fontFace: "Calibri", italic: true, lineSpacingMultiple: 1.3,
     });
     footer(s, 16);
   }
@@ -301,15 +316,15 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     ];
     s.addTable(
       [
-        [{ text: "Domaine", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 13 } },
-         { text: "Scenario teste", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 13 } },
-         { text: "Resultat", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 13 } }],
-        ...rows.map(r => r.map(v => ({ text: v, options: { color: INK, fontFace: "Calibri", fontSize: 11.5, fill: { color: CARD }, valign: "middle" } }))),
+        [{ text: "Domaine", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 15 } },
+         { text: "Scenario teste", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 15 } },
+         { text: "Resultat", options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: "Calibri", fontSize: 15 } }],
+        ...rows.map(r => r.map(v => ({ text: v, options: { bold: true, color: INK, fontFace: "Calibri", fontSize: 13.5, fill: { color: CARD }, valign: "middle" } }))),
       ],
-      { x: 0.5, y: 2.3, w: 12.3, h: 3.6, colW: [2.4, 5.7, 4.2], border: { type: "solid", color: "E3E6EA", pt: 1 }, autoPage: false }
+      { x: 0.5, y: 2.3, w: 12.3, h: 3.9, colW: [2.4, 5.7, 4.2], border: { type: "solid", color: "E3E6EA", pt: 1 }, autoPage: false }
     );
     s.addText("Au-dela de la validation des 3 modeles sur SAML-D (out-of-time), le scorer a la demande fait l'objet de tests dedies plutot que d'une verification manuelle ponctuelle.", {
-      x: 0.5, y: 6.15, w: 12.3, h: 0.6, fontSize: 12.5, italic: true, color: MUTED, fontFace: "Calibri",
+      x: 0.5, y: 6.4, w: 12.3, h: 0.6, fontSize: 14, bold: true, italic: true, color: MUTED, fontFace: "Calibri",
     });
     footer(s, 17);
   }
@@ -322,7 +337,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       { text: "import CSV, orchestration automatique des 3 modeles, alertes classees par scenario avec motif explicite (regle CGI, comptage d'emetteurs, taille de cycle) - sans reentrainement.\n\n", options: {} },
       { text: "Precision : ", options: { bold: true, color: GREEN } },
       { text: "seuls les comptes depassant reellement le seuil de decision d'au moins un modele remontent comme alerte.", options: {} },
-    ], { x: 0.6, y: 2.4, w: 11.8, h: 4.0, fontSize: 15.5, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.4, valign: "top" });
+    ], { x: 0.6, y: 2.4, w: 11.8, h: 4.3, fontSize: 18, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.35, valign: "top" });
     footer(s, 18);
   }
 
@@ -335,7 +350,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
     s.addText([
       { text: "La question de faisabilite technique n'est plus ouverte pour les trois typologies cibles : chacune atteint, apres validation par split temporel hors echantillon, un point de fonctionnement exploitable avec une reduction tres significative du volume d'alertes.\n\n", options: {} },
       { text: "Deux erreurs methodologiques reelles ont ete detectees et corrigees en cours de route, documentees explicitement plutot que masquees - une preuve de rigueur au moins aussi importante que les scores obtenus.", options: {} },
-    ], { x: 0.6, y: 2.3, w: 11.8, h: 3.0, fontSize: 16, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.4, valign: "top" });
+    ], { x: 0.6, y: 2.3, w: 11.8, h: 3.3, fontSize: 19, bold: true, color: INK, fontFace: "Calibri", lineSpacingMultiple: 1.35, valign: "top" });
     footer(s, 20);
   }
   {
@@ -355,7 +370,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       const y = startY + row * (rowH + rowGap);
       s.addShape("roundRect", { x, y, w: colW, h: rowH, rectRadius: 0.08, fill: { color: CARD }, line: { type: "none" } });
       s.addShape("rect", { x, y, w: 0.08, h: rowH, fill: { color: GREEN }, line: { type: "none" } });
-      s.addText(title, { x: x + 0.3, y, w: colW - 0.55, h: rowH, fontSize: 17, bold: true, color: NAVY, fontFace: "Calibri", valign: "middle", lineSpacingMultiple: 1.15 });
+      s.addText(title, { x: x + 0.3, y, w: colW - 0.55, h: rowH, fontSize: 19, bold: true, color: NAVY, fontFace: "Calibri", valign: "middle", lineSpacingMultiple: 1.15 });
     });
     footer(s, 21);
   }
@@ -366,7 +381,7 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
      "Phases 2/3 necessitent un acces institutionnel aux registres OMPIC/ANCFCC (pas d'API publique en masse)",
      "Recherche d'un partenariat bancaire pour un Proof of Value sur donnees reelles"]
       .forEach((t, i) => {
-        s.addText(t, { x: 0.9, y: 2.5 + i * 0.85, w: 11, h: 0.75, fontSize: 14.5, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN }, valign: "top" });
+        s.addText(t, { x: 0.9, y: 2.5 + i * 1.05, w: 11, h: 0.95, fontSize: 17, bold: true, color: INK, fontFace: "Calibri", bullet: { code: "2022", color: GREEN }, valign: "top" });
       });
     footer(s, 22);
   }
@@ -383,10 +398,10 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante academique, EMSI)";
       x: 0.6, y: 3.2, w: 12.1, h: 1.0, fontSize: 36, bold: true, color: WHITE, fontFace: "Cambria", align: "center",
     });
     s.addText("Questions ?", {
-      x: 0.6, y: 4.1, w: 12.1, h: 0.6, fontSize: 18, color: "CADCFC", fontFace: "Calibri", align: "center",
+      x: 0.6, y: 4.1, w: 12.1, h: 0.65, fontSize: 22, bold: true, color: "CADCFC", fontFace: "Calibri", align: "center",
     });
     s.addText(`${ETUDIANT}  ·  EMSI  ·  Adria Business & Technology`, {
-      x: 0.6, y: 6.7, w: 12.1, h: 0.4, fontSize: 12, color: "CADCFC", fontFace: "Calibri", align: "center",
+      x: 0.6, y: 6.7, w: 12.1, h: 0.42, fontSize: 14, bold: true, color: "CADCFC", fontFace: "Calibri", align: "center",
     });
   }
 
