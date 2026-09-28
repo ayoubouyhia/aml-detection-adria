@@ -193,12 +193,38 @@ const ENCADRANT_EMSI = "Mme Zineb BOUSBAA (Encadrante académique, EMSI)";
     const s = pres.addSlide();
     s.background = { color: WHITE };
     logo(s);
-    s.addText("CONTEXTE", { x: 0.5, y: 0.75, w: 11, h: 0.3, fontSize: 12, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 2 });
-    s.addText("Planning détaillé du stage (8 semaines)", { x: 0.5, y: 1.0, w: 12.2, h: 0.55, fontSize: 22, bold: true, color: NAVY, fontFace: "Cambria", margin: 0 });
-    // Diagramme de Gantt détaillé (sous-tâches par phase), généré avec la même méthode
-    // que le reste des schemas (charts/schema_planification_detaillee.png).
-    const imgH = 5.35, imgW = imgH * 4465 / 3335;
-    s.addImage({ path: "../charts/schema_planification_detaillee.png", x: (13.33 - imgW) / 2, y: 1.6, w: imgW, h: imgH });
+    s.addText("CONTEXTE", { x: 0.5, y: 0.88, w: 11, h: 0.25, fontSize: 12, bold: true, color: GREEN, fontFace: "Calibri", charSpacing: 2 });
+    s.addText("Planning détaillé du stage (8 semaines)", { x: 0.5, y: 1.1, w: 12.2, h: 0.5, fontSize: 22, bold: true, color: NAVY, fontFace: "Cambria", margin: 0 });
+    // Gantt natif (formes + texte reels) : bien plus lisible qu'une image, chaque libelle
+    // est en 14 pt gras. Semaines : [debut, duree] ; couleurs = celles du schema du rapport.
+    const phases = [
+      ["État des lieux et cadrage", "3E5C9A", [["État des lieux réglementaire (Maroc, GAFI)", 1, 1], ["Benchmark marché + étude de faisabilité", 1, 2]]],
+      ["Prototype Structuring/Smurfing", "A8701F", [["Feature engineering + règles R1-R4", 3, 1], ["Entraînement XGBoost + tuning", 3, 2], ["Diagnostic de calibration", 4, 1]]],
+      ["Prototypes Cash-intensif et Réseau", "2F8C82", [["Cash-intensif : règles CGI + correction du seuil", 5, 1], ["Réseau/Graphe : graphe + correction fuite de données", 5, 2]]],
+      ["Consolidation et rédaction", "B23A48", [["Dashboard unifié + API de scoring", 7, 1], ["Sécurisation + déploiement (Render)", 7, 1], ["Rédaction du rapport de stage", 7, 2], ["Préparation de la soutenance", 8, 1]]],
+    ];
+    const gx = 0.5, lblW = 5.9, cx = gx + lblW, weekW = 0.8, rowH = 0.33, top = 1.68, hdrH = 0.3;
+    const totalW = lblW + 8 * weekW;
+    for (let w = 0; w < 8; w++) {
+      s.addText(`S${w + 1}`, { x: cx + w * weekW, y: top, w: weekW, h: hdrH, fontSize: 16, bold: true, color: NAVY, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+    }
+    const gridTop = top + hdrH, nRows = phases.reduce((n, p) => n + 1 + p[2].length, 0);
+    for (let w = 0; w <= 8; w++) {
+      s.addShape("line", { x: cx + w * weekW, y: gridTop, w: 0, h: nRows * rowH, line: { color: "D5DAE0", width: 0.75 } });
+    }
+    let r = 0;
+    phases.forEach(([title, col, tasks]) => {
+      const y = gridTop + r * rowH;
+      s.addShape("rect", { x: gx, y: y + 0.02, w: totalW, h: rowH - 0.04, fill: { color: col }, line: { type: "none" } });
+      s.addText(title, { x: gx + 0.1, y, w: lblW - 0.1, h: rowH, fontSize: 16, bold: true, color: WHITE, fontFace: "Calibri", valign: "middle", margin: 0 });
+      r++;
+      tasks.forEach(([label, start, dur]) => {
+        const ty = gridTop + r * rowH;
+        s.addText(label, { x: gx + 0.25, y: ty, w: lblW - 0.25, h: rowH, fontSize: 16, bold: true, color: INK, fontFace: "Calibri", valign: "middle", margin: 0 });
+        s.addShape("roundRect", { x: cx + (start - 1) * weekW + 0.05, y: ty + 0.05, w: dur * weekW - 0.1, h: rowH - 0.1, rectRadius: 0.05, fill: { color: col }, line: { type: "none" } });
+        r++;
+      });
+    });
     footer(s, 8);
   }
 
